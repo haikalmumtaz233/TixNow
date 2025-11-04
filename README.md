@@ -5,13 +5,13 @@
 
 ---
 
-### **`Kelompok 0?:`**
+### **`Kelompok 7:`**
 
-- **Name???**
-- **Name???**
-- **Name???**
-- **Name???**
-- **Name???**
+- **Devin Arjuna Christyantino**
+- **Fatihah Nur Amalia Purnomo**
+- **Hanifa Salsabila**
+- **Muhammad Raditya Haikal mumtaz**
+- **Arvi Rizqi Fadhila**
 
 ---
 
