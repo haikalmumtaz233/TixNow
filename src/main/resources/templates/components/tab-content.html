@@ -1,0 +1,61 @@
+  <div class="container py-5" th:fragment="tab-content">
+
+  <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+    
+    <!-- Tab Link -->
+    <div class="d-flex gap-2 flex-wrap">
+      <button class="cinema-tab active" data-bs-toggle="tab" data-bs-target="#semua">Semua</button>
+      <button class="cinema-tab" data-bs-toggle="tab" data-bs-target="#action">Action</button>
+      <button class="cinema-tab" data-bs-toggle="tab" data-bs-target="#romance">Romance</button>
+      <button class="cinema-tab" data-bs-toggle="tab" data-bs-target="#horror">Horror</button>
+    </div>
+
+    <!-- Search -->
+    <div style="min-width: 250px;">
+      <div th:replace="components/search :: search"></div>
+    </div>
+  </div>
+
+    <!-- Judul -->
+    <div class="text-start mb-4">
+      <h5 class="fw-semibold">
+        🎬 Sedang tayang minggu ini!
+      </h5>
+    </div>
+
+    <!-- Tab Content -->
+   <div class="card mt-3 p-3 shadow-sm">
+    <div class="tab-content">
+      <!-- Tab Semua -->
+      <div class="tab-pane fade show active" id="semua">
+        <div class="row g-3">
+          <!-- Panggil komponen card -->
+          <div th:replace="components/card :: filmCard"></div>
+          <div th:replace="components/card :: filmCard"></div>
+          <div th:replace="components/card :: filmCard"></div>
+        </div>
+      </div>
+
+      <!-- Tab XXI -->
+      <div class="tab-pane fade" id="xxi">
+        <div class="row g-3">
+          <div th:replace="components/card :: filmCard"></div>
+        </div>
+      </div>
+
+      <!-- Tab CGV -->
+      <div class="tab-pane fade" id="cgv">
+        <div class="row g-3">
+          <div th:replace="components/card :: filmCard"></div>
+        </div>
+      </div>
+
+      <!-- Tab Cinepolis -->
+      <div class="tab-pane fade" id="cinepolis">
+        <div class="row g-3">
+          <div th:replace="components/card :: filmCard"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>

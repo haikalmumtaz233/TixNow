@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+:root {
+  --yellow-color: #f3c623;
+  --light-color: #f4f6ff;
+  --dark-color: #212121;
+  --blue-color: #10375c;
+  --orange-color: #eb8317;
+  --blue-light-color: #0c69f5ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+.navbar {
+  background-color: var(--yellow-color) !important;
+  height: 80px;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--light-color) !important;
+
+  span {
+    color: var(--blue-color);
+  }
+}
+
+.nav-link {
+  color: var(--dark-color) !important;
+  font-weight: 500;
+  font-size: 17px;
+  margin: 0 12px;
+}
+
+.nav-link:hover {
+  color: var(--blue-light-color) !important;
+  transition: ease 0.3s all;
+}
+
+.navbar-nav {
+  margin-right: 20px;
+}
+
+.btn-login {
+  background-color: var(--dark-color);
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 5px;
+}
+
+.btn-login:hover {
+  background-color: var(--blue-color);
+  color: white;
+  transition: ease 0.3s all;
+  scale: 1.025;
+}
+
+.container-banner {
+  margin: 0 auto;
+  margin-top: 30px;
+}
+
+.w-custom {
+  width: 15% !important;
+  height: 5px !important;
+}
+
+.search-input {
+  height: 50px !important;
+}
+
+.cinema-tab {
+  border: 2px solid #ccc;
+  border-radius: 50px;
+  padding: 6px 20px;
+  font-weight: 500;
+  background: white;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+.cinema-tab.active {
+  background-color: #ffcd00; /* warna kuning */
+  color: black;
+  border-color: #ffcd00;
+}
+
+.cinema-tab:hover {
+  background-color: #ffcd00;
+  border-color: #ffcd00;
+  color: black;
+}
+
+/* Kartu film */
+.movie-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+}
+
+.movie-poster {
+  height: 320px;
+  object-fit: cover;
+}
+
+.btn-ticket {
+  background-color: #002b5c;
+  color: white;
+  border: none;
+  width: 100%;
+  border-radius: 0 0 10px 10px;
+  padding: 10px;
+  font-weight: 600;
+}
+
+.btn-ticket:hover {
+  background-color: #001f40;
+}
