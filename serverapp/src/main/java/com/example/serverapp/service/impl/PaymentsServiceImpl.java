@@ -15,6 +15,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -32,6 +34,11 @@ public class PaymentsServiceImpl implements PaymentsService {
         d.setPaymentStatus(p.getPayment_status());
         d.setPaidAt(p.getPaid_at());
         return d;
+    }
+
+    @Override
+    public List<PaymentsDto> getAll() {
+        return repo.findAll().stream().map(this::toDto).toList();
     }
 
     @Override

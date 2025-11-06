@@ -8,6 +8,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -15,6 +17,11 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepo;
     private final BCryptPasswordEncoder passwordEncoder;
+
+    @Override
+    public List<User> getAll() {
+        return userRepo.findAll();
+    }
 
     @Override
     public User register(String name, String email, String rawPassword) {

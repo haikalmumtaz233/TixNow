@@ -1,5 +1,6 @@
 package com.example.serverapp.controller;
 
+// import com.example.serverapp.models.Payments;
 import com.example.serverapp.service.PaymentsService;
 import com.example.serverapp.service.dto.*;
 import jakarta.validation.Valid;
@@ -8,12 +9,19 @@ import org.springframework.data.domain.*;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/payments")
 @RequiredArgsConstructor
 public class PaymentsController {
 
     private final PaymentsService service;
+
+    @GetMapping("/")
+    public List<PaymentsDto> getAllPayments() {
+        return service.getAll();
+    }
 
     @GetMapping
     public Page<PaymentsDto> list(@RequestParam(defaultValue = "0") int page,

@@ -1,5 +1,6 @@
 package com.example.serverapp.controller;
 
+// import com.example.serverapp.models.Booking;
 import com.example.serverapp.service.BookingService;
 import com.example.serverapp.service.dto.*;
 import jakarta.validation.Valid;
@@ -8,12 +9,19 @@ import org.springframework.data.domain.*;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/bookings")
 @RequiredArgsConstructor
 public class BookingController {
 
     private final BookingService service;
+
+    @GetMapping("/")
+    public List<BookingDto> getAllBookings() {
+        return service.getAll();
+    }
 
     @GetMapping
     public Page<BookingDto> list(@RequestParam(defaultValue = "0") int page,

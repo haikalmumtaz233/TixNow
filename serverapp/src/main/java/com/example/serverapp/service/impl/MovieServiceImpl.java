@@ -14,6 +14,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -35,6 +37,11 @@ public class MovieServiceImpl implements MovieService {
         d.setScheduleDate(m.getShowtimes().getSchedule_date());
         d.setScheduleTime(m.getShowtimes().getSchedule_time());
         return d;
+    }
+
+    @Override
+    public List<Movie> getAll() {
+        return movieRepo.findAll();
     }
 
     @Override

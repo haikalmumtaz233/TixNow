@@ -11,6 +11,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -25,6 +27,11 @@ public class SeatsServiceImpl implements SeatsService {
         d.setSeatLabel(s.getSeat_label());
         d.setSeatStatus(s.getSeat_status());
         return d;
+    }
+
+    @Override
+    public List<SeatDto> getAll() {
+        return repo.findAll().stream().map(this::toDto).toList();
     }
 
     @Override

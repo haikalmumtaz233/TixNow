@@ -1,5 +1,6 @@
 package com.example.serverapp.controller;
 
+import com.example.serverapp.models.Movie;
 import com.example.serverapp.service.MovieService;
 import com.example.serverapp.service.dto.*;
 import jakarta.validation.Valid;
@@ -8,12 +9,19 @@ import org.springframework.data.domain.*;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/movies")
 @RequiredArgsConstructor
 public class MovieController {
 
     private final MovieService service;
+
+    @GetMapping("/")
+    public List<Movie> getAllMovies() {
+        return service.getAll();
+    }
 
     @GetMapping
     public Page<MovieDto> list(@RequestParam(defaultValue = "0") int page,

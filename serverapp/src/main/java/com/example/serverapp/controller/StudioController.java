@@ -1,5 +1,6 @@
 package com.example.serverapp.controller;
 
+// import com.example.serverapp.models.Studio;
 import com.example.serverapp.service.StudioService;
 import com.example.serverapp.service.dto.*;
 import jakarta.validation.Valid;
@@ -8,12 +9,19 @@ import org.springframework.data.domain.*;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/studios")
 @RequiredArgsConstructor
 public class StudioController {
 
     private final StudioService service;
+
+    @GetMapping("/")
+    public List<StudioDto> getAllStudios() {
+        return service.getAll();
+    }
 
     @GetMapping
     public Page<StudioDto> list(@RequestParam(defaultValue = "0") int page,
