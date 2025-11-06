@@ -38,7 +38,9 @@
   margin: 0 12px;
 }
 
+.nav-link.active,
 .nav-link:hover {
+  border-bottom: 3px solid var(--blue-light-color);
   color: var(--blue-light-color) !important;
   transition: ease 0.3s all;
 }
@@ -127,4 +129,54 @@
 
 .btn-ticket:hover {
   background-color: #001f40;
+}
+
+/* Movies Detail */
+
+.nav-link.active {
+  font-weight: 600;
+}
+
+.movie-poster {
+  width: 150px;
+  border-radius: 10px;
+}
+    
+.btn-time {
+  width: 70px;
+  font-size: 0.8rem;
+}
+
+.btn-time.disabled {
+  background-color: #ddd !important;
+  color: #888 !important;
+  pointer-events: none;
+}
+
+.btn-time:hover {
+  background-color: var(--blue-color);
+  color: white;
+}
+    
+.date-btn {
+  width: 70px;
+}
+    
+.date-btn.disabled {
+  background-color: #ddd !important;
+  color: #888 !important;
+  pointer-events: none;
+}
+    
+.footer {
+  background-color: #193653;
+  color: white;
+  padding: 30px 0;
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: #7ea1d3;
+  text-decoration: none;
+  font-weight: 600;
 }
