@@ -146,6 +146,17 @@
   width: 70px;
   font-size: 0.8rem;
 }
+
+.btn-time.disabled {
+  background-color: #ddd !important;
+  color: #888 !important;
+  pointer-events: none;
+}
+
+.btn-time:hover {
+  background-color: var(--blue-color);
+  color: white;
+}
     
 .date-btn {
   width: 70px;
