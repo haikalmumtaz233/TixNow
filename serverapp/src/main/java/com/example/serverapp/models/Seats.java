@@ -27,5 +27,5 @@ public class Seats implements Serializable {
     private String seat_label;
 
     @Column(nullable = false, length = 30)
-    private String seat_status; // AVAILABLE/BOOKED/MAINTENANCE (sesuai implementasi)
+    private String seat_status;
 }

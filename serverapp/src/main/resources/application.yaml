@@ -26,7 +26,7 @@ logging:
     org.hibernate.SQL: warn
     org.springframework.web: info
 
-# CORS untuk FE (CorsConfig membaca properti ini)
+# CORS untuk FE
 app:
   cors:
     allowed-origins: http://localhost:5173,http://localhost:3000

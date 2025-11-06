@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "user") // tetap, karena kamu tidak pakai H2 test sekarang
+@Table(name = "user")
 @Getter
 @Setter
 @NoArgsConstructor

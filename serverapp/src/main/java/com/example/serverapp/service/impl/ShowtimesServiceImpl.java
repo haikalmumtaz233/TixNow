@@ -11,6 +11,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -25,6 +27,11 @@ public class ShowtimesServiceImpl implements ShowtimesService {
         d.setScheduleTime(s.getSchedule_time());
         d.setPrice(s.getPrice());
         return d;
+    }
+
+    @Override
+    public List<ShowtimesDto> getAll() {
+        return repo.findAll().stream().map(this::toDto).toList();
     }
 
     @Override

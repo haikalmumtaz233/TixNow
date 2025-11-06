@@ -8,12 +8,19 @@ import org.springframework.data.domain.*;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/seats")
 @RequiredArgsConstructor
 public class SeatsController {
 
     private final SeatsService service;
+
+    @GetMapping("/")
+    public List<SeatDto> getAllSeats() {
+        return service.getAll();
+    }
 
     @GetMapping
     public Page<SeatDto> list(@RequestParam(defaultValue = "0") int page,

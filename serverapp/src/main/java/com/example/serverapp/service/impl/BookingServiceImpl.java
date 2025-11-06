@@ -12,6 +12,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -31,6 +33,11 @@ public class BookingServiceImpl implements BookingService {
         d.setTicketCode(b.getTicket_code());
         d.setBookCount(b.getBook_count());
         return d;
+    }
+
+    @Override
+    public List<BookingDto> getAll() {
+        return bookingRepo.findAll().stream().map(this::toDto).toList();
     }
 
     @Override

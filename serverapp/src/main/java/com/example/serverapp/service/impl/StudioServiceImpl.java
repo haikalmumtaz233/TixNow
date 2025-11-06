@@ -13,6 +13,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -27,6 +29,11 @@ public class StudioServiceImpl implements StudioService {
         d.setStudioName(s.getStudio_name());
         d.setSeatId(s.getSeats() != null ? s.getSeats().getSeat_id() : null);
         return d;
+    }
+
+    @Override
+    public List<StudioDto> getAll() {
+        return studioRepo.findAll().stream().map(this::toDto).toList();
     }
 
     @Override

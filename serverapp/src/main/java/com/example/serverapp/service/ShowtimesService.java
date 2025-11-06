@@ -4,7 +4,12 @@ import com.example.serverapp.service.dto.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
+
 public interface ShowtimesService {
+
+    List<ShowtimesDto> getAll();
+
     Page<ShowtimesDto> list(Pageable pageable);
 
     ShowtimesDto get(Long id);

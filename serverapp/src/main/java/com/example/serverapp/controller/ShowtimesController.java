@@ -8,12 +8,19 @@ import org.springframework.data.domain.*;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/showtimes")
 @RequiredArgsConstructor
 public class ShowtimesController {
 
     private final ShowtimesService service;
+
+    @GetMapping("/")
+    public List<ShowtimesDto> getAllShowtimes() {
+        return service.getAll();
+    }
 
     @GetMapping
     public Page<ShowtimesDto> list(@RequestParam(defaultValue = "0") int page,
