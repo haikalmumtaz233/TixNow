@@ -1,0 +1,32 @@
+/* ===== Theme Toggle ===== */
+#themeToggle {
+    border: 2px solid currentColor;
+    border-radius: 9999px;
+    font-weight: 800;
+    background: transparent;
+    color: #0e0e0e;
+    box-shadow: none;
+    transition: filter .18s, transform .08s, opacity .18s;
+}
+
+#themeToggle:hover {
+    background: transparent;
+    filter: brightness(.92);
+    opacity: .95;
+    transform: translateY(-1px);
+}
+
+.theme-dark #themeToggle {
+    background: transparent;
+    color: #ffffff;
+    border-color: currentColor;
+    box-shadow: none;
+    transition: filter .18s, transform .08s, opacity .18s;
+}
+
+.theme-dark #themeToggle:hover {
+    background: transparent;
+    filter: brightness(1.18);
+    opacity: 1;
+    transform: translateY(-1px);
+}

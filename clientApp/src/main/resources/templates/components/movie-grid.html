@@ -1,0 +1,18 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="movieGrid(title, emoji, movies)">
+    <!-- ===== movie-grid ===== -->
+    <section class="mb-5">
+        <h5 class="section-title mb-3">
+            <span class="me-2" th:text="${emoji}">🎬</span><span th:text="${title}">Sedang tayang minggu ini!</span>
+        </h5>
+        <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3 g-lg-4">
+            <div class="col" th:each="m : ${movies}">
+                <th:block th:replace="~{components/movie-card :: movieCard(${m.id}, ${(m.posterUrl) ?: (m.poster)})}">
+                </th:block>
+            </div>
+        </div>
+    </section>
+</th:block>
+
+</html>

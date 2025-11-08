@@ -1,0 +1,133 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{index :: layout('TixNow — Movie Detail', ~{::body})}">
+    <th:block th:fragment="body">
+
+        <!-- ===== Hero ===== -->
+        <section class="md-hero">
+            <img class="md-poster" th:src="@{/img/poster-kny.png}" alt="Poster">
+            <div>
+                <h3 class="md-title" th:text="${title} ?: 'DEMON SLAYER — KIMETSU NO YAIBA: INFINITY CASTLE'">TITLE</h3>
+
+                <div class="md-meta">
+                    <span>Genre</span> <strong th:text="${genre} ?: 'Animation, Action'">Animation</strong>
+                    <span>Durasi</span> <strong th:text="${duration} ?: '2 Jam 35 Menit'">2 Jam 35 Menit</strong>
+                    <span>Sutradara</span> <strong th:text="${director} ?: 'Haruo Sotozaki'">Haruo Sotozaki</strong>
+                    <span>Rating Usia</span>
+                    <div><span class="badge-age" th:text="${age} ?: 'D17+'">D17+</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Sinopsis ===== -->
+        <section class="md-section">
+            <div class="section-head">SINOPSIS</div>
+            <p class="mb-0"
+                th:text="${synopsis} ?: 'The Demon Slayer Corps are drawn into the Infinity Castle where the final battle against Muzan Kibutsuji begins. Tanjirō, Nezuko, and the Hashira face terrifying Upper Rank demons in a desperate fight.'">
+                Synopsis text
+            </p>
+        </section>
+
+        <!-- ===== Date Picker ===== -->
+        <section class="md-section">
+            <div class="section-head">PILIH JADWAL TANGGAL</div>
+            <div class="date-scroll">
+                <button type="button" class="btn date-chip active">
+                    <span>05 Nov</span><small>HARI INI</small>
+                </button>
+                <button type="button" class="btn date-chip">
+                    <span>06 Nov</span><small>KAM</small>
+                </button>
+                <button type="button" class="btn date-chip">
+                    <span>07 Nov</span><small>JUM</small>
+                </button>
+                <button type="button" class="btn date-chip">
+                    <span>08 Nov</span><small>SAB</small>
+                </button>
+                <button type="button" class="btn date-chip">
+                    <span>09 Nov</span><small>MIN</small>
+                </button>
+                <button type="button" class="btn date-chip">
+                    <span>10 Nov</span><small>SEN</small>
+                </button>
+                <button type="button" class="btn date-chip">
+                    <span>11 Nov</span><small>SEL</small>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===== Showtimes ===== -->
+        <section class="md-section">
+            <div class="brand-group">
+                <div class="brand-head">XXI</div>
+
+                <div class="studio-row">
+                    <div class="studio-title">Studio 1 Reguler</div>
+                    <div class="slot-grid">
+                        <button class="btn slot"><span>12.40</span><small>35.000</small></button>
+                        <button class="btn slot"><span>15.45</span><small>35.000</small></button>
+                        <button class="btn slot"><span>16.40</span><small>35.000</small></button>
+                        <button class="btn slot active"><span>17.50</span><small>35.000</small></button>
+                        <button class="btn slot"><span>18.35</span><small>35.000</small></button>
+                        <button class="btn slot"><span>19.00</span><small>35.000</small></button>
+                        <button class="btn slot"><span>20.30</span><small>35.000</small></button>
+                    </div>
+                </div>
+
+                <div class="studio-row">
+                    <div class="studio-title">Studio 2 VIP</div>
+                    <div class="slot-grid">
+                        <button class="btn slot"><span>17.50</span><small>50.000</small></button>
+                        <button class="btn slot"><span>18.55</span><small>50.000</small></button>
+                        <button class="btn slot"><span>19.45</span><small>50.000</small></button>
+                        <button class="btn slot"><span>20.25</span><small>50.000</small></button>
+                        <button class="btn slot"><span>21.35</span><small>50.000</small></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-group">
+                <div class="brand-head">CGV</div>
+                <div class="studio-row">
+                    <div class="studio-title">Studio 1 Reguler</div>
+                    <div class="slot-grid">
+                        <button class="btn slot"><span>17.50</span><small>35.000</small></button>
+                        <button class="btn slot"><span>18.35</span><small>35.000</small></button>
+                        <button class="btn slot"><span>19.00</span><small>35.000</small></button>
+                        <button class="btn slot"><span>20.30</span><small>35.000</small></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-group">
+                <div class="brand-head">Cinepolis</div>
+                <div class="studio-row">
+                    <div class="studio-title">Studio 2 VIP</div>
+                    <div class="slot-grid">
+                        <button class="btn slot"><span>17.50</span><small>50.000</small></button>
+                        <button class="btn slot"><span>18.55</span><small>50.000</small></button>
+                        <button class="btn slot"><span>19.45</span><small>50.000</small></button>
+                        <button class="btn slot"><span>20.25</span><small>50.000</small></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Sticky CTA ===== -->
+        <div class="sticky-cta-bar mt-3">
+            <div class="container d-flex align-items-center justify-content-between gap-3">
+                <div class="sticky-cta-title">
+                    <span th:text="${title} ?: 'DEMON SLAYER — KIMETSU NO YAIBA: THE MOVIE — INFINITY CASTLE'">FULL
+                        TITLE</span>
+                    <span style="font-weight: 400;">· 05 Nov · 17:50 · XXI Studio 1</span>
+                </div>
+                <a th:href="@{'/movie/' + (${id} ?: 1) + '/seats'}" class="btn cta-btn">
+                    Lanjut Pilih Kursi <i class="bi bi-arrow-right-circle"></i>
+                </a>
+            </div>
+        </div>
+
+    </th:block>
+</th:block>
+
+</html>

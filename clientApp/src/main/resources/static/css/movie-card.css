@@ -1,0 +1,110 @@
+/* ===== Movie Card ===== */
+.card.movie-card {
+    --bs-card-spacer-y: 0;
+    --bs-card-spacer-x: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    margin-bottom: 1.25rem;
+}
+
+.movie-card .card-body {
+    padding: 0;
+}
+
+.poster-wrap {
+    position: relative;
+    display: grid !important;
+    grid-template-rows: 1fr auto;
+    border-radius: var(--poster-radius);
+    overflow: hidden;
+    aspect-ratio: 2/3;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .08);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.theme-dark .poster-wrap {
+    box-shadow: 0 16px 32px rgba(0, 0, 0, .45);
+}
+
+.poster,
+.poster-bg {
+    position: relative !important;
+    grid-area: 1 / 1 / -1 / -1;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    transform: scale(1);
+    transition: transform .35s, filter .35s;
+}
+
+.poster {
+    object-fit: cover;
+}
+
+.poster-bg {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.poster-overlay {
+    position: relative !important;
+    grid-area: 1 / 1 / -1 / -1;
+    align-self: end;
+    height: min(120px, 28%);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .56) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.btn-cta {
+    position: static !important;
+    grid-area: 2 / 1;
+    margin: 12px;
+    width: calc(100% - 24px);
+    min-height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    letter-spacing: .3px;
+    z-index: 2;
+}
+
+.btn-buy,
+.btn-buy:hover,
+.btn-buy:focus,
+.btn-buy:active {
+    color: #fff;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, .18);
+}
+
+.btn-buy {
+    background: linear-gradient(180deg, var(--buy) 0%, color-mix(in srgb, var(--buy) 92%, #fff 8%) 100%);
+    border: 0;
+    box-shadow: 0 10px 28px rgba(16, 55, 92, .26);
+    transition: transform .15s, filter .18s, box-shadow .2s;
+}
+
+.btn-buy:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+    box-shadow: 0 14px 32px rgba(16, 55, 92, .32);
+}
+
+.movie-card:hover .poster,
+.movie-card:hover .poster-bg {
+    transform: scale(1.035);
+    filter: saturate(1.04);
+}
+
+.movie-card:hover .poster-wrap {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, .12);
+}
+
+.theme-dark .movie-card:hover .poster-wrap {
+    box-shadow: 0 22px 42px rgba(0, 0, 0, .6);
+}

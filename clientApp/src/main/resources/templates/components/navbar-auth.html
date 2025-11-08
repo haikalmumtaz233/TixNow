@@ -1,0 +1,31 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="navbarAuth">
+    <nav class="navbar navbar-expand-lg navbar-yellow sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">TixNow</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#authNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div id="authNav" class="collapse navbar-collapse">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Ticket</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Movie</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button id="themeToggle" class="btn px-3">
+                        <i class="bi bi-moon-stars me-1"></i><span class="d-none d-sm-inline">Dark</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+</th:block>
+
+</html>

@@ -1,0 +1,31 @@
+/* ===== Responsive ===== */
+@media (max-width:1200px) {
+    .btn-cta {
+        min-height: 46px;
+    }
+}
+
+@media (max-width:992px) {
+    .hero-img {
+        height: 320px;
+    }
+
+    .btn-cta {
+        min-height: 44px;
+    }
+}
+
+@media (max-width:576px) {
+    .hero-img {
+        height: 220px;
+    }
+
+    .chip {
+        padding: .45rem .9rem;
+    }
+
+    .btn-cta {
+        margin: 10px;
+        border-radius: 12px;
+    }
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{index :: layout('TixNow — Pilih Kursi', ~{::body})}">
+    <th:block th:fragment="body">
+
+        <!-- ===== Page CSS ===== -->
+        <link rel="stylesheet" th:href="@{/css/seat.css}" />
+
+        <!-- ===== Layout ===== -->
+        <div class="bk-wrap">
+            <div class="bk-card">
+                <!-- ===== Sticky Head ===== -->
+                <div class="bk-head">
+                    <!-- ===== Brand (center & blue) ===== -->
+                    <div class="bk-brand" th:text="${brand}">XXI</div>
+
+                    <!-- ===== Meta ===== -->
+                    <div class="bk-sub" th:text="${dateStr} + ' | ' + ${timeStr} + ' | ' + ${studio}">05 Nov | 17:50 |
+                        Studio 1</div>
+
+                    <div class="legend">
+                        <span><span class="dot gray"></span>Tidak tersedia</span>
+                        <span><span class="dot blue"></span>Tersedia</span>
+                        <span><span class="dot orange"></span>Dipilih</span>
+                    </div>
+                </div>
+
+                <!-- ===== Scroll Seats Only ===== -->
+                <div class="seat-scroller">
+                    <div class="seat-scroller-inner">
+                        <div class="screen" aria-hidden="true"></div>
+
+                        <div class="seat-grid">
+                            <th:block th:each="r : ${rows}">
+                                <div class="seat-rowlbl" th:text="${r}">A</div>
+                                <th:block th:each="i : ${#numbers.sequence(1, seatsPerRow)}">
+                                    <button type="button"
+                                        th:class="'seat ' + (${reserved.contains(r + i)} ? 'unavail' : (${preselected.contains(r + i)} ? 'sel' : 'free'))"
+                                        th:attr="data-seat=${r + i}" th:text="${i}">1</button>
+                                </th:block>
+                            </th:block>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="bk-card bk-right">
+                <!-- ===== Summary Title ===== -->
+                <div class="summary-title">RINGKASAN PESANAN</div>
+
+                <!-- ===== Sticky Stats ===== -->
+                <div class="bk-stats">
+                    <div class="bk-stats-desc">
+                        <div th:text="${title}">MOVIE TITLE</div>
+                        <div th:text="${dateStr} + ' ' + ${timeStr} + ' • ' + ${studio}"></div>
+                        <div th:text="'Harga Satuan ' + ${priceStr}"></div>
+                    </div>
+                    <div class="divider"></div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="fw-bold">Nomor Kursi</div>
+                        <div id="seatList" class="fw-bold bk-stat-lg seat-picked">-</div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="mt-2 fw-bold">Total Harga</div>
+                        <div id="totalPrice" class="fw-bold bk-stat-xxl price">Rp 0,-</div>
+                    </div>
+                    <div class="divider"></div>
+                </div>
+
+                <!-- ===== Payments & CTA ===== -->
+                <div class="pay-head">Metode Pembayaran</div>
+
+                <div class="pay-list">
+                    <div class="form-check" th:each="p, idx : ${payments}">
+                        <input class="form-check-input" type="radio" name="pay" th:id="|pay-${idx.index}|"
+                            th:checked="${idx.index==0}">
+                        <label class="form-check-label pay-option w-100" th:for="|pay-${idx.index}|">
+                            <img class="pay-logo" th:src="@{|/img/${#strings.toLowerCase(p)}.png|}" th:alt="${p}">
+                            <span class="pay-text" th:text="${p}">Gopay</span>
+                            <span class="pay-radio"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <a th:href="@{'/booking/receipt'}" class="btn cta-primary mt-2">Selesaikan Pembayaran</a>
+                <a th:href="@{'/movie/' + ${movieId}}" class="btn cta-ghost mt-2">Batalkan</a>
+            </aside>
+        </div>
+
+        <script>
+            (function () {
+                const price = 40000;
+                const seats = new Set();
+                document.querySelectorAll('.seat').forEach(btn => {
+                    if (btn.classList.contains('sel')) seats.add(btn.dataset.seat);
+                    btn.addEventListener('click', () => {
+                        if (btn.classList.contains('unavail')) return;
+                        btn.classList.toggle('sel');
+                        btn.classList.toggle('free');
+                        if (btn.classList.contains('sel')) seats.add(btn.dataset.seat); else seats.delete(btn.dataset.seat);
+                        render();
+                    });
+                });
+                function render() {
+                    const list = Array.from(seats).sort((a, b) => a.localeCompare(b)).join(', ');
+                    document.getElementById('seatList').textContent = list || '-';
+                    document.getElementById('totalPrice').textContent = 'Rp ' + (seats.size * price).toLocaleString('id-ID') + ',-';
+                }
+                render();
+            })();
+        </script>
+
+    </th:block>
+</th:block>
+
+</html>

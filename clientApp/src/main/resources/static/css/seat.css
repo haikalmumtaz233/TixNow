@@ -1,0 +1,429 @@
+/* ===== Layout ===== */
+.bk-wrap {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 1rem
+}
+
+.bk-card {
+    background: var(--card);
+    border: 1.5px solid var(--stroke);
+    border-radius: 18px;
+    padding: 1rem;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .12)
+}
+
+.theme-dark .bk-card {
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .6)
+}
+
+.bk-right {
+    position: static;
+    height: fit-content
+}
+
+/* ===== Head ===== */
+.bk-head {
+    position: static;
+    background: var(--card);
+    border: 1px solid var(--stroke);
+    border-radius: 14px;
+    padding: .6rem .8rem;
+    margin-bottom: .75rem
+}
+
+.bk-brand {
+    color: var(--blue-color);
+    font-weight: 800;
+    text-align: center;
+    font-size: 1.75rem;
+    letter-spacing: .2px
+}
+
+.theme-dark .bk-brand {
+    color: var(--text);
+}
+
+.bk-sub {
+    color: var(--orange-color);
+    font-weight: 600;
+    text-align: center;
+    margin-top: .15rem;
+    opacity: .95
+}
+
+/* ===== Legend ===== */
+.legend {
+    display: flex;
+    gap: .9rem;
+    justify-content: center;
+    margin-top: .45rem
+}
+
+.legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-weight: 700;
+    color: var(--muted)
+}
+
+.dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    border: 1.6px solid var(--stroke)
+}
+
+.dot.gray {
+    background: #e8eaef
+}
+
+.theme-dark .dot.gray {
+    background: #2a3241
+}
+
+.dot.blue {
+    background: var(--buy)
+}
+
+.theme-dark .dot.blue {
+    background: var(--buy-hover)
+}
+
+.dot.orange {
+    background: var(--orange-color)
+}
+
+/* ===== Scroll Seats Only ===== */
+.seat-scroller {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: .25rem 0 .5rem
+}
+
+.seat-scroller-inner {
+    width: max-content;
+    margin-inline: auto
+}
+
+/* ===== Screen ===== */
+.screen {
+    position: relative;
+    height: 12px;
+    background: #101418;
+    border-radius: 999px;
+    margin: 1.5rem auto 2rem;
+    max-width: 560px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .35)
+}
+
+.theme-dark .screen {
+    background: #e6e9ef;
+    box-shadow: 0 6px 14px rgba(255, 255, 255, .08)
+}
+
+.screen::after {
+    content: "LAYAR BIOSKOP";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -115%);
+    font-size: .78rem;
+    letter-spacing: .18rem;
+    font-weight: 800;
+    color: var(--text);
+    opacity: .85
+}
+
+/* ===== Seats ===== */
+.seat-grid {
+    --seat-gap: .45rem;
+    --aisle-gap: 1.25rem;
+    display: grid;
+    grid-template-columns: 36px repeat(12, 1fr);
+    gap: var(--seat-gap);
+    justify-items: center;
+    margin-bottom: .5rem
+}
+
+.seat-rowlbl {
+    font-weight: 900;
+    opacity: .7;
+    align-self: center
+}
+
+.seat {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1.8px solid var(--stroke);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    background: var(--buy);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .05);
+    transition: transform .12s, filter .18s, box-shadow .18s, border-color .18s
+}
+
+.seat:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, .08)
+}
+
+.seat.unavail {
+    background: #e5e7eb;
+    color: #8a8f98;
+    border-color: #dadee6;
+    cursor: not-allowed;
+    box-shadow: none
+}
+
+.theme-dark .seat.unavail {
+    background: #1f2a39;
+    color: #7c8491;
+    border-color: #2b3a4f
+}
+
+.seat.sel {
+    background: var(--orange-color);
+    color: #fff;
+    border-color: var(--orange-color)
+}
+
+.seat.free {
+    background: var(--buy);
+    color: #fff;
+    border-color: var(--buy)
+}
+
+.theme-dark .seat.free {
+    background: var(--buy-hover);
+    border-color: var(--buy-hover)
+}
+
+/* 1–4 | 5–8 | 9–12 aisles */
+.seat-grid>.seat:nth-child(13n+6) {
+    margin-left: var(--aisle-gap)
+}
+
+.seat-grid>.seat:nth-child(13n+10) {
+    margin-left: var(--aisle-gap)
+}
+
+/* ===== Summary Title ===== */
+.summary-title {
+    font-weight: 800;
+    color: var(--orange-color);
+    font-size: 1.5rem;
+    letter-spacing: .2px;
+    padding-bottom: .6rem;
+    border-bottom: 2px solid var(--stroke);
+    margin-bottom: .8rem;
+    text-align: center;
+}
+
+.divider {
+    height: 2px;
+    background: var(--stroke);
+    margin: .75rem 0
+}
+
+/* ===== Summary & Payments ===== */
+.bk-stats {
+    position: static;
+    background: var(--card)
+}
+
+#seatList.seat-picked {
+    color: var(--orange-color);
+    font-size: 1.10rem;
+
+}
+
+#totalPrice.price {
+    color: var(--orange-color);
+    font-size: 1.10rem;
+}
+
+.bk-stats-desc {
+    text-align: center;
+    margin-bottom: .6rem;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.pay-head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 1rem 0 .6rem;
+    font-weight: 800;
+    color: var(--orange-color);
+    font-size: 1.05rem
+}
+
+.pay-head::before {
+    content: "";
+    width: 7px;
+    height: 28px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--yellow-color), #ffd86a);
+    display: inline-block
+}
+
+/* ===== Payment options with logos ===== */
+.pay-list .form-check {
+    border: 1.5px solid var(--stroke);
+    border-radius: 12px;
+    padding: .6rem .75rem;
+    margin-bottom: .5rem;
+    display: flex;
+    align-items: center
+}
+
+.form-check-input {
+    display: none
+}
+
+.pay-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    width: 100%
+}
+
+.pay-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid #e6e8ee
+}
+
+.theme-dark .pay-logo {
+    background: #0f1520;
+    border-color: #223041
+}
+
+.pay-text {
+    flex: 1;
+    text-align: left;
+    font-weight: 800;
+    color: var(--text);
+    font-size: 1.05rem;
+}
+
+.pay-radio {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2px solid var(--muted);
+    display: inline-block
+}
+
+.form-check-input:checked+label .pay-radio {
+    border-color: var(--orange-color);
+    box-shadow: inset 0 0 0 5px var(--orange-color)
+}
+
+/* ===== CTAs ===== */
+.cta-primary,
+.cta-primary:hover {
+    color: #fff
+}
+
+.cta-primary {
+    background: linear-gradient(180deg, var(--buy) 0%, color-mix(in srgb, var(--buy) 92%, #fff 8%) 100%);
+    border: 0;
+    border-radius: 14px;
+    padding: .8rem 1rem;
+    font-weight: 900;
+    letter-spacing: .3px;
+    width: 100%;
+    box-shadow: 0 12px 30px rgba(16, 55, 92, .25);
+    transition: transform .12s, filter .18s, box-shadow .2s
+}
+
+.cta-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+    box-shadow: 0 16px 38px rgba(16, 55, 92, .35)
+}
+
+.theme-dark .cta-primary {
+    background: var(--buy)
+}
+
+/* no gradient in dark */
+.cta-ghost {
+    background: var(--chip-bg);
+    border: 2px solid var(--stroke);
+    border-radius: 12px;
+    padding: .7rem 1rem;
+    font-weight: 800;
+    width: 100%
+}
+
+.theme-dark .cta-ghost {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .55);
+    background: transparent
+}
+
+/* ===== Responsive ===== */
+@media(max-width:992px) {
+    .bk-wrap {
+        grid-template-columns: 1fr
+    }
+
+    .bk-right {
+        position: static
+    }
+
+    .seat {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px
+    }
+
+    .seat-grid {
+        gap: .4rem
+    }
+
+    .seat-grid>.seat:nth-child(13n+6),
+    .seat-grid>.seat:nth-child(13n+10) {
+        margin-left: 1rem
+    }
+}
+
+@media(max-width:576px) {
+    .legend {
+        gap: .6rem;
+        font-size: .9rem
+    }
+
+    .seat-rowlbl {
+        font-size: .9rem
+    }
+
+    .seat {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px
+    }
+
+    .seat-grid {
+        gap: .35rem
+    }
+
+    .seat-grid>.seat:nth-child(13n+6),
+    .seat-grid>.seat:nth-child(13n+10) {
+        margin-left: .75rem
+    }
+}

@@ -1,0 +1,45 @@
+/* ===== Hero ===== */
+.hero-card .carousel-inner {
+    border-radius: 24px;
+}
+
+.hero-img {
+    height: 420px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .2) 100%);
+    pointer-events: none;
+}
+
+.bottom-bars {
+    bottom: 10px;
+}
+
+.bottom-bars [data-bs-target] {
+    width: 64px;
+    height: 6px;
+    border: 0;
+    margin: 0 4px;
+    background-color: #ffffff;
+    opacity: .65;
+}
+
+.bottom-bars .active {
+    background-color: #ffffff;
+    opacity: 1;
+}
+
+.theme-dark .bottom-bars [data-bs-target] {
+    background-color: rgba(16, 55, 92, .35);
+    opacity: 1;
+}
+
+.theme-dark .bottom-bars .active {
+    background-color: rgba(16, 55, 92, .9);
+}

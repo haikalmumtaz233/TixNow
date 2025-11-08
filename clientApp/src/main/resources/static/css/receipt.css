@@ -1,0 +1,182 @@
+/* ===== Section & Card ===== */
+.rc-section {
+    padding-block: 1rem
+}
+
+.rc-card {
+    background: var(--card);
+    border: 1.5px solid var(--stroke);
+    border-radius: 18px;
+    padding: 1.25rem 1.25rem 1.3rem;
+    margin-inline: auto;
+    max-width: 700px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .12)
+}
+
+.theme-dark .rc-card {
+    box-shadow: 0 22px 56px rgba(0, 0, 0, .6)
+}
+
+/* ===== Title & Subtitle ===== */
+.rc-title {
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: .2px;
+    color: var(--green);
+    margin-bottom: .25rem
+}
+
+.rc-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: .9rem
+}
+
+/* ===== Ticket Code (colors swap per theme) ===== */
+.rc-code {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .6rem;
+    border: 2px dashed var(--stroke);
+    border-radius: 12px;
+    padding: .85rem 1rem;
+    margin: .25rem auto 1rem;
+    left: 50%;
+    position: relative;
+    transform: translateX(-50%);
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--orange-color)
+}
+
+.rc-code strong {
+    font-weight: 600;
+}
+
+.rc-code .label {
+    font-weight: 600;
+    opacity: .9
+}
+
+.theme-dark .rc-code {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--blue-color) 45%, #fff 55%)
+}
+
+/* ===== Info Grid (labels left, values right) ===== */
+.rc-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .65rem 1rem;
+    margin-bottom: 1.2rem;
+    align-items: center;
+    max-width: 620px;
+    margin-inline: auto
+}
+
+.rc-label {
+    color: var(--muted);
+    font-weight: 600
+}
+
+.rc-value {
+    color: var(--text);
+    font-weight: 600;
+    text-align: right
+}
+
+/* ===== QR Block ===== */
+.rc-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: .2rem
+}
+
+.rc-qrimg {
+    width: 180px;
+    aspect-ratio: 1/1;
+    border-radius: 12px;
+    border: 2px solid var(--stroke);
+    object-fit: cover;
+    background: var(--card)
+}
+
+.rc-hint {
+    margin-top: .5rem;
+    color: var(--muted);
+    font-weight: 600;
+    text-align: center
+}
+
+/* ===== Actions Under Card ===== */
+.rc-actions {
+    max-width: 700px;
+    margin: 1rem auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .9rem
+}
+
+.rc-btn {
+    border-radius: 14px;
+    padding: 1rem 1rem;
+    font-weight: 900;
+    letter-spacing: .3px
+}
+
+/* Orange primary (no text color change on hover) */
+.rc-btn-orange {
+    background: linear-gradient(180deg, var(--orange-color) 0%, color-mix(in srgb, var(--orange-color) 86%, #fff 14%) 100%);
+    color: #fff;
+    border: 0;
+    box-shadow: 0 14px 32px rgba(235, 131, 23, .28);
+    transition: filter .18s, transform .12s, box-shadow .2s
+}
+
+.rc-btn-orange:hover {
+    filter: brightness(1.05);
+    color: #fff
+}
+
+/* Home button: light → blue-light, dark → solid blue */
+.rc-btn-home {
+    border: 0;
+    color: #fff;
+    box-shadow: 0 14px 32px rgba(12, 105, 245, .28);
+    transition: filter .18s, transform .12s, box-shadow .2s;
+    background: linear-gradient(180deg, var(--blue-light-color) 0%, color-mix(in srgb, var(--blue-light-color) 88%, #fff 12%) 100%)
+}
+
+.theme-dark .rc-btn-home {
+    background: var(--blue-color);
+    box-shadow: 0 14px 32px rgba(16, 55, 92, .35)
+}
+
+.rc-btn-home:hover {
+    filter: brightness(1.05);
+    color: #fff
+}
+
+/* ===== Responsive ===== */
+@media(max-width:768px) {
+    .rc-card {
+        padding: 1rem;
+        max-width: 640px
+    }
+
+    .rc-info {
+        grid-template-columns: 1fr auto;
+        gap: .55rem .75rem
+    }
+
+    .rc-qrimg {
+        width: 150px
+    }
+
+    .rc-actions {
+        grid-template-columns: 1fr
+    }
+}

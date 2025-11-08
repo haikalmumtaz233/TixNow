@@ -1,0 +1,48 @@
+/* ===== Tokens ===== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap");
+
+:root {
+    --yellow-color: #f3c623;
+    --light-color: #f4f6ff;
+    --dark-color: #212121;
+    --blue-color: #10375c;
+    --orange-color: #eb8317;
+    --blue-light-color: #0c69f5ff;
+    --green: #34C759;
+
+    --bg: #ffffff;
+    --text: #1b1b1b;
+    --muted: #6c757d;
+    --card: #ffffff;
+    --stroke: #E3E6EC;
+
+    --chip-bg: #F6F8FB;
+    --chip-text: #1b1b1b;
+    --chip-stroke-hover: #C4CFDF;
+
+    --buy: #0e7ad6;
+    --buy-hover: #2090f2;
+
+    --login-bg: #1a86ff;
+    --login-bg-hover: #3a99ff;
+
+    --poster-radius: 20px;
+}
+
+.theme-dark {
+    --bg: #0E1218;
+    --text: #E7E9EE;
+    --muted: #A3A8B3;
+    --card: #131A22;
+    --stroke: #223041;
+
+    --chip-bg: #192331;
+    --chip-text: #E7E9EE;
+    --chip-stroke-hover: #3A516C;
+
+    --buy: #10375c;
+    --buy-hover: #1b4e7e;
+
+    --login-bg: #10375c;
+    --login-bg-hover: #1b4e7e;
+}
