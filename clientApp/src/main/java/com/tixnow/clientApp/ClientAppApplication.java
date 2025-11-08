@@ -8,6 +8,7 @@ public class ClientAppApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(ClientAppApplication.class, args);
+		System.out.println("Running on: http://localhost:9000");
 	}
 
 }

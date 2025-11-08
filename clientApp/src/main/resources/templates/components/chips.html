@@ -1,0 +1,11 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="chips(active, brands)">
+    <div class="d-flex flex-wrap gap-2 mb-4 mb-lg-5">
+        <a class="btn chip" th:classappend="${active}=='ALL' ? ' chip-active' : ''" th:href="@{/?brand=ALL}">Semua</a>
+        <a class="btn chip" th:each="b : ${brands}" th:text="${b}" th:href="@{/?brand={b}(b=${b})}"
+            th:classappend="${active}==${b} ? ' chip-active' : ''">Action</a>
+    </div>
+</th:block>
+
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{index :: layout('TixNow — Home', ~{::body})}">
+    <th:block th:fragment="body">
+
+        <!-- HERO -->
+        <th:block th:replace="~{components/hero :: hero(${heroItems})}"></th:block>
+
+        <!-- SEARCH -->
+        <div class="search-wrap mb-3 mb-lg-4">
+            <div class="input-group input-group-lg search-pill">
+                <span class="input-group-text bg-transparent border-0 ps-3"><i class="bi bi-search"></i></span>
+                <input class="form-control border-0" type="search" placeholder="Cari Film, Bioskop, genre..." />
+            </div>
+        </div>
+
+        <!-- GENRE CHIPS -->
+        <div class="d-flex flex-wrap gap-2 mb-4 mb-lg-5">
+            <a class="btn chip" th:classappend="${activeGenre}=='ALL' ? ' chip-active' : ''"
+                th:href="@{/?genre=ALL}">Semua</a>
+
+            <a class="btn chip" th:each="g : ${genres}" th:if="${g}!='ALL'" th:text="${g}"
+                th:href="@{/?genre={g}(g=${g})}" th:classappend="${activeGenre}==${g} ? ' chip-active' : ''">Action</a>
+        </div>
+
+        <!-- NOW PLAYING & COMING SOON -->
+        <th:block th:replace="~{components/movie-grid :: movieGrid('Sedang tayang minggu ini!', '🎬', ${nowPlaying})}">
+        </th:block>
+        <th:block th:replace="~{components/movie-grid :: movieGrid('Yang akan tayang!', '⏳', ${comingSoon})}">
+        </th:block>
+
+    </th:block>
+</th:block>
+
+</html>

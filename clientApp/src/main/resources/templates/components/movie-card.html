@@ -1,0 +1,14 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="movieCard(id, posterUrl)">
+    <!-- movie-card -->
+    <div class="card movie-card">
+        <div class="poster-wrap">
+            <img class="poster" th:src="@{${posterUrl}}" alt="Poster">
+            <div class="poster-overlay"></div>
+            <a class="btn btn-cta btn-buy" th:href="@{/movie/{id}(id=${id})}">BELI TIKET</a>
+        </div>
+    </div>
+</th:block>
+
+</html>

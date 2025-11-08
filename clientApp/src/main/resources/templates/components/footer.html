@@ -1,8 +1,18 @@
- <!-- Footer -->
-<footer th:fragment="justfooter" class="footer text-center">
-    <div class="container">
-      <p class="mb-2">TixNow</p>
-      <p class="mb-2">Privacy & policy</p>
-      <p class="mb-0">2025 TixNow - Kelompok 7 Komdigi Java. All Rights Reserved.</p>
-    </div>
-</footer>
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="footer">
+    <footer class="footer-app text-light py-5 mt-4">
+        <div class="container text-center">
+            <h5 class="fw-bold mb-3">TixNow</h5>
+            <div class="d-flex justify-content-center gap-3 fs-5 mb-2">
+                <a href="#" class="text-light"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="text-light"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" class="text-light"><i class="bi bi-instagram"></i></a>
+            </div>
+            <a href="#" class="link-light small d-inline-block mb-2">Privacy &amp; policy</a>
+            <div class="small opacity-75">2025 TixNow – Kelompok 7 Komdigi Jogja. All Rights Reserved.</div>
+        </div>
+    </footer>
+</th:block>
+
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="hero(items)">
+    <!-- hero -->
+    <div id="hero" class="carousel slide hero-card mb-4 mb-lg-5" data-bs-ride="carousel">
+        <div class="carousel-indicators bottom-bars">
+            <button th:each="it, i : ${items}" type="button" data-bs-target="#hero"
+                th:attr="data-bs-slide-to=${i.index}" th:classappend="${i.index == 0} ? 'active' : null"></button>
+        </div>
+
+        <div class="carousel-inner rounded-4 overflow-hidden">
+            <button class="carousel-control-prev" type="button" data-bs-target="#hero" data-bs-slide="prev">
+                <span class="carousel-control-btn">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#hero" data-bs-slide="next">
+                <span class="carousel-control-btn">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+            <div class="carousel-item" th:each="it, i : ${items}" th:classappend="${i.index == 0} ? 'active' : null">
+                <img class="hero-img w-100" th:src="@{${it.imageUrl}}" alt="Banner">
+                <div class="hero-fade"></div>
+            </div>
+        </div>
+    </div>
+</th:block>
+
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{index :: layout('TixNow — Receipt', ~{::body})}">
+    <th:block th:fragment="body">
+
+        <!-- ===== Page CSS ===== -->
+        <link rel="stylesheet" th:href="@{/css/receipt.css}" />
+
+        <!-- ===== Receipt Card ===== -->
+        <section class="rc-section">
+            <div class="rc-card">
+                <h3 class="rc-title">PEMBAYARAN SUKSES!</h3>
+                <div class="rc-subtitle">Tiket Anda telah dikonfirmasi dan siap digunakan.</div>
+
+                <div class="rc-code">
+                    <span class="label">TICKET CODE:</span>
+                    <strong th:text="${code} ?: 'ABC-123456'">ABC-123456</strong>
+                </div>
+
+                <div class="rc-info">
+                    <div class="rc-label">Film</div>
+                    <div class="rc-value" th:text="${title} ?: 'Demon Slayer'">Demon Slayer</div>
+
+                    <div class="rc-label">Tanggal &amp; Jam Tayang</div>
+                    <div class="rc-value" th:text="${datetime} ?: '06 Nov 2025, 18.00'">06 Nov 2025, 18.00</div>
+
+                    <div class="rc-label">Studio &amp; Tipe</div>
+                    <div class="rc-value" th:text="${studio} ?: 'Studio 1 Reguler'">Studio 1 Reguler</div>
+
+                    <div class="rc-label">Nomor Kursi</div>
+                    <div class="rc-value" th:text="${seats} ?: 'B4, B7 (2 Kursi)'">B4, B7 (2 Kursi)</div>
+
+                    <div class="rc-label">Total Bayar</div>
+                    <div class="rc-value" th:text="${total} ?: 'Rp 82.000,-'">Rp 82.000,-</div>
+                </div>
+
+                <div class="rc-qr">
+                    <img class="rc-qrimg" th:src="@{/img/qrcode.png}" alt="QR Code">
+                    <div class="rc-hint">Tunjukkan kode ini saat masuk studio.</div>
+                </div>
+            </div>
+
+            <!-- ===== Actions ===== -->
+            <div class="rc-actions">
+                <a th:href="@{/tickets}" class="btn rc-btn rc-btn-orange">Lihat Semua Tiket Saya</a>
+                <a th:href="@{/home}" class="btn rc-btn rc-btn-home">Kembali ke Beranda</a>
+            </div>
+        </section>
+
+    </th:block>
+</th:block>
+
+</html>
