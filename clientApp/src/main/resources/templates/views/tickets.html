@@ -3,20 +3,19 @@
 <th:block th:replace="~{index :: layout('TixNow — Tiket Saya', ~{::body})}">
     <th:block th:fragment="body">
 
-        <!-- ===== Page CSS ===== -->
         <link rel="stylesheet" th:href="@{/css/tickets.css}" />
 
-        <!-- ===== Header / Summary ===== -->
         <section class="tk-head container">
             <h1 class="tk-title">TIKET SAYA</h1>
             <div class="tk-summary">
-                <span class="badge-pill"><span class="dot green"></span><b id="countActive">0</b> aktif</span>
+                <span class="badge-pill"><span class="dot green"></span><b id="countActive"
+                        th:text="${#lists.size(upcoming)}">0</b> aktif</span>
                 <span class="sep">•</span>
-                <span class="badge-pill"><span class="dot gray"></span><b id="countHistory">0</b> riwayat</span>
+                <span class="badge-pill"><span class="dot gray"></span><b id="countHistory"
+                        th:text="${#lists.size(history)}">0</b> riwayat</span>
             </div>
         </section>
 
-        <!-- ===== Search Only ===== -->
         <section class="tk-filters container">
             <div class="search-wrap">
                 <i class="bi bi-search"></i>
@@ -24,7 +23,6 @@
             </div>
         </section>
 
-        <!-- ===== Tabs ===== -->
         <section class="container">
             <div class="tabbar" id="tabbar">
                 <button class="tab active" data-target="#upcoming">Akan Datang</button>
@@ -33,138 +31,54 @@
             </div>
         </section>
 
-        <!-- ===== Lists ===== -->
         <section class="container tk-lists">
 
-            <!-- --- Upcoming --- -->
             <div id="upcoming" class="tk-list">
-
-                <article class="ticket-card" data-status="active"
-                    data-title="Demon Slayer – Kimetsu no Yaiba: Infinity Castle" data-start="2025-11-06T18:00:00"
-                    data-cinema="XXI Ambarrukmo" data-code="TN-ABC123">
+                <article class="ticket-card" th:each="t : ${upcoming}" data-status="active"
+                    th:attr="data-title=${t.title},data-start=${t.startIso},data-code=${t.code}">
                     <div class="card-left">
-                        <img class="poster" th:src="@{/img/poster-kny.png}" src="/img/poster-kny.png" loading="lazy"
-                            alt="Poster" />
+                        <img class="poster" th:src="@{|${t.poster}|}" loading="lazy" alt="Poster" />
                     </div>
-
                     <div class="card-center">
-                        <a class="movie-title" th:href="@{'/movie/1'}">Demon Slayer – Kimetsu no Yaiba: Infinity
-                            Castle</a>
-                        <div class="meta"><span class="status-dot active"></span><span>Studio 1 Reguler • XXI
-                                Ambarrukmo</span></div>
-                        <div class="meta">06 Nov 2025, 18.00 WIB</div>
-                        <div class="meta-inline"><span class="age-badge">D17+</span><span class="price">Harga: <b
-                                    class="price-amt">Rp 41.000,-</b></span></div>
-                        <div class="seats">2 Tiket: <b>B4, B7</b></div>
-                        <!-- utilities -->
-                    </div>
-
-                    <div class="card-right">
-                        <div class="pill active">Aktif</div>
-                        <a class="btn eticket" th:href="@{'/booking/receipt'}">Lihat E-Tiket</a>
-                    </div>
-                </article>
-
-                <article class="ticket-card" data-status="active" data-title="Jalan Pulang"
-                    data-start="2025-11-07T19:00:00" data-cinema="CGV Hartono" data-code="TN-JLP456">
-                    <div class="card-left">
-                        <img class="poster" th:src="@{/img/poster-jalanpulang.png}" src="/img/poster-jalanpulang.png"
-                            loading="lazy" alt="Poster" />
-                    </div>
-
-                    <div class="card-center">
-                        <a class="movie-title" th:href="@{'/movie/3'}">Jalan Pulang</a>
-                        <div class="meta"><span class="status-dot active"></span><span>Studio 2 Reguler • CGV
-                                Hartono</span></div>
-                        <div class="meta">07 Nov 2025, 19.00 WIB</div>
+                        <a class="movie-title" th:href="@{|/movie/${t.movieId}|}" th:text="${t.title}">Title</a>
+                        <div class="meta"><span class="status-dot active"></span><span
+                                th:text="${t.studio}">Studio</span></div>
+                        <div class="meta" th:text="${t.date}">Tanggal</div>
                         <div class="meta-inline"><span class="age-badge">SU</span><span class="price">Harga: <b
-                                    class="price-amt">Rp 35.000,-</b></span></div>
-                        <div class="seats">2 Tiket: <b>C5, C6</b></div>
+                                    class="price-amt"
+                                    th:text="${#numbers.formatDecimal(t.price,0,'COMMA',0,'POINT')}">0</b></span></div>
+                        <div class="seats" th:text="'Tiket: ' + ${t.seats}">-</div>
                     </div>
-
                     <div class="card-right">
                         <div class="pill active">Aktif</div>
-                        <a class="btn eticket" th:href="@{'/booking/receipt'}">Lihat E-Tiket</a>
+                        <a class="btn eticket" th:href="@{|/receipt/${t.bookingId}|}">Lihat E-Tiket</a>
                     </div>
                 </article>
-
-                <article class="ticket-card" data-status="active" data-title="Last Chance"
-                    data-start="2025-11-08T20:30:00" data-cinema="Cinepolis Ambarukmo" data-code="TN-LC789">
-                    <div class="card-left">
-                        <img class="poster" th:src="@{/img/poster-lastchance.png}" src="/img/poster-lastchance.png"
-                            loading="lazy" alt="Poster" />
-                    </div>
-
-                    <div class="card-center">
-                        <a class="movie-title" th:href="@{'/movie/4'}">Last Chance</a>
-                        <div class="meta"><span class="status-dot active"></span><span>Studio 3 VIP • Cinepolis
-                                Ambarukmo</span></div>
-                        <div class="meta">08 Nov 2025, 20.30 WIB</div>
-                        <div class="meta-inline"><span class="age-badge">R13+</span><span class="price">Harga: <b
-                                    class="price-amt">Rp 50.000,-</b></span></div>
-                        <div class="seats">1 Tiket: <b>A7</b></div>
-                    </div>
-
-                    <div class="card-right">
-                        <div class="pill active">Aktif</div>
-                        <a class="btn eticket" th:href="@{'/booking/receipt'}">Lihat E-Tiket</a>
-                    </div>
-                </article>
-
             </div>
 
-            <!-- --- History --- -->
             <div id="history" class="tk-list is-hidden">
-
-                <article class="ticket-card" data-status="used" data-title="Rangga & Cinta"
-                    data-start="2025-11-03T17:00:00" data-cinema="CGV Hartono" data-code="TN-RC778">
+                <article class="ticket-card" th:each="t : ${history}" data-status="used"
+                    th:attr="data-title=${t.title},data-start=${t.startIso},data-code=${t.code}">
                     <div class="card-left">
-                        <img class="poster" th:src="@{/img/poster-ranggacinta.png}" src="/img/poster-ranggacinta.png"
-                            loading="lazy" alt="Poster" />
+                        <img class="poster" th:src="@{|${t.poster}|}" loading="lazy" alt="Poster" />
                     </div>
-
                     <div class="card-center">
-                        <a class="movie-title" th:href="@{'/movie/2'}">Rangga & Cinta</a>
-                        <div class="meta"><span class="status-dot used"></span><span>Studio 1 Reguler • CGV
-                                Hartono</span></div>
-                        <div class="meta">03 Nov 2025, 17.00 WIB</div>
-                        <div class="meta-inline"><span class="age-badge">R13+</span><span class="price">Harga: <b
-                                    class="price-amt">Rp 38.000,-</b></span></div>
-                        <div class="seats">2 Tiket: <b>B8, B7</b></div>
+                        <a class="movie-title" th:href="@{|/movie/${t.movieId}|}" th:text="${t.title}">Title</a>
+                        <div class="meta"><span class="status-dot used"></span><span th:text="${t.studio}">Studio</span>
+                        </div>
+                        <div class="meta" th:text="${t.date}">Tanggal</div>
+                        <div class="meta-inline"><span class="age-badge">SU</span><span class="price">Harga: <b
+                                    class="price-amt"
+                                    th:text="${#numbers.formatDecimal(t.price,0,'COMMA',0,'POINT')}">0</b></span></div>
+                        <div class="seats" th:text="'Tiket: ' + ${t.seats}">-</div>
                     </div>
-
                     <div class="card-right">
                         <div class="pill muted">Terpakai</div>
                         <a class="btn eticket muted" style="cursor: not-allowed;">Lihat E-Tiket</a>
                     </div>
                 </article>
-
-                <article class="ticket-card" data-status="used" data-title="Boss Level" data-start="2025-11-01T16:40:00"
-                    data-cinema="XXI Ambarukmo" data-code="TN-BOSS001">
-                    <div class="card-left">
-                        <img class="poster" th:src="@{/img/poster-boss.png}" src="/img/poster-boss.png" loading="lazy"
-                            alt="Poster" />
-                    </div>
-
-                    <div class="card-center">
-                        <a class="movie-title" th:href="@{'/movie/5'}">Boss Level</a>
-                        <div class="meta"><span class="status-dot used"></span><span>Studio 2 Reguler • XXI
-                                Ambarukmo</span></div>
-                        <div class="meta">01 Nov 2025, 16.40 WIB</div>
-                        <div class="meta-inline"><span class="age-badge">D17+</span><span class="price">Harga: <b
-                                    class="price-amt">Rp 42.000,-</b></span></div>
-                        <div class="seats">1 Tiket: <b>C3</b></div>
-                    </div>
-
-                    <div class="card-right">
-                        <div class="pill muted">Terpakai</div>
-                        <a class="btn eticket muted" style="cursor: not-allowed;">Lihat E-Tiket</a>
-                    </div>
-                </article>
-
             </div>
 
-            <!-- --- Empty State --- -->
             <div id="emptyState" class="empty is-hidden">
                 <div class="illustration"><i class="bi bi-ticket-perforated"></i></div>
                 <h3>Tidak ada tiket yang cocok</h3>
@@ -172,7 +86,6 @@
                 <a th:href="@{/home}" class="btn go-home">Jelajahi Film</a>
             </div>
 
-            <!-- --- Skeletons --- -->
             <div id="skeletonWrap" class="skeletons">
                 <div class="skeleton-card"></div>
                 <div class="skeleton-card"></div>
@@ -180,7 +93,6 @@
 
         </section>
 
-        <!-- ===== Scripts ===== -->
         <script>
             const tabbar = document.getElementById('tabbar');
             const underline = tabbar.querySelector('.tab-underline');
@@ -215,7 +127,8 @@
                 const empty = document.getElementById('emptyState');
                 if (visible === 0) { activeList.classList.add('is-hidden'); empty.classList.remove('is-hidden'); }
                 else { activeList.classList.remove('is-hidden'); empty.classList.add('is-hidden'); }
-                updateCounts();
+                document.getElementById('countActive').textContent = document.querySelectorAll('#upcoming .ticket-card:not(.is-hidden)').length;
+                document.getElementById('countHistory').textContent = document.querySelectorAll('#history .ticket-card:not(.is-hidden)').length;
             }
 
             function tickCountdown() {
@@ -229,23 +142,11 @@
             }
             tickCountdown(); setInterval(tickCountdown, 60000);
 
-            function updateCounts() {
-                const active = document.querySelectorAll('#upcoming .ticket-card:not(.is-hidden)').length;
-                const hist = document.querySelectorAll('#history .ticket-card:not(.is-hidden)').length;
-                document.getElementById('countActive').textContent = active;
-                document.getElementById('countHistory').textContent = hist;
-            }
-
             setTimeout(() => {
                 document.getElementById('skeletonWrap').classList.add('is-hidden');
                 document.querySelectorAll('.ticket-card').forEach(c => c.classList.add('reveal'));
                 applyFilters();
-            }, 400);
-
-            document.querySelectorAll('.btn.eticket').forEach(btn => {
-                btn.addEventListener('mouseenter', () => btn.classList.add('hovering'));
-                btn.addEventListener('mouseleave', () => btn.classList.remove('hovering'));
-            });
+            }, 300);
         </script>
 
     </th:block>

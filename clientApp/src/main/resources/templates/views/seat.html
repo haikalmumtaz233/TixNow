@@ -26,7 +26,7 @@
                                 <div class="seat-rowlbl" th:text="${r}">A</div>
                                 <th:block th:each="i : ${#numbers.sequence(1, seatsPerRow)}">
                                     <button type="button"
-                                        th:class="'seat ' + (${reserved.contains(r + i)} ? 'unavail' : 'free')"
+                                        th:class="'seat ' + (${reserved.contains(r + i)} ? 'unavail' : (${preselected.contains(r + i)} ? 'sel' : 'free'))"
                                         th:attr="data-seat=${r + i},data-seat-id=${labelToId[r + i]}"
                                         th:text="${i}">1</button>
                                 </th:block>
@@ -81,20 +81,34 @@
             (function () {
                 const unitPrice = /*[[${price}]]*/ 0;
                 const movieId = /*[[${movieId}]]*/ 0;
-                const scheduleId = /*[[${scheduleId}]]*/ 0;
+                const scheduleId = /*[[${selectedScheduleId}]]*/ 0;
                 const dateStr = /*[['${dateStr}']]*/ '';
                 const timeStr = /*[['${timeStr}']]*/ '';
                 const studio = /*[['${studio}']]*/ '';
 
                 const seats = new Set();
+                const seatIds = new Set();
 
                 document.querySelectorAll('.seat').forEach(btn => {
-                    if (btn.classList.contains('unavail')) return;
+                    const label = btn.dataset.seat;
+                    const id = Number(btn.dataset.seatId || 0);
+
+                    if (btn.classList.contains('sel')) {
+                        seats.add(label);
+                        if (id) seatIds.add(id);
+                    }
+
                     btn.addEventListener('click', () => {
+                        if (btn.classList.contains('unavail')) return;
                         btn.classList.toggle('sel');
                         btn.classList.toggle('free');
-                        const code = btn.dataset.seat;
-                        if (btn.classList.contains('sel')) seats.add(code); else seats.delete(code);
+                        if (btn.classList.contains('sel')) {
+                            seats.add(label);
+                            if (id) seatIds.add(id);
+                        } else {
+                            seats.delete(label);
+                            if (id) seatIds.delete(id);
+                        }
                         render();
                     });
                 });
@@ -107,20 +121,16 @@
 
                 function render() {
                     const labels = Array.from(seats).sort((a, b) => a.localeCompare(b));
-                    const ids = labels.map(code => {
-                        const el = document.querySelector(`.seat[data-seat="${code}"]`);
-                        const sid = el ? el.dataset.seatId : null;
-                        return sid ? Number(sid) : null;
-                    }).filter(Boolean);
-
+                    const ids = Array.from(seatIds);
                     const total = labels.length * unitPrice;
+
                     seatListEl.textContent = labels.length ? labels.join(', ') : '-';
                     totalEl.textContent = rupiah(total);
 
                     const qs = new URLSearchParams({
-                        movieId: movieId,
                         scheduleId: scheduleId,
                         seatIdsCsv: ids.join(','),
+                        movieId: movieId,
                         date: dateStr,
                         time: timeStr,
                         studio: studio

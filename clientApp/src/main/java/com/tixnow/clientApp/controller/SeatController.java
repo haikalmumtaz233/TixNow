@@ -1,4 +1,3 @@
-// ===== Controller
 package com.tixnow.clientApp.controller;
 
 import com.tixnow.clientApp.dto.MovieDto;
@@ -67,27 +66,23 @@ public class SeatController {
         Map<String, Long> labelToId = new HashMap<>();
 
         for (Map<String, Object> s : seats) {
-            String rowLbl = String.valueOf(s.get("seatLabel"));
-            int col = ((Number) s.get("colNumber")).intValue();
-            rows.add(rowLbl);
-            if (col > maxCol)
-                maxCol = col;
-
+            String r = String.valueOf(s.get("seatLabel"));
+            int c = ((Number) s.get("colNumber")).intValue();
+            rows.add(r);
+            if (c > maxCol)
+                maxCol = c;
             String st = String.valueOf(s.get("status"));
-            if (!"AVAILABLE".equalsIgnoreCase(st)) {
-                reserved.add(rowLbl + col);
-            }
+            if (!"AVAILABLE".equalsIgnoreCase(st))
+                reserved.add(r + c);
 
-            Number idNum = (Number) (s.get("seatId") != null ? s.get("seatId") : s.get("seat_id"));
-            if (idNum != null) {
-                labelToId.put(rowLbl + col, idNum.longValue());
-            }
+            Number sidNum = (Number) (s.containsKey("seatId") ? s.get("seatId") : s.get("id"));
+            if (sidNum != null)
+                labelToId.put(r + c, sidNum.longValue());
         }
 
         MovieDto movie = moviesApi.detail(movieId);
 
         if (date == null || time == null || price == null) {
-            @SuppressWarnings("unchecked")
             List<Map<String, Object>> flat = restClient.get()
                     .uri("/admin/showtimes")
                     .retrieve()
@@ -113,6 +108,7 @@ public class SeatController {
 
         model.addAttribute("movieId", movieId);
         model.addAttribute("scheduleId", scheduleId);
+        model.addAttribute("selectedScheduleId", scheduleId);
         model.addAttribute("title", movie.getTitle() == null ? "-" : movie.getTitle());
         model.addAttribute("dateStr", date == null ? "-" : fmtDate(date));
         model.addAttribute("timeStr", time == null ? "-" : time);
@@ -123,9 +119,8 @@ public class SeatController {
         model.addAttribute("rows", new ArrayList<>(rows));
         model.addAttribute("seatsPerRow", maxCol);
         model.addAttribute("reserved", reserved);
+        model.addAttribute("preselected", Collections.emptySet());
         model.addAttribute("labelToId", labelToId);
-
-        model.addAttribute("payments", List.of("Gopay", "OVO", "DANA", "ShopeePay", "LinkAja"));
 
         session.setAttribute("SELECTED_MOVIE_ID", movieId);
         session.setAttribute("SELECTED_SCHEDULE_ID", scheduleId);
