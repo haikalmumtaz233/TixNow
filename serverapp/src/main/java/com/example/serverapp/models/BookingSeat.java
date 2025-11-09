@@ -2,38 +2,29 @@ package com.example.serverapp.models;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "booking_seats", uniqueConstraints = {
-        @UniqueConstraint(name = "ux_bs_unique", columnNames = { "booking_id", "seat_id" }),
-        @UniqueConstraint(name = "ux_bs_ticket_code", columnNames = { "ticket_code" })
-})
+@Table(name = "booking_seats")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class BookingSeat implements Serializable {
-
+public class BookingSeat {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @EqualsAndHashCode.Include
+    @Column(name = "id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "booking_id", nullable = false)
+    @JoinColumn(name = "booking_id")
     private Booking booking;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "seat_id", nullable = false)
+    @JoinColumn(name = "seat_id")
     private Seats seat;
 
-    @Column(nullable = false, length = 120, unique = true)
-    private String ticket_code;
-
-    @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal price_paid;
+    @Column(name = "price_paid", precision = 12, scale = 2, nullable = false)
+    private BigDecimal pricePaid;
 }

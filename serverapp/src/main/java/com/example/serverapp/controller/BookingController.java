@@ -1,6 +1,5 @@
+// ===== BookingController.java
 package com.example.serverapp.controller;
-
-// ===== Controller
 
 import com.example.serverapp.models.Booking;
 import com.example.serverapp.service.BookingService;

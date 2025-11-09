@@ -33,7 +33,6 @@ public class SeatsServiceImpl implements SeatsService {
         return seatsRepository.save(s);
     }
 
-    // ===== Read
     @Override
     @Transactional(readOnly = true)
     public Seats findById(Long seatId) {
@@ -43,10 +42,9 @@ public class SeatsServiceImpl implements SeatsService {
     @Override
     @Transactional(readOnly = true)
     public List<Seats> findByStudio(Long studioId) {
-        return seatsRepository.findByStudio_Studio_idOrderBySeat_labelAscCol_numberAsc(studioId);
+        return seatsRepository.findByStudioSorted(studioId);
     }
 
-    // ===== Update
     @Override
     @Transactional
     public Seats toggleDisabled(Long seatId, boolean disabled) {
@@ -64,7 +62,6 @@ public class SeatsServiceImpl implements SeatsService {
         return seatsRepository.save(s);
     }
 
-    // ===== Delete
     @Override
     @Transactional
     public void delete(Long seatId) {

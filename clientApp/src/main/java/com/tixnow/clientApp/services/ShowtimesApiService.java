@@ -1,27 +1,40 @@
 package com.tixnow.clientApp.services;
 
 import com.tixnow.clientApp.dto.ShowtimesByDateDto;
-import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
 
 import java.time.LocalDate;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class ShowtimesApiService {
-    private final org.springframework.web.client.RestClient client;
 
-    public ShowtimesApiService(org.springframework.web.client.RestClient.Builder builder) {
-        this.client = builder.baseUrl("http://localhost:8080").build();
+    private final RestClient client;
+
+    public ShowtimesApiService(RestClient builder) {
+        this.client = builder;
     }
 
+    // ===== existing: byMovie & date
     public List<ShowtimesByDateDto> byMovieAndDate(Long movieId, LocalDate date) {
-        List<ShowtimesByDateDto> body = client.get()
-                .uri("/api/movies/{id}/showtimes?date={d}", movieId, date)
+        ShowtimesByDateDto[] body = client.get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/api/movies/{id}/showtimes")
+                        .queryParam("date", date.toString())
+                        .build(movieId))
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<ShowtimesByDateDto>>() {
-                });
-        return body == null ? Collections.emptyList() : body;
+                .body(ShowtimesByDateDto[].class);
+        return body == null ? List.of() : Arrays.asList(body);
+    }
+
+    // ===== NEW: admin flat list for metadata lookup (hindari lazy-entity JSON)
+    @SuppressWarnings("unchecked")
+    public List<Map<String, Object>> listAllFlat() {
+        Map<String, Object>[] body = client.get()
+                .uri("/admin/showtimes")
+                .retrieve()
+                .body(Map[].class);
+        return body == null ? List.of() : Arrays.asList(body);
     }
 }

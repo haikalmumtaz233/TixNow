@@ -1,14 +1,14 @@
+// ===== Implementation
 package com.example.serverapp.service.impl;
 
 import com.example.serverapp.common.exception.NotFoundException;
 import com.example.serverapp.models.Movie;
-import com.example.serverapp.models.ShowtimeSeat;
 import com.example.serverapp.models.Showtimes;
 import com.example.serverapp.models.Seats;
 import com.example.serverapp.models.Studio;
+import com.example.serverapp.repository.BookingSeatRepository;
 import com.example.serverapp.repository.MovieRepository;
 import com.example.serverapp.repository.SeatsRepository;
-import com.example.serverapp.repository.ShowtimeSeatRepository;
 import com.example.serverapp.repository.ShowtimesRepository;
 import com.example.serverapp.repository.StudioRepository;
 import com.example.serverapp.service.ShowtimesService;
@@ -17,7 +17,6 @@ import com.example.serverapp.service.dto.SeatMapDto;
 import com.example.serverapp.service.dto.ShowtimeSlotDto;
 import com.example.serverapp.service.dto.ShowtimesByDateDto;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,15 +34,17 @@ public class ShowtimesServiceImpl implements ShowtimesService {
     private final MovieRepository movieRepository;
     private final StudioRepository studioRepository;
     private final SeatsRepository seatsRepository;
-    private final ShowtimeSeatRepository showtimeSeatRepository;
+    private final BookingSeatRepository bookingSeatRepository;
 
     @Override
     @Transactional(readOnly = true)
     public List<ShowtimesByDateDto> listByMovieAndDate(Long movieId, LocalDate date) {
         List<Showtimes> list = showtimesRepository
                 .findShowtimesByMovieAndDateOrderByStudioAndTime(movieId, date);
+
         Map<Long, List<Showtimes>> byStudio = list.stream().collect(
                 Collectors.groupingBy(s -> s.getStudio().getStudio_id(), LinkedHashMap::new, Collectors.toList()));
+
         List<ShowtimesByDateDto> result = new ArrayList<>();
         for (Map.Entry<Long, List<Showtimes>> e : byStudio.entrySet()) {
             Long studioId = e.getKey();
@@ -56,12 +57,10 @@ public class ShowtimesServiceImpl implements ShowtimesService {
         return result;
     }
 
-    // ===== NEW: list all flat (aman untuk JSON)
     @Override
     @Transactional(readOnly = true)
     public List<Map<String, Object>> listAllFlat() {
         List<Showtimes> list = showtimesRepository.findAll();
-
         list.sort(Comparator
                 .comparing(Showtimes::getSchedule_date)
                 .thenComparing(Showtimes::getSchedule_time)
@@ -82,24 +81,20 @@ public class ShowtimesServiceImpl implements ShowtimesService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public SeatMapDto seatMap(Long scheduleId) {
         Showtimes st = showtimesRepository.findById(scheduleId)
                 .orElseThrow(() -> new NotFoundException("Showtime not found"));
+
         Long studioId = st.getStudio().getStudio_id();
-        List<Seats> seats = seatsRepository.findByStudio_Studio_idOrderBySeat_labelAscCol_numberAsc(studioId);
-        Map<Long, ShowtimeSeat> status = showtimeSeatRepository.findByShowtime_Schedule_id(scheduleId)
-                .stream().collect(Collectors.toMap(x -> x.getSeat().getSeat_id(), x -> x));
+        List<Seats> seats = seatsRepository.findByStudioSorted(studioId);
+
+        Set<Long> taken = new HashSet<>(bookingSeatRepository.findSeatIdsBySchedule(scheduleId));
+
         List<SeatDto> dto = new ArrayList<>();
         for (Seats s : seats) {
-            String stt = "AVAILABLE";
-            ShowtimeSeat ss = status.get(s.getSeat_id());
-            if (ss != null) {
-                if ("HOLD".equalsIgnoreCase(ss.getStatus()) || "BOOKED".equalsIgnoreCase(ss.getStatus())
-                        || "PAID".equalsIgnoreCase(ss.getStatus())) {
-                    stt = ss.getStatus();
-                }
-            }
-            dto.add(new SeatDto(s.getSeat_id(), s.getSeat_label(), s.getCol_number(), stt));
+            String status = taken.contains(s.getSeat_id()) ? "BOOKED" : "AVAILABLE";
+            dto.add(new SeatDto(s.getSeat_id(), s.getSeat_label(), s.getCol_number(), status));
         }
         return new SeatMapDto(studioId, scheduleId, dto);
     }

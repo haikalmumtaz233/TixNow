@@ -1,6 +1,5 @@
+// ===== BookingService.java
 package com.example.serverapp.service;
-
-// ===== Interface
 
 import com.example.serverapp.models.Booking;
 import com.example.serverapp.service.dto.BookingPendingDto;

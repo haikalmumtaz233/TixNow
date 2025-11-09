@@ -1,6 +1,5 @@
+// ===== BookingSeatRepository.java
 package com.example.serverapp.repository;
-
-// ===== Repository
 
 import com.example.serverapp.models.BookingSeat;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -8,13 +7,13 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface BookingSeatRepository extends JpaRepository<BookingSeat, Long> {
 
-    @Query("select bs from BookingSeat bs where bs.booking.booking_id = :bookingId")
-    List<BookingSeat> findByBooking_Booking_id(@Param("bookingId") Long bookingId);
+    // ===== Queries
+    @Query("select bs.seat.seat_id from BookingSeat bs where bs.booking.schedule.schedule_id = :scheduleId")
+    List<Long> findSeatIdsBySchedule(@Param("scheduleId") Long scheduleId);
 
-    @Query("select bs from BookingSeat bs where bs.ticket_code = :ticketCode")
-    Optional<BookingSeat> findByTicket_code(@Param("ticketCode") String ticketCode);
+    @Query("select count(bs.id) from BookingSeat bs where bs.booking.schedule.schedule_id = :scheduleId and bs.seat.seat_id in :seatIds")
+    long countTakenSeats(@Param("scheduleId") Long scheduleId, @Param("seatIds") List<Long> seatIds);
 }

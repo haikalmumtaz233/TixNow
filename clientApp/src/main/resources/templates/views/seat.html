@@ -86,10 +86,18 @@
             </aside>
         </div>
 
-        <script>
+        <!-- ===== Logic Seats & CTA ===== -->
+        <script th:inline="javascript">
             (function () {
-                const price = 40000;
+                const unitPrice = /*[[${price}]]*/ 0;
+                const movieId = /*[[${movieId}]]*/ 0;
+                const scheduleId = /*[[${selectedScheduleId}]]*/ 0;
+                const dateStr = /*[['${dateStr}']]*/ '';
+                const timeStr = /*[['${timeStr}']]*/ '';
+                const studio = /*[['${studio}']]*/ '';
+
                 const seats = new Set();
+
                 document.querySelectorAll('.seat').forEach(btn => {
                     if (btn.classList.contains('sel')) seats.add(btn.dataset.seat);
                     btn.addEventListener('click', () => {
@@ -100,11 +108,29 @@
                         render();
                     });
                 });
+
+                const seatListEl = document.getElementById('seatList');
+                const totalEl = document.getElementById('totalPrice');
+                const payBtn = document.querySelector('.cta-primary');
+
+                function rupiah(n) { return 'Rp ' + Number(n).toLocaleString('id-ID') + ',-'; }
+
                 function render() {
-                    const list = Array.from(seats).sort((a, b) => a.localeCompare(b)).join(', ');
-                    document.getElementById('seatList').textContent = list || '-';
-                    document.getElementById('totalPrice').textContent = 'Rp ' + (seats.size * price).toLocaleString('id-ID') + ',-';
+                    const list = Array.from(seats).sort((a, b) => a.localeCompare(b));
+                    const total = list.length * unitPrice;
+                    seatListEl.textContent = list.length ? list.join(', ') : '-';
+                    totalEl.textContent = rupiah(total);
+                    const qs = new URLSearchParams({
+                        movieId: movieId,
+                        scheduleId: scheduleId,
+                        seats: list.join(','),
+                        date: dateStr,
+                        time: timeStr,
+                        studio: studio
+                    });
+                    payBtn.href = `/booking/receipt?${qs.toString()}`;
                 }
+
                 render();
             })();
         </script>
