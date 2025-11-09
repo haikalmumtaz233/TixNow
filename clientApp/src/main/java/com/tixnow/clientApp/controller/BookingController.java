@@ -4,6 +4,7 @@ package com.tixnow.clientApp.controller;
 import com.tixnow.clientApp.dto.BookingPendingDto;
 import com.tixnow.clientApp.dto.CreateBookingRequest;
 import com.tixnow.clientApp.services.BookingApiService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -12,30 +13,13 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Controller
 @RequiredArgsConstructor
 public class BookingController {
 
-        // ===== Fields
         private final BookingApiService bookingApiService;
-
-        // ===== Helpers
-        private static List<Long> parseSeatIds(String csv, List<Long> list) {
-                if (list != null && !list.isEmpty())
-                        return list;
-                List<Long> out = new ArrayList<>();
-                if (StringUtils.hasText(csv)) {
-                        for (String s : csv.split(",")) {
-                                String t = s.trim();
-                                if (!t.isEmpty())
-                                        out.add(Long.parseLong(t));
-                        }
-                }
-                return out;
-        }
 
         private static Long toLongOrNull(String value) {
                 if (!StringUtils.hasText(value))
@@ -50,18 +34,61 @@ public class BookingController {
                 }
         }
 
-        // ===== Checkout (POST)
+        private static List<Long> parseCsvToLongs(String csv) {
+                List<Long> out = new ArrayList<>();
+                if (!StringUtils.hasText(csv))
+                        return out;
+                String[] parts = csv.split("[,;\\s]+");
+                for (String p : parts) {
+                        String t = p.trim();
+                        if (t.isEmpty())
+                                continue;
+                        try {
+                                out.add(Long.valueOf(t));
+                        } catch (NumberFormatException ignored) {
+                        }
+                }
+                return out;
+        }
+
+        private static List<Long> extractSeatIds(HttpServletRequest request,
+                        List<Long> seatIdsParam,
+                        String seatIdsCsvParam) {
+                if (seatIdsParam != null && !seatIdsParam.isEmpty())
+                        return seatIdsParam;
+                if (StringUtils.hasText(seatIdsCsvParam))
+                        return parseCsvToLongs(seatIdsCsvParam);
+
+                List<Long> out = new ArrayList<>();
+                Map<String, String[]> map = request.getParameterMap();
+                String[] candidates = new String[] { "seat_ids", "selectedSeatIds", "selected_ids", "selected", "seats",
+                                "ids" };
+                for (String key : candidates) {
+                        if (map.containsKey(key)) {
+                                for (String v : map.get(key))
+                                        out.addAll(parseCsvToLongs(v));
+                        }
+                }
+                return out;
+        }
+
         @PostMapping({ "/booking/checkout", "/movie/{movieId}/seats/checkout" })
-        public String checkout(@RequestParam("scheduleId") String scheduleIdStr,
+        public String checkout(@RequestParam(value = "scheduleId", required = false) String scheduleIdStr,
                         @RequestParam(value = "seatIds", required = false) List<Long> seatIds,
                         @RequestParam(value = "seatIdsCsv", required = false) String seatIdsCsv,
+                        HttpServletRequest request,
                         HttpSession session) {
 
                 Long scheduleId = toLongOrNull(scheduleIdStr);
+                if (scheduleId == null) {
+                        Object s = session.getAttribute("ACTIVE_SCHEDULE");
+                        if (s instanceof Long l)
+                                scheduleId = l;
+                }
                 if (scheduleId == null)
                         return "redirect:/";
 
-                List<Long> finalSeatIds = parseSeatIds(seatIdsCsv, seatIds);
+                List<Long> finalSeatIds = extractSeatIds(request, seatIds, seatIdsCsv);
                 if (finalSeatIds.isEmpty())
                         return "redirect:/";
 
@@ -69,43 +96,41 @@ public class BookingController {
                 req.setScheduleId(scheduleId);
                 req.setSeatIds(finalSeatIds);
 
-                BookingPendingDto booking = bookingApiService.createBooking(req);
+                BookingPendingDto booking = bookingApiService.createBooking(req, session);
                 session.setAttribute("LAST_BOOKING", booking);
 
                 return "redirect:/receipt/" + booking.getBookingId();
         }
 
-        // ===== Seat Page Finish Payment Fallback (GET/POST)
         @RequestMapping(value = "/booking/receipt", method = { RequestMethod.GET, RequestMethod.POST })
         public String finishFromSeat(@RequestParam(value = "scheduleId", required = false) String scheduleIdStr,
                         @RequestParam(value = "seatIds", required = false) List<Long> seatIds,
                         @RequestParam(value = "seatIdsCsv", required = false) String seatIdsCsv,
+                        HttpServletRequest request,
                         HttpSession session) {
 
                 Long scheduleId = toLongOrNull(scheduleIdStr);
-                if (scheduleId != null) {
-                        List<Long> finalSeatIds = parseSeatIds(seatIdsCsv, seatIds);
-                        if (finalSeatIds.isEmpty())
-                                return "redirect:/";
-
-                        CreateBookingRequest req = new CreateBookingRequest();
-                        req.setScheduleId(scheduleId);
-                        req.setSeatIds(finalSeatIds);
-
-                        BookingPendingDto booking = bookingApiService.createBooking(req);
-                        session.setAttribute("LAST_BOOKING", booking);
-                        return "redirect:/receipt/" + booking.getBookingId();
+                if (scheduleId == null) {
+                        Object s = session.getAttribute("ACTIVE_SCHEDULE");
+                        if (s instanceof Long l)
+                                scheduleId = l;
                 }
+                if (scheduleId == null)
+                        return "redirect:/";
 
-                BookingPendingDto last = (BookingPendingDto) session.getAttribute("LAST_BOOKING");
-                if (last != null) {
-                        return "redirect:/receipt/" + last.getBookingId();
-                }
+                List<Long> finalSeatIds = extractSeatIds(request, seatIds, seatIdsCsv);
+                if (finalSeatIds.isEmpty())
+                        return "redirect:/";
 
-                return "redirect:/";
+                CreateBookingRequest req = new CreateBookingRequest();
+                req.setScheduleId(scheduleId);
+                req.setSeatIds(finalSeatIds);
+
+                BookingPendingDto booking = bookingApiService.createBooking(req, session);
+                session.setAttribute("LAST_BOOKING", booking);
+                return "redirect:/receipt/" + booking.getBookingId();
         }
 
-        // ===== Receipt (GET)
         @GetMapping("/receipt/{bookingId}")
         public String receipt(@PathVariable Long bookingId, HttpSession session, Model model) {
                 BookingPendingDto last = (BookingPendingDto) session.getAttribute("LAST_BOOKING");

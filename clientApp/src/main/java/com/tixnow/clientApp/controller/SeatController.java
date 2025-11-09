@@ -1,6 +1,6 @@
+// ===== Controller
 package com.tixnow.clientApp.controller;
 
-// ===== Controller
 import com.tixnow.clientApp.dto.MovieDto;
 import com.tixnow.clientApp.services.MoviesApiService;
 import jakarta.servlet.http.HttpSession;
@@ -25,7 +25,6 @@ public class SeatController {
     private final RestClient restClient;
     private final MoviesApiService moviesApi;
 
-    // ===== Helpers =====
     private String fmtDate(String iso) {
         try {
             LocalDate d = LocalDate.parse(iso);
@@ -43,7 +42,6 @@ public class SeatController {
         return "Rp " + nf.format(v);
     }
 
-    // ===== Seats Page =====
     @GetMapping(value = "/movie/{movieId}/seats", params = "scheduleId")
     public String seatsPage(@PathVariable Long movieId,
             @RequestParam Long scheduleId,
@@ -60,26 +58,36 @@ public class SeatController {
                 .body(Map.class);
 
         Long studioId = ((Number) seatMap.get("studioId")).longValue();
+        @SuppressWarnings("unchecked")
         List<Map<String, Object>> seats = (List<Map<String, Object>>) seatMap.get("seats");
 
         SortedSet<String> rows = new TreeSet<>();
         int maxCol = 0;
         Set<String> reserved = new HashSet<>();
+        Map<String, Long> labelToId = new HashMap<>();
+
         for (Map<String, Object> s : seats) {
-            String r = String.valueOf(s.get("seatLabel"));
-            int c = ((Number) s.get("colNumber")).intValue();
-            rows.add(r);
-            if (c > maxCol)
-                maxCol = c;
+            String rowLbl = String.valueOf(s.get("seatLabel"));
+            int col = ((Number) s.get("colNumber")).intValue();
+            rows.add(rowLbl);
+            if (col > maxCol)
+                maxCol = col;
+
             String st = String.valueOf(s.get("status"));
             if (!"AVAILABLE".equalsIgnoreCase(st)) {
-                reserved.add(r + c);
+                reserved.add(rowLbl + col);
+            }
+
+            Number idNum = (Number) (s.get("seatId") != null ? s.get("seatId") : s.get("seat_id"));
+            if (idNum != null) {
+                labelToId.put(rowLbl + col, idNum.longValue());
             }
         }
 
         MovieDto movie = moviesApi.detail(movieId);
 
         if (date == null || time == null || price == null) {
+            @SuppressWarnings("unchecked")
             List<Map<String, Object>> flat = restClient.get()
                     .uri("/admin/showtimes")
                     .retrieve()
@@ -115,7 +123,9 @@ public class SeatController {
         model.addAttribute("rows", new ArrayList<>(rows));
         model.addAttribute("seatsPerRow", maxCol);
         model.addAttribute("reserved", reserved);
-        model.addAttribute("preselected", Collections.emptySet());
+        model.addAttribute("labelToId", labelToId);
+
+        model.addAttribute("payments", List.of("Gopay", "OVO", "DANA", "ShopeePay", "LinkAja"));
 
         session.setAttribute("SELECTED_MOVIE_ID", movieId);
         session.setAttribute("SELECTED_SCHEDULE_ID", scheduleId);
