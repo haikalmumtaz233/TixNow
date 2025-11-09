@@ -1,22 +1,28 @@
 package com.example.serverapp.service;
 
-import com.example.serverapp.service.dto.*;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import com.example.serverapp.models.Showtimes;
+import com.example.serverapp.service.dto.SeatMapDto;
+import com.example.serverapp.service.dto.ShowtimesByDateDto;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
+import java.util.Map;
 
 public interface ShowtimesService {
+    List<ShowtimesByDateDto> listByMovieAndDate(Long movieId, LocalDate date);
 
-    List<ShowtimesDto> getAll();
+    // NEW: list all as flat maps (hindari lazy proxy JSON)
+    List<Map<String, Object>> listAllFlat();
 
-    Page<ShowtimesDto> list(Pageable pageable);
+    SeatMapDto seatMap(Long scheduleId);
 
-    ShowtimesDto get(Long id);
+    Showtimes create(Long movieId, Long studioId, LocalDate date, LocalTime time, BigDecimal price);
 
-    ShowtimesDto create(ShowtimesCreateRequest req);
+    Showtimes update(Long scheduleId, Long movieId, Long studioId, LocalDate date, LocalTime time, BigDecimal price);
 
-    ShowtimesDto update(Long id, ShowtimesUpdateRequest req);
+    void delete(Long scheduleId);
 
-    void delete(Long id);
+    Showtimes findById(Long scheduleId);
 }

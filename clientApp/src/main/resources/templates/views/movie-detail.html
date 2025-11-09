@@ -5,16 +5,15 @@
 
         <!-- ===== Hero ===== -->
         <section class="md-hero">
-            <img class="md-poster" th:src="@{/img/poster-kny.png}" alt="Poster">
+            <img class="md-poster" th:src="@{${imgUrl}}" alt="Poster">
             <div>
-                <h3 class="md-title" th:text="${title} ?: 'DEMON SLAYER — KIMETSU NO YAIBA: INFINITY CASTLE'">TITLE</h3>
-
+                <h3 class="md-title" th:text="${title}">TITLE</h3>
                 <div class="md-meta">
-                    <span>Genre</span> <strong th:text="${genre} ?: 'Animation, Action'">Animation</strong>
-                    <span>Durasi</span> <strong th:text="${duration} ?: '2 Jam 35 Menit'">2 Jam 35 Menit</strong>
-                    <span>Sutradara</span> <strong th:text="${director} ?: 'Haruo Sotozaki'">Haruo Sotozaki</strong>
+                    <span>Genre</span> <strong th:text="${genre}">-</strong>
+                    <span>Durasi</span> <strong th:text="${durationText}">-</strong>
+                    <span>Sutradara</span> <strong th:text="${director}">-</strong>
                     <span>Rating Usia</span>
-                    <div><span class="badge-age" th:text="${age} ?: 'D17+'">D17+</span></div>
+                    <div><span class="badge-age" th:text="${age}">-</span></div>
                 </div>
             </div>
         </section>
@@ -22,92 +21,36 @@
         <!-- ===== Sinopsis ===== -->
         <section class="md-section">
             <div class="section-head">SINOPSIS</div>
-            <p class="mb-0"
-                th:text="${synopsis} ?: 'The Demon Slayer Corps are drawn into the Infinity Castle where the final battle against Muzan Kibutsuji begins. Tanjirō, Nezuko, and the Hashira face terrifying Upper Rank demons in a desperate fight.'">
-                Synopsis text
-            </p>
+            <p class="mb-0" th:text="${synopsis}">Synopsis</p>
         </section>
 
         <!-- ===== Date Picker ===== -->
         <section class="md-section">
             <div class="section-head">PILIH JADWAL TANGGAL</div>
-            <div class="date-scroll">
-                <button type="button" class="btn date-chip active">
-                    <span>05 Nov</span><small>HARI INI</small>
-                </button>
-                <button type="button" class="btn date-chip">
-                    <span>06 Nov</span><small>KAM</small>
-                </button>
-                <button type="button" class="btn date-chip">
-                    <span>07 Nov</span><small>JUM</small>
-                </button>
-                <button type="button" class="btn date-chip">
-                    <span>08 Nov</span><small>SAB</small>
-                </button>
-                <button type="button" class="btn date-chip">
-                    <span>09 Nov</span><small>MIN</small>
-                </button>
-                <button type="button" class="btn date-chip">
-                    <span>10 Nov</span><small>SEN</small>
-                </button>
-                <button type="button" class="btn date-chip">
-                    <span>11 Nov</span><small>SEL</small>
-                </button>
+            <div class="date-scroll" id="dateChips" th:data-initial-date="${activeDate}">
+                <a class="btn date-chip" th:each="d : ${dateChips}" th:attr="data-date=${d.date}"
+                    th:href="@{/movie/{id}(id=${movie.id}, date=${d.date})}" th:classappend="${d.active} ? ' active'">
+                    <span th:text="${d.labelDate}">05 Nov</span>
+                    <small th:text="${d.labelDay}">KAM</small>
+                </a>
             </div>
         </section>
 
-        <!-- ===== Showtimes ===== -->
+        <!-- ===== Showtimes container ===== -->
         <section class="md-section">
-            <div class="brand-group">
-                <div class="brand-head">XXI</div>
-
-                <div class="studio-row">
-                    <div class="studio-title">Studio 1 Reguler</div>
-                    <div class="slot-grid">
-                        <button class="btn slot"><span>12.40</span><small>35.000</small></button>
-                        <button class="btn slot"><span>15.45</span><small>35.000</small></button>
-                        <button class="btn slot"><span>16.40</span><small>35.000</small></button>
-                        <button class="btn slot active"><span>17.50</span><small>35.000</small></button>
-                        <button class="btn slot"><span>18.35</span><small>35.000</small></button>
-                        <button class="btn slot"><span>19.00</span><small>35.000</small></button>
-                        <button class="btn slot"><span>20.30</span><small>35.000</small></button>
-                    </div>
-                </div>
-
-                <div class="studio-row">
-                    <div class="studio-title">Studio 2 VIP</div>
-                    <div class="slot-grid">
-                        <button class="btn slot"><span>17.50</span><small>50.000</small></button>
-                        <button class="btn slot"><span>18.55</span><small>50.000</small></button>
-                        <button class="btn slot"><span>19.45</span><small>50.000</small></button>
-                        <button class="btn slot"><span>20.25</span><small>50.000</small></button>
-                        <button class="btn slot"><span>21.35</span><small>50.000</small></button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="brand-group">
-                <div class="brand-head">CGV</div>
-                <div class="studio-row">
-                    <div class="studio-title">Studio 1 Reguler</div>
-                    <div class="slot-grid">
-                        <button class="btn slot"><span>17.50</span><small>35.000</small></button>
-                        <button class="btn slot"><span>18.35</span><small>35.000</small></button>
-                        <button class="btn slot"><span>19.00</span><small>35.000</small></button>
-                        <button class="btn slot"><span>20.30</span><small>35.000</small></button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="brand-group">
-                <div class="brand-head">Cinepolis</div>
-                <div class="studio-row">
-                    <div class="studio-title">Studio 2 VIP</div>
-                    <div class="slot-grid">
-                        <button class="btn slot"><span>17.50</span><small>50.000</small></button>
-                        <button class="btn slot"><span>18.55</span><small>50.000</small></button>
-                        <button class="btn slot"><span>19.45</span><small>50.000</small></button>
-                        <button class="btn slot"><span>20.25</span><small>50.000</small></button>
+            <div id="showtimesContainer">
+                <div class="brand-group" th:each="s : ${showtimes}">
+                    <div class="brand-head" th:text="${s.studioName}">Studio</div>
+                    <div class="studio-row">
+                        <div class="studio-title" th:text="'Studio ID ' + ${s.studioId}">Studio</div>
+                        <div class="slot-grid">
+                            <button class="btn slot" th:each="slot : ${s.slots}"
+                                th:attr="data-schedule-id=${slot.scheduleId},data-time=${slot.time},data-studio=${s.studioName},data-studio-id=${s.studioId},data-price=${slot.price}">
+                                <span th:text="${slot.time}">17.50</span>
+                                <small
+                                    th:text="${#numbers.formatDecimal(slot.price, 0, 'COMMA', 0, 'POINT')}">35.000</small>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -117,15 +60,122 @@
         <div class="sticky-cta-bar mt-3">
             <div class="container d-flex align-items-center justify-content-between gap-3">
                 <div class="sticky-cta-title">
-                    <span th:text="${title} ?: 'DEMON SLAYER — KIMETSU NO YAIBA: THE MOVIE — INFINITY CASTLE'">FULL
-                        TITLE</span>
-                    <span style="font-weight: 400;">· 05 Nov · 17:50 · XXI Studio 1</span>
+                    <span th:text="${title}">TITLE</span>
+                    <span style="font-weight: 400;">· <span id="stickyDate"></span></span>
                 </div>
-                <a th:href="@{'/movie/' + (${id} ?: 1) + '/seats'}" class="btn cta-btn">
+                <a id="ctaSeatBtn" href="#" class="btn cta-btn disabled" aria-disabled="true">
                     Lanjut Pilih Kursi <i class="bi bi-arrow-right-circle"></i>
                 </a>
             </div>
         </div>
+
+        <!-- ===== Script ===== -->
+        <script th:inline="javascript">
+            (function () {
+                const MOVIE_ID = /*[[${movie.id}]]*/ 0;
+                const BASE_API = 'http://localhost:8080';
+                const dateScroll = document.getElementById('dateChips');
+                const showtimesEl = document.getElementById('showtimesContainer');
+                const stickyDateEl = document.getElementById('stickyDate');
+                const ctaBtn = document.getElementById('ctaSeatBtn');
+
+                let selectedDate = dateScroll?.dataset?.initialDate;
+                let selected = null;
+
+                function fmtDate(idate) {
+                    const d = new Date(idate);
+                    return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+                }
+
+                function enableCTA(enable) {
+                    if (enable) {
+                        ctaBtn.classList.remove('disabled');
+                        ctaBtn.removeAttribute('aria-disabled');
+                    } else {
+                        ctaBtn.classList.add('disabled');
+                        ctaBtn.setAttribute('aria-disabled', 'true');
+                        ctaBtn.setAttribute('href', '#');
+                    }
+                }
+
+                function bindSlotClicks() {
+                    showtimesEl.querySelectorAll('.slot').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            showtimesEl.querySelectorAll('.slot.active').forEach(x => x.classList.remove('active'));
+                            btn.classList.add('active');
+
+                            selected = {
+                                scheduleId: Number(btn.dataset.scheduleId),
+                                time: btn.dataset.time,
+                                date: selectedDate,
+                                studioName: btn.dataset.studio,
+                                studioId: Number(btn.dataset.studioId),
+                                price: btn.dataset.price
+                            };
+
+                            stickyDateEl.textContent = `${fmtDate(selected.date)} · ${selected.time}`;
+                            ctaBtn.href = `/movie/${MOVIE_ID}/seats?scheduleId=${selected.scheduleId}`;
+                            enableCTA(true);
+                        });
+                    });
+                }
+
+                function renderStudios(groups) {
+                    showtimesEl.innerHTML = (groups || []).map(g => {
+                        const studioName = g.studioName || '';
+                        const studioId = g.studioId;
+                        const slots = (g.slots || g.times || []);
+                        const slotHtml = slots.map(slot => {
+                            const sid = slot.scheduleId;
+                            const time = slot.time || slot.scheduleTime;
+                            const price = slot.price;
+                            const active = (selected && selected.scheduleId === sid) ? ' active' : '';
+                            return `<button class="btn slot${active}" data-schedule-id="${sid}" data-time="${time}" data-studio="${studioName}" data-studio-id="${studioId}" data-price="${price}">
+                        <span>${time}</span><small>${Number(price).toLocaleString('id-ID')}</small>
+                      </button>`;
+                        }).join('');
+                        return `<div class="brand-group">
+                      <div class="brand-head">${studioName}</div>
+                      <div class="studio-row">
+                        <div class="studio-title">Studio ID ${studioId}</div>
+                        <div class="slot-grid">${slotHtml}</div>
+                      </div>
+                    </div>`;
+                    }).join('');
+                    bindSlotClicks();
+                }
+
+                async function loadShowtimes(dateIso) {
+                    const res = await fetch(`${BASE_API}/api/movies/${MOVIE_ID}/showtimes?date=${dateIso}`, { mode: 'cors' });
+                    if (!res.ok) throw new Error('Network');
+                    const data = await res.json();
+                    renderStudios(data);
+                    selected = null;
+                    stickyDateEl.textContent = fmtDate(dateIso);
+                    enableCTA(false);
+                }
+
+                // progressive enhancement: coba fetch; jika gagal, fallback ke refresh
+                dateScroll.querySelectorAll('.date-chip').forEach(chip => {
+                    chip.addEventListener('click', async (e) => {
+                        e.preventDefault();
+                        const href = chip.getAttribute('href');
+                        dateScroll.querySelectorAll('.date-chip').forEach(x => x.classList.remove('active'));
+                        chip.classList.add('active');
+                        selectedDate = chip.getAttribute('data-date');
+                        try {
+                            await loadShowtimes(selectedDate);
+                        } catch (err) {
+                            window.location.href = href;
+                        }
+                    });
+                });
+
+                stickyDateEl.textContent = fmtDate(selectedDate);
+                bindSlotClicks();
+                enableCTA(false);
+            })();
+        </script>
 
     </th:block>
 </th:block>

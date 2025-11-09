@@ -2,14 +2,13 @@ package com.example.serverapp.models;
 
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.time.Instant;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "payments", indexes = {
-        @Index(name = "idx_payment_booking", columnList = "booking_id")
+        @Index(name = "ux_payment_booking", columnList = "booking_id", unique = true)
 })
 @Getter
 @Setter
@@ -24,8 +23,8 @@ public class Payments implements Serializable {
     @EqualsAndHashCode.Include
     private Long payment_id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "booking_id", nullable = false)
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "booking_id", nullable = false, unique = true)
     private Booking booking;
 
     @Column(nullable = false, length = 50)
@@ -37,6 +36,5 @@ public class Payments implements Serializable {
     @Column(nullable = false, length = 30)
     private String payment_status;
 
-    @Column(name = "paid_at")
-    private Instant paid_at;
+    private LocalDateTime paid_at;
 }

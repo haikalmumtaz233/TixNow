@@ -1,15 +1,13 @@
 package com.example.serverapp.service.dto;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import lombok.Getter;
-import lombok.Setter;
-
-@Getter
-@Setter
 public class StudioCreateRequest {
-    @NotNull
-    private Long seatId;
-    @NotBlank
-    private String studioName;
+    private String studio_name;
+
+    public String getStudio_name() {
+        return studio_name;
+    }
+
+    public void setStudio_name(String studio_name) {
+        this.studio_name = studio_name;
+    }
 }

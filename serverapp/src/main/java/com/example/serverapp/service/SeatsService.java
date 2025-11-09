@@ -1,22 +1,21 @@
 package com.example.serverapp.service;
 
-import com.example.serverapp.service.dto.*;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+// ===== Interface
+
+import com.example.serverapp.models.Seats;
 
 import java.util.List;
 
 public interface SeatsService {
+    Seats create(Long studioId, String seatLabel, Integer colNumber);
 
-    List<SeatDto> getAll();
+    Seats findById(Long seatId);
 
-    Page<SeatDto> list(Pageable pageable);
+    List<Seats> findByStudio(Long studioId);
 
-    SeatDto get(Long id);
+    Seats toggleDisabled(Long seatId, boolean disabled);
 
-    SeatDto create(SeatCreateRequest req);
+    Seats updatePosition(Long seatId, String seatLabel, Integer colNumber);
 
-    SeatDto update(Long id, SeatUpdateRequest req);
-
-    void delete(Long id);
+    void delete(Long seatId);
 }

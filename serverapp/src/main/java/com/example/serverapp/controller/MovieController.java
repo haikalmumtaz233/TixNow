@@ -1,54 +1,52 @@
 package com.example.serverapp.controller;
 
+// ===== Controller
+
 import com.example.serverapp.models.Movie;
 import com.example.serverapp.service.MovieService;
-import com.example.serverapp.service.dto.*;
-import jakarta.validation.Valid;
+import com.example.serverapp.service.dto.MovieCreateRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.*;
-import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/movies")
+@RequestMapping
 @RequiredArgsConstructor
 public class MovieController {
 
-    private final MovieService service;
+    private final MovieService movieService;
 
-    @GetMapping("/")
-    public List<Movie> getAllMovies() {
-        return service.getAll();
+    @GetMapping("/api/movies")
+    public List<Movie> list() {
+        return movieService.findAll();
     }
 
-    @GetMapping
-    public Page<MovieDto> list(@RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(required = false) String q) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("movie_name").ascending());
-        return service.list(pageable, q);
+    @GetMapping("/api/movies/{id}")
+    public Movie detail(@PathVariable Long id) {
+        return movieService.findById(id);
     }
 
-    @GetMapping("/{id}")
-    public MovieDto get(@PathVariable Long id) {
-        return service.get(id);
+    @PostMapping("/admin/movies")
+    public Movie create(@RequestBody MovieCreateRequest req) {
+        Movie m = new Movie();
+        m.setMovie_name(req.getMovie_name());
+        m.setMovie_genre(req.getMovie_genre());
+        m.setMovie_duration(req.getMovie_duration());
+        m.setMovie_description(req.getMovie_description());
+        m.setMovie_poster(req.getMovie_poster());
+        m.setMovie_age_rating(req.getMovie_age_rating());
+        m.setMovie_director(req.getMovie_director());
+        return movieService.create(m);
     }
 
-    @PostMapping
-    public ResponseEntity<MovieDto> create(@Valid @RequestBody MovieCreateRequest req) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(req));
+    @PutMapping("/admin/movies/{id}")
+    public Movie update(@PathVariable Long id, @RequestBody Movie payload) {
+        return movieService.update(id, payload);
     }
 
-    @PutMapping("/{id}")
-    public MovieDto update(@PathVariable Long id, @Valid @RequestBody MovieUpdateRequest req) {
-        return service.update(id, req);
-    }
-
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @DeleteMapping("/admin/movies/{id}")
     public void delete(@PathVariable Long id) {
-        service.delete(id);
+        movieService.delete(id);
     }
 }

@@ -1,54 +1,37 @@
 package com.example.serverapp.controller;
 
-// import com.example.serverapp.models.Payments;
-import com.example.serverapp.service.PaymentsService;
-import com.example.serverapp.service.dto.*;
-import jakarta.validation.Valid;
+// ===== Controller
+
+import com.example.serverapp.service.PaymentService;
+import com.example.serverapp.service.dto.BookingConfirmedDto;
+import com.example.serverapp.service.dto.ConfirmPaymentRequest;
+import com.example.serverapp.service.dto.TicketVerifyDto;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.*;
-import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import jakarta.servlet.http.HttpSession;
 
 @RestController
-@RequestMapping("/api/payments")
+@RequestMapping("/api")
 @RequiredArgsConstructor
 public class PaymentsController {
 
-    private final PaymentsService service;
+    private final PaymentService paymentService;
 
-    @GetMapping("/")
-    public List<PaymentsDto> getAllPayments() {
-        return service.getAll();
+    // ===== Confirm mock payment
+    @PostMapping("/bookings/{bookingId}/confirm")
+    public BookingConfirmedDto confirm(@PathVariable Long bookingId,
+            @RequestBody ConfirmPaymentRequest req,
+            HttpSession session) {
+        String username = (String) session.getAttribute("USER_EMAIL");
+        if (username == null)
+            username = "guest";
+        return paymentService.confirm(bookingId, req, username);
     }
 
-    @GetMapping
-    public Page<PaymentsDto> list(@RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(required = false) Long bookingId) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("payment_id").descending());
-        return service.list(pageable, bookingId);
-    }
-
-    @GetMapping("/{id}")
-    public PaymentsDto get(@PathVariable Long id) {
-        return service.get(id);
-    }
-
-    @PostMapping
-    public ResponseEntity<PaymentsDto> create(@Valid @RequestBody PaymentsCreateRequest req) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(req));
-    }
-
-    @PutMapping("/{id}")
-    public PaymentsDto update(@PathVariable Long id, @Valid @RequestBody PaymentsUpdateRequest req) {
-        return service.update(id, req);
-    }
-
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
-        service.delete(id);
+    // ===== Verify ticket QR
+    @GetMapping("/tickets/verify")
+    public TicketVerifyDto verify(@RequestParam String ticketCode) {
+        return paymentService.verify(ticketCode);
     }
 }

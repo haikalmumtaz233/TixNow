@@ -1,52 +1,56 @@
 package com.example.serverapp.controller;
 
+// ===== Controller
+
+import com.example.serverapp.models.Seats;
 import com.example.serverapp.service.SeatsService;
-import com.example.serverapp.service.dto.*;
-import jakarta.validation.Valid;
+import com.example.serverapp.service.dto.SeatCreateRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.*;
-import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/seats")
+@RequestMapping
 @RequiredArgsConstructor
 public class SeatsController {
 
-    private final SeatsService service;
+    private final SeatsService seatsService;
 
-    @GetMapping("/")
-    public List<SeatDto> getAllSeats() {
-        return service.getAll();
+    @GetMapping("/admin/studios/{studioId}/seats")
+    public List<Seats> byStudio(@PathVariable Long studioId) {
+        return seatsService.findByStudio(studioId);
     }
 
-    @GetMapping
-    public Page<SeatDto> list(@RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("seatId").ascending());
-        return service.list(pageable);
+    @GetMapping("/admin/seats/{seatId}")
+    public Seats detail(@PathVariable Long seatId) {
+        return seatsService.findById(seatId);
     }
 
-    @GetMapping("/{id}")
-    public SeatDto get(@PathVariable Long id) {
-        return service.get(id);
+    @PostMapping("/admin/seats")
+    public Seats create(@RequestBody SeatCreateRequest req) {
+        return seatsService.create(req.getStudioId(), req.getSeatLabel(), req.getColNumber());
     }
 
-    @PostMapping
-    public ResponseEntity<SeatDto> create(@Valid @RequestBody SeatCreateRequest req) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(req));
+    @PostMapping("/admin/seats/bulk")
+    public List<Seats> bulk(@RequestBody List<SeatCreateRequest> reqs) {
+        return reqs.stream()
+                .map(r -> seatsService.create(r.getStudioId(), r.getSeatLabel(), r.getColNumber()))
+                .toList();
     }
 
-    @PutMapping("/{id}")
-    public SeatDto update(@PathVariable Long id, @Valid @RequestBody SeatUpdateRequest req) {
-        return service.update(id, req);
+    @PutMapping("/admin/seats/{seatId}")
+    public Seats update(@PathVariable Long seatId, @RequestBody SeatCreateRequest req) {
+        return seatsService.updatePosition(seatId, req.getSeatLabel(), req.getColNumber());
     }
 
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
-        service.delete(id);
+    @PatchMapping("/admin/seats/{seatId}/disabled")
+    public Seats toggle(@PathVariable Long seatId, @RequestParam boolean value) {
+        return seatsService.toggleDisabled(seatId, value);
+    }
+
+    @DeleteMapping("/admin/seats/{seatId}")
+    public void delete(@PathVariable Long seatId) {
+        seatsService.delete(seatId);
     }
 }

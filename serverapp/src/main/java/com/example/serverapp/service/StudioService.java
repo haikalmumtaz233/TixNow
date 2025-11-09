@@ -1,22 +1,21 @@
 package com.example.serverapp.service;
 
-import com.example.serverapp.service.dto.*;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+// ===== Interface
+
+import com.example.serverapp.models.Studio;
 
 import java.util.List;
 
 public interface StudioService {
+    Studio create(String name);
 
-    List<StudioDto> getAll();
+    List<Studio> findAll();
 
-    Page<StudioDto> list(Pageable pageable);
+    Studio findById(Long id);
 
-    StudioDto get(Long id);
-
-    StudioDto create(StudioCreateRequest req);
-
-    StudioDto update(Long id, StudioUpdateRequest req);
+    Studio update(Long id, String name);
 
     void delete(Long id);
+
+    void seedSeats(Long studioId, int rows, int cols, char startRow);
 }

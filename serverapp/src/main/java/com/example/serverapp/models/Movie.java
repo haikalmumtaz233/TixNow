@@ -2,7 +2,6 @@ package com.example.serverapp.models;
 
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.io.Serializable;
 
 @Entity
@@ -20,14 +19,10 @@ public class Movie implements Serializable {
     @EqualsAndHashCode.Include
     private Long movie_id;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "schedule_id", nullable = false)
-    private Showtimes showtimes;
-
     @Column(length = 100)
     private String movie_genre;
 
-    private Integer movie_duration; // minutes
+    private Integer movie_duration;
 
     @Column(nullable = false, length = 200)
     private String movie_name;
@@ -37,4 +32,10 @@ public class Movie implements Serializable {
 
     @Column(length = 255)
     private String movie_poster;
+
+    @Column(length = 12, nullable = false)
+    private String movie_age_rating;
+
+    @Column(length = 128, nullable = false)
+    private String movie_director;
 }

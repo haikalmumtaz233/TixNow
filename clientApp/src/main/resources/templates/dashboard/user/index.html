@@ -1,0 +1,55 @@
+<div th:fragment="content" class="container-fluid px-4">
+  <h1 class="mt-4">Users</h1>
+  <ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+    <li class="breadcrumb-item active">Users</li>
+  </ol>
+
+  <div class="card mb-4 shadow">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span><i class="bi bi-people me-2"></i> User List</span>
+
+    </div>
+
+    <div class="card-body">
+      <div th:if="${#lists.isEmpty(users)}">
+        <p class="text-muted">No users available.</p>
+      </div>
+
+      <table th:if="${!#lists.isEmpty(users)}" class="table table-striped align-middle text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="u, stat : ${users}">
+            <td th:text="${stat.index + 1}"></td>
+            <td th:text="${u.userName}"></td>
+            <td th:text="${u.userEmail}"></td>
+            <td th:text="${u.userRole}"></td>
+            <td class="text-center">
+              <button class="btn btn-warning btn-sm"
+                      data-bs-toggle="modal"
+                      data-bs-target="#editModalUser"
+                      th:attr="data-id=${u.userId},data-name=${u.userName},data-email=${u.userEmail},data-role=${u.userRole}">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+              <a th:href="@{'/dashboard/users/delete/' + ${u.userId}}"
+                 class="btn btn-danger btn-sm"
+                 onclick="return confirm('Delete this user?');">
+                <i class="bi bi-trash"></i>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div th:replace="~{dashboard/user/modals/edit-modal :: editModal}"></div>
+</div>

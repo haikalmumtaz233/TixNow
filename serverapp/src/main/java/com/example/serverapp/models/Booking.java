@@ -2,13 +2,12 @@ package com.example.serverapp.models;
 
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.io.Serializable;
 
 @Entity
 @Table(name = "booking", indexes = {
         @Index(name = "idx_booking_user", columnList = "id_user"),
-        @Index(name = "idx_booking_movie", columnList = "id_movie"),
+        @Index(name = "idx_booking_showtime", columnList = "schedule_id"),
         @Index(name = "uq_ticket_code", columnList = "ticket_code", unique = true)
 })
 @Getter
@@ -29,12 +28,8 @@ public class Booking implements Serializable {
     private User user;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_movie", nullable = false)
-    private Movie movie;
-
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "studio_id", nullable = false)
-    private Studio studio;
+    @JoinColumn(name = "schedule_id", nullable = false)
+    private Showtimes showtime;
 
     @Column(nullable = false, length = 120, unique = true)
     private String ticket_code;
