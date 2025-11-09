@@ -4,7 +4,9 @@ import com.tixnow.clientApp.dto.BookingPendingDto;
 import com.tixnow.clientApp.dto.CreateBookingRequest;
 import com.tixnow.clientApp.dto.TicketView;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -13,19 +15,18 @@ import org.springframework.web.client.RestClient;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class BookingApiService {
 
     private final RestClient restClient;
-    private final String baseUrl;
 
-    public BookingApiService(RestClient restClient, @Value("${backend.api.base-url}") String baseUrl) {
-        this.restClient = restClient;
-        this.baseUrl = baseUrl;
-    }
+    @Value("${backend.api.base-url}")
+    private String baseUrl;
 
-    private RestClient.RequestHeadersSpec<?> withSession(RestClient.RequestHeadersSpec<?> spec, HttpSession session) {
+    private RestClient.RequestHeadersSpec<?> withCookie(RestClient.RequestHeadersSpec<?> spec, HttpSession session) {
         Object jsid = session.getAttribute("BE_JSESSIONID");
         if (jsid == null)
             jsid = session.getAttribute("JSESSIONID");
@@ -35,7 +36,7 @@ public class BookingApiService {
     }
 
     public BookingPendingDto createBooking(CreateBookingRequest req, HttpSession session) {
-        return withSession(restClient.post()
+        return withCookie(restClient.post()
                 .uri(baseUrl + "/api/bookings")
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(req), session)
@@ -43,11 +44,13 @@ public class BookingApiService {
                 .body(BookingPendingDto.class);
     }
 
-    public List<TicketView> listMine(HttpSession session) {
-        TicketView[] body = withSession(restClient.get()
-                .uri(baseUrl + "/api/bookings/me"), session)
+    public List<Map<String, Object>> listMine(HttpSession session) {
+        String jsid = (String) session.getAttribute("BE_JSESSIONID");
+        return restClient.get()
+                .uri("/api/bookings/me")
+                .header(HttpHeaders.COOKIE, jsid != null ? "JSESSIONID=" + jsid : "")
                 .retrieve()
-                .body(TicketView[].class);
-        return body == null ? Collections.emptyList() : Arrays.asList(body);
+                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
+                });
     }
 }

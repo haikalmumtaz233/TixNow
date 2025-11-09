@@ -1,28 +1,27 @@
 package com.tixnow.clientApp.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
-
-import java.math.BigDecimal;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class TicketView {
     private Long bookingId;
     private String code;
     private Long movieId;
     private String title;
-    private String scheduleDate;
-    private String scheduleTime;
+    private String poster;
     private String studioName;
-    private BigDecimal total;
-    private String seatCodes;
-
-    public String getStartIso() {
-        String d = scheduleDate == null ? "" : scheduleDate.trim();
-        String t = scheduleTime == null ? "00:00" : scheduleTime.trim().replace('.', ':');
-        if (t.length() == 4)
-            t = "0" + t;
-        if (t.length() == 5)
-            t = t + ":00";
-        return d + "T" + t;
-    }
+    private String startIso;
+    private String datetimeLabel;
+    private int seatCount;
+    private String seats;
+    private String priceStr;
+    private String status;
+    private String cinema;
+    private String age;
 }

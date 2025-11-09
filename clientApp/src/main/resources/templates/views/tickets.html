@@ -8,11 +8,9 @@
         <section class="tk-head container">
             <h1 class="tk-title">TIKET SAYA</h1>
             <div class="tk-summary">
-                <span class="badge-pill"><span class="dot green"></span><b id="countActive"
-                        th:text="${#lists.size(upcoming)}">0</b> aktif</span>
+                <span class="badge-pill"><span class="dot green"></span><b id="countActive">0</b> aktif</span>
                 <span class="sep">•</span>
-                <span class="badge-pill"><span class="dot gray"></span><b id="countHistory"
-                        th:text="${#lists.size(history)}">0</b> riwayat</span>
+                <span class="badge-pill"><span class="dot gray"></span><b id="countHistory">0</b> riwayat</span>
             </div>
         </section>
 
@@ -34,43 +32,53 @@
         <section class="container tk-lists">
 
             <div id="upcoming" class="tk-list">
-                <article class="ticket-card" th:each="t : ${upcoming}" data-status="active"
-                    th:attr="data-title=${t.title},data-start=${t.startIso},data-code=${t.code}">
+                <article class="ticket-card" th:each="t : ${upcoming}"
+                    th:attr="data-status=${t.status},data-title=${t.title},data-start=${t.startIso},data-cinema=${t.cinema},data-code=${t.code}">
                     <div class="card-left">
-                        <img class="poster" th:src="@{|${t.poster}|}" loading="lazy" alt="Poster" />
+                        <img class="poster" th:src="@{${t.poster}}" loading="lazy" alt="Poster" />
                     </div>
                     <div class="card-center">
-                        <a class="movie-title" th:href="@{|/movie/${t.movieId}|}" th:text="${t.title}">Title</a>
-                        <div class="meta"><span class="status-dot active"></span><span
-                                th:text="${t.studio}">Studio</span></div>
-                        <div class="meta" th:text="${t.date}">Tanggal</div>
-                        <div class="meta-inline"><span class="age-badge">SU</span><span class="price">Harga: <b
-                                    class="price-amt"
-                                    th:text="${#numbers.formatDecimal(t.price,0,'COMMA',0,'POINT')}">0</b></span></div>
-                        <div class="seats" th:text="'Tiket: ' + ${t.seats}">-</div>
+                        <a class="movie-title" th:href="@{'/movie/' + ${t.movieId}}" th:text="${t.title}">TITLE</a>
+                        <div class="meta">
+                            <span class="status-dot"
+                                th:classappend="${t.status}=='active' ? ' active' : ' used'"></span>
+                            <span th:text="${t.studioName}">Studio</span>
+                        </div>
+                        <div class="meta" th:text="${t.datetimeLabel}">-</div>
+                        <div class="meta-inline">
+                            <span class="age-badge" th:text="${t.age}">SU</span>
+                            <span class="price">Harga: <b class="price-amt" th:text="${t.priceStr}">Rp 0,-</b></span>
+                        </div>
+                        <div class="seats" th:utext="${t.seatCount + ' Tiket: <b>' + t.seats + '</b>'}">-</div>
                     </div>
                     <div class="card-right">
-                        <div class="pill active">Aktif</div>
-                        <a class="btn eticket" th:href="@{|/receipt/${t.bookingId}|}">Lihat E-Tiket</a>
+                        <div class="pill" th:classappend="${t.status}=='active' ? ' active' : ' muted'"
+                            th:text="${t.status}=='active' ? 'Aktif' : 'Terpakai'">Aktif</div>
+                        <a class="btn eticket" th:classappend="${t.status}=='active' ? '' : ' muted'"
+                            th:href="@{'/receipt/' + ${t.bookingId}}">Lihat E-Tiket</a>
                     </div>
                 </article>
             </div>
 
             <div id="history" class="tk-list is-hidden">
-                <article class="ticket-card" th:each="t : ${history}" data-status="used"
-                    th:attr="data-title=${t.title},data-start=${t.startIso},data-code=${t.code}">
+                <article class="ticket-card" th:each="t : ${history}"
+                    th:attr="data-status=${t.status},data-title=${t.title},data-start=${t.startIso},data-cinema=${t.cinema},data-code=${t.code}">
                     <div class="card-left">
-                        <img class="poster" th:src="@{|${t.poster}|}" loading="lazy" alt="Poster" />
+                        <img class="poster" th:src="@{${t.poster}}" loading="lazy" alt="Poster" />
                     </div>
                     <div class="card-center">
-                        <a class="movie-title" th:href="@{|/movie/${t.movieId}|}" th:text="${t.title}">Title</a>
-                        <div class="meta"><span class="status-dot used"></span><span th:text="${t.studio}">Studio</span>
+                        <a class="movie-title" th:href="@{'/movie/' + ${t.movieId}}" th:text="${t.title}">TITLE</a>
+                        <div class="meta">
+                            <span class="status-dot"
+                                th:classappend="${t.status}=='active' ? ' active' : ' used'"></span>
+                            <span th:text="${t.studioName}">Studio</span>
                         </div>
-                        <div class="meta" th:text="${t.date}">Tanggal</div>
-                        <div class="meta-inline"><span class="age-badge">SU</span><span class="price">Harga: <b
-                                    class="price-amt"
-                                    th:text="${#numbers.formatDecimal(t.price,0,'COMMA',0,'POINT')}">0</b></span></div>
-                        <div class="seats" th:text="'Tiket: ' + ${t.seats}">-</div>
+                        <div class="meta" th:text="${t.datetimeLabel}">-</div>
+                        <div class="meta-inline">
+                            <span class="age-badge" th:text="${t.age}">SU</span>
+                            <span class="price">Harga: <b class="price-amt" th:text="${t.priceStr}">Rp 0,-</b></span>
+                        </div>
+                        <div class="seats" th:utext="${t.seatCount + ' Tiket: <b>' + t.seats + '</b>'}">-</div>
                     </div>
                     <div class="card-right">
                         <div class="pill muted">Terpakai</div>
@@ -127,8 +135,7 @@
                 const empty = document.getElementById('emptyState');
                 if (visible === 0) { activeList.classList.add('is-hidden'); empty.classList.remove('is-hidden'); }
                 else { activeList.classList.remove('is-hidden'); empty.classList.add('is-hidden'); }
-                document.getElementById('countActive').textContent = document.querySelectorAll('#upcoming .ticket-card:not(.is-hidden)').length;
-                document.getElementById('countHistory').textContent = document.querySelectorAll('#history .ticket-card:not(.is-hidden)').length;
+                updateCounts();
             }
 
             function tickCountdown() {
@@ -142,11 +149,23 @@
             }
             tickCountdown(); setInterval(tickCountdown, 60000);
 
+            function updateCounts() {
+                const active = document.querySelectorAll('#upcoming .ticket-card:not(.is-hidden)').length;
+                const hist = document.querySelectorAll('#history .ticket-card:not(.is-hidden)').length;
+                document.getElementById('countActive').textContent = active;
+                document.getElementById('countHistory').textContent = hist;
+            }
+
             setTimeout(() => {
                 document.getElementById('skeletonWrap').classList.add('is-hidden');
                 document.querySelectorAll('.ticket-card').forEach(c => c.classList.add('reveal'));
                 applyFilters();
-            }, 300);
+            }, 400);
+
+            document.querySelectorAll('.btn.eticket').forEach(btn => {
+                btn.addEventListener('mouseenter', () => btn.classList.add('hovering'));
+                btn.addEventListener('mouseleave', () => btn.classList.remove('hovering'));
+            });
         </script>
 
     </th:block>

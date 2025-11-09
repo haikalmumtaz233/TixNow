@@ -1,34 +1,49 @@
 package com.example.serverapp.controller;
 
 import com.example.serverapp.repository.UserBookingQueryRepository;
-import com.example.serverapp.repository.projection.UserBookingRow;
+import com.example.serverapp.repository.projection.TicketProjection;
 import jakarta.servlet.http.HttpSession;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
-@RequestMapping("/api/bookings")
 public class UserBookingController {
 
-    private final UserBookingQueryRepository repo;
+    private final UserBookingQueryRepository queryRepository;
 
-    public UserBookingController(UserBookingQueryRepository repo) {
-        this.repo = repo;
+    public UserBookingController(UserBookingQueryRepository queryRepository) {
+        this.queryRepository = queryRepository;
     }
 
-    @GetMapping("/me")
-    public List<UserBookingRow> mine(HttpSession session) {
-        Object userId = session.getAttribute("USER_ID");
-        Object email = session.getAttribute("username");
+    @GetMapping("/api/bookings/me")
+    public List<Map<String, Object>> myBookings(HttpSession session) {
+        String email = (String) session.getAttribute("username");
         if (email == null)
-            email = session.getAttribute("userEmail");
-        if (email != null)
-            return repo.findAllByUserEmail(String.valueOf(email));
-        if (userId != null)
-            return repo.findAllByUserId(Long.valueOf(String.valueOf(userId)));
-        throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Not logged in");
+            email = (String) session.getAttribute("email");
+        if (email == null)
+            return List.of();
+
+        List<TicketProjection> rows = queryRepository.findAllForEmail(email);
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (TicketProjection r : rows) {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("bookingId", r.getBookingId());
+            m.put("code", r.getCode());
+            m.put("movieId", r.getMovieId());
+            m.put("title", r.getTitle());
+            m.put("poster", r.getPoster());
+            m.put("scheduleDate", r.getScheduleDate());
+            m.put("scheduleTime", r.getScheduleTime());
+            m.put("studioName", r.getStudioName());
+            m.put("total", r.getTotal());
+            m.put("seatCodes", r.getSeatCodes());
+            out.add(m);
+        }
+        return out;
     }
 }
