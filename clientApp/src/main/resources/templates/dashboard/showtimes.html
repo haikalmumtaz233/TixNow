@@ -1,36 +1,41 @@
-<div th:fragment="content">
-    <div class="card">
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="content">
+    <div class="card shadow-sm">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="card-title">Showtimes</h5>
+            <h5 class="mb-0">Showtimes</h5>
         </div>
         <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Movie</th>
-                            <th>Studio</th>
-                            <th>Date</th>
-                            <th>Time</th>
-                            <th>Price</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr th:each="r : ${rows}">
-                            <td th:text="${r.scheduleId}">-</td>
-                            <td th:text="${r.movieId}">-</td>
-                            <td th:text="${r.studioName != null ? r.studioName : r.studioId}">-</td>
-                            <td th:text="${r.date}">-</td>
-                            <td th:text="${r.time}">-</td>
-                            <td th:text="${r.price}">-</td>
-                        </tr>
-                        <tr th:if="${#lists.isEmpty(rows)}">
-                            <td colspan="6" class="text-center text-muted">Tidak ada data</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div th:if="${loadError}" class="alert alert-danger">Gagal memuat konten.</div>
+            <div th:if="${!loadError}">
+                <div th:if="${#lists.isEmpty(rows)}" class="text-muted">Tidak ada data.</div>
+                <div th:if="${!#lists.isEmpty(rows)}" class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Movie</th>
+                                <th>Studio</th>
+                                <th>Tanggal</th>
+                                <th>Jam</th>
+                                <th>Harga</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="r : ${rows}">
+                                <td th:text="${r.scheduleId}">-</td>
+                                <td th:text="${r.movieId}">-</td>
+                                <td th:text="${r.studioName} ?: ${r.studioId}">-</td>
+                                <td th:text="${r.date}">-</td>
+                                <td th:text="${r.time}">-</td>
+                                <td th:text="${r.price}">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-</div>
+</th:block>
+
+</html>

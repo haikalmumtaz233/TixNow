@@ -1,33 +1,39 @@
-<div th:fragment="content">
-    <div class="card">
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="content">
+    <div class="card shadow-sm">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="card-title">Movies</h5>
+            <h5 class="mb-0">Movies</h5>
         </div>
         <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Title</th>
-                            <th>Genre</th>
-                            <th>Duration</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr th:each="m : ${rows}">
-                            <td th:text="${m.movieId != null ? m.movieId : m.id}">-</td>
-                            <td th:text="${m.movieName != null ? m.movieName : (m.title != null ? m.title : m.name)}">-
-                            </td>
-                            <td th:text="${m.movieGenre != null ? m.movieGenre : m.genre}">-</td>
-                            <td th:text="${m.movieDuration != null ? m.movieDuration : m.duration}">-</td>
-                        </tr>
-                        <tr th:if="${#lists.isEmpty(rows)}">
-                            <td colspan="4" class="text-center text-muted">Tidak ada data</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div th:if="${loadError}" class="alert alert-danger">Gagal memuat konten.</div>
+            <div th:if="${!loadError}">
+                <div th:if="${#lists.isEmpty(rows)}" class="text-muted">Tidak ada data.</div>
+                <div th:if="${!#lists.isEmpty(rows)}" class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Judul</th>
+                                <th>Genre</th>
+                                <th>Durasi</th>
+                                <th>Rating Umur</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="m : ${rows}">
+                                <td th:text="${m.movieId} ?: ${m.id}">-</td>
+                                <td th:text="${m.movieName} ?: ${m.title}">-</td>
+                                <td th:text="${m.movieGenre} ?: ${m.genre}">-</td>
+                                <td th:text="${m.movieDuration} ?: ${m.duration}">-</td>
+                                <td th:text="${m.movieAgeRating} ?: ${m.age}">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-</div>
+</th:block>
+
+</html>

@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-// ===== DTO: AuthResult
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -13,4 +12,16 @@ public class AuthResult {
     private String userName;
     private String userEmail;
     private String userRole;
+
+    public String getRole() {
+        return userRole;
+    }
+
+    public String getName() {
+        return userName;
+    }
+
+    public String getEmail() {
+        return userEmail;
+    }
 }

@@ -9,46 +9,46 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
-@RequestMapping("/auth")
 @RequiredArgsConstructor
+@RequestMapping("/auth")
 public class AuthController {
 
-    private final AuthApiService authApi;
+    private final AuthApiService authApiService;
 
-    // ===== Login =====
     @PostMapping("/login")
-    public ResponseEntity<AuthResult> doLogin(@RequestBody LoginRequest req, HttpSession session) {
-        AuthResult ar = authApi.login(req, session);
-        session.setAttribute("FE_USER", ar);
-        return ResponseEntity.ok(ar);
+    public ResponseEntity<AuthResult> login(@RequestBody Map<String, String> body, HttpSession session) {
+        LoginRequest req = new LoginRequest();
+        req.setEmail(body.get("email"));
+        req.setUserEmail(body.getOrDefault("userEmail", req.getEmail()));
+        req.setPassword(body.get("password"));
+        AuthResult result = authApiService.login(req, session);
+        session.setAttribute("FE_USER", result);
+        return ResponseEntity.ok(result);
     }
 
-    // ===== Register =====
     @PostMapping("/register")
-    public ResponseEntity<AuthResult> doRegister(@RequestBody RegisterRequest req, HttpSession session) {
-        AuthResult ar = authApi.register(req, session);
-        session.setAttribute("FE_USER", ar);
-        return ResponseEntity.ok(ar);
+    public ResponseEntity<AuthResult> register(@RequestBody RegisterRequest req, HttpSession session) {
+        AuthResult result = authApiService.register(req, session);
+        session.setAttribute("FE_USER", result);
+        return ResponseEntity.ok(result);
     }
 
-    // ===== Me =====
     @GetMapping("/me")
     public ResponseEntity<AuthResult> me(HttpSession session) {
-        AuthResult ar = (AuthResult) session.getAttribute("FE_USER");
-        if (ar == null)
-            return ResponseEntity.status(401).build();
-        return ResponseEntity.ok(ar);
+        Object u = session.getAttribute("FE_USER");
+        if (u instanceof AuthResult r)
+            return ResponseEntity.ok(r);
+        AuthResult r = authApiService.me(session);
+        session.setAttribute("FE_USER", r);
+        return ResponseEntity.ok(r);
     }
 
-    // ===== Logout =====
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(HttpSession session) {
-        try {
-            authApi.logout(session);
-        } catch (Exception ignored) {
-        }
-        session.removeAttribute("FE_USER");
+        authApiService.logout(session);
         return ResponseEntity.noContent().build();
     }
 }

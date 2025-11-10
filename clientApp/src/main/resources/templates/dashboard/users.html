@@ -1,32 +1,37 @@
-<div th:fragment="content">
-    <div class="card">
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="content">
+    <div class="card shadow-sm">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="card-title">Users</h5>
+            <h5 class="mb-0">Users</h5>
         </div>
         <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nama</th>
-                            <th>Email</th>
-                            <th>Role</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr th:each="u : ${rows}">
-                            <td th:text="${u.userId != null ? u.userId : u.id_user}">-</td>
-                            <td th:text="${u.userName != null ? u.userName : u.user_name}">-</td>
-                            <td th:text="${u.userEmail != null ? u.userEmail : u.user_email}">-</td>
-                            <td th:text="${u.userRole != null ? u.userRole : u.user_role}">-</td>
-                        </tr>
-                        <tr th:if="${#lists.isEmpty(rows)}">
-                            <td colspan="4" class="text-center text-muted">Tidak ada data</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div th:if="${loadError}" class="alert alert-danger">Gagal memuat konten.</div>
+            <div th:if="${!loadError}">
+                <div th:if="${#lists.isEmpty(rows)}" class="text-muted">Tidak ada data.</div>
+                <div th:if="${!#lists.isEmpty(rows)}" class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="r : ${rows}">
+                                <td th:text="${r.userId} ?: ${r.id}">-</td>
+                                <td th:text="${r.userName} ?: ${r.name}">-</td>
+                                <td th:text="${r.userEmail} ?: ${r.email}">-</td>
+                                <td th:text="${r.userRole} ?: ${r.role}">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-</div>
+</th:block>
+
+</html>

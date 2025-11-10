@@ -4,11 +4,11 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-// ===== DTO: LoginRequest
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class LoginRequest {
     private String userEmail;
+    private String email;
     private String password;
 }

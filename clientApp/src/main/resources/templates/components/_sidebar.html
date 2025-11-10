@@ -1,101 +1,53 @@
-<div th:fragment="sidebar">
-    <div class="admin-sidebar d-flex flex-column flex-shrink-0 p-3 text-white">
-        <a href="/dashboard" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
-            <span class="fs-4 fw-bold ms-2">🎬 TixNow</span>
+<div th:fragment="sidebar" class="sidebar-wrap">
+    <div class="d-flex flex-column flex-shrink-0 p-3 text-white sidebar">
+        <a href="/dashboard" class="d-flex align-items-center mb-3 text-white text-decoration-none">
+            <span class="fs-4 fw-bold ms-2">TixNow</span>
         </a>
-        <hr class="admin-hr" />
-
+        <hr class="sidebar-sep" />
         <ul class="nav nav-pills flex-column mb-auto" id="sidebarMenu">
-            <li class="nav-item">
-                <a href="/dashboard" class="nav-link text-white" data-section="">
-                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
-                </a>
-            </li>
-            <li>
-                <a href="/dashboard/bookings" class="nav-link text-white" data-section="bookings">
-                    <i class="bi bi-ticket-detailed me-2"></i> Bookings
-                </a>
-            </li>
-            <li>
-                <a href="/dashboard/users" class="nav-link text-white" data-section="users">
-                    <i class="bi bi-people me-2"></i> Users
-                </a>
-            </li>
-            <li>
-                <a href="/dashboard/movies" class="nav-link text-white" data-section="movies">
-                    <i class="bi bi-film me-2"></i> Movies
-                </a>
-            </li>
-            <li>
-                <a href="/dashboard/studios" class="nav-link text-white" data-section="studios">
-                    <i class="bi bi-building me-2"></i> Studios
-                </a>
-            </li>
-            <li>
-                <a href="/dashboard/seats" class="nav-link text-white" data-section="seats">
-                    <i class="bi bi-grid-3x3-gap me-2"></i> Seats
-                </a>
-            </li>
-            <li>
-                <a href="/dashboard/showtimes" class="nav-link text-white" data-section="showtimes">
-                    <i class="bi bi-clock-history me-2"></i> Showtimes
-                </a>
-            </li>
+            <li class="nav-item"><a href="/dashboard" class="nav-link text-white" data-page=""> <i
+                        class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
+            <li><a href="/dashboard/bookings" class="nav-link text-white" data-page="bookings"><i
+                        class="bi bi-ticket-detailed me-2"></i> Bookings</a></li>
+            <li><a href="/dashboard/users" class="nav-link text-white" data-page="users"><i
+                        class="bi bi-people me-2"></i> Users</a></li>
+            <li><a href="/dashboard/movies" class="nav-link text-white" data-page="movies"><i
+                        class="bi bi-film me-2"></i> Movies</a></li>
+            <li><a href="/dashboard/studios" class="nav-link text-white" data-page="studios"><i
+                        class="bi bi-building me-2"></i> Studios</a></li>
+            <li><a href="/dashboard/seats" class="nav-link text-white" data-page="seats"><i
+                        class="bi bi-grid-3x3-gap me-2"></i> Seats</a></li>
+            <li><a href="/dashboard/showtimes" class="nav-link text-white" data-page="showtimes"><i
+                        class="bi bi-clock-history me-2"></i> Showtimes</a></li>
         </ul>
-
-        <hr class="admin-hr" />
-        <div>
-            <a href="/logout" class="text-white text-decoration-none">
-                <i class="bi bi-box-arrow-right me-2"></i> Logout
-            </a>
-        </div>
+        <hr class="sidebar-sep" />
+        <div><a href="/logout" class="text-white text-decoration-none"><i class="bi bi-box-arrow-right me-2"></i>
+                Logout</a></div>
     </div>
-
     <script>
-        (function () {
-            function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
-            ready(function () {
-                const links = document.querySelectorAll('#sidebarMenu .nav-link');
-                const contentArea = document.getElementById('contentArea');
-                if (!contentArea) return;
-
-                async function loadFragment(section) {
-                    const sec = section && section.length ? section : 'bookings';
-                    const url = `/dashboard/${sec}/content`;
-                    const res = await fetch(url, { headers: { 'X-Requested-With': 'fetch' } });
-                    if (!res.ok) throw new Error(url);
-                    const html = await res.text();
-                    contentArea.innerHTML = html;
-                }
-
-                function activate(section) {
-                    links.forEach(a => a.classList.remove('active'));
-                    const match = [...links].find(a => (a.dataset.section || '') === (section || ''));
-                    if (match) match.classList.add('active');
-                }
-
-                links.forEach(link => {
-                    link.addEventListener('click', async (e) => {
-                        e.preventDefault();
-                        const section = link.dataset.section || '';
-                        history.pushState({ section }, '', section ? `/dashboard/${section}` : '/dashboard');
-                        activate(section);
-                        try { await loadFragment(section); } catch { contentArea.innerHTML = `<div class="alert alert-danger mt-3">Gagal memuat konten.</div>`; }
-                    });
-                });
-
-                window.addEventListener('popstate', async () => {
-                    const parts = location.pathname.replace(/^\/+/, '').split('/');
-                    const section = parts[1] || 'bookings';
-                    activate(section);
-                    try { await loadFragment(section); } catch { contentArea.innerHTML = `<div class="alert alert-danger mt-3">Gagal memuat konten.</div>`; }
-                });
-
-                const parts = location.pathname.replace(/^\/+/, '').split('/');
-                const initial = parts[1] || 'bookings';
-                activate(initial);
-                loadFragment(initial).catch(() => { contentArea.innerHTML = `<div class="alert alert-danger mt-3">Gagal memuat konten.</div>`; });
+        const links = document.querySelectorAll("#sidebarMenu .nav-link");
+        const contentArea = document.getElementById("contentArea");
+        function setActive(link) { links.forEach(a => a.classList.remove("active")); link.classList.add("active"); }
+        async function loadFragment(url) {
+            try {
+                const res = await fetch(url, { headers: { "X-Requested-With": "fetch" } });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const html = await res.text();
+                contentArea.innerHTML = html;
+            } catch (e) {
+                contentArea.innerHTML = '<div class="alert alert-danger">Gagal memuat konten.</div>';
+            }
+        }
+        links.forEach(link => {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+                const page = link.dataset.page || "";
+                const url = page === "" ? "/dashboard" : `/dashboard/${page}/content`;
+                setActive(link);
+                loadFragment(url);
             });
-        })();
+        });
+        const current = [...links].find(a => location.pathname.startsWith(a.getAttribute("href")));
+        if (current) { setActive(current); const page = current.dataset.page || ""; if (page) loadFragment(`/dashboard/${page}/content`); }
     </script>
 </div>
