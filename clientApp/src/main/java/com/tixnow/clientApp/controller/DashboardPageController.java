@@ -24,27 +24,36 @@ public class DashboardPageController {
 
     @GetMapping
     public String index(Model model, HttpSession session) {
-        model.addAttribute("loadError", false);
+        model.addAttribute("title", "TixNow — Admin");
+        model.addAttribute("active", "bookings");
+        model.addAttribute("content", "dashboard/bookings :: content");
+        boolean loadError = false;
+        Object rows;
         try {
-            model.addAttribute("rows", bookingApiService.adminList(session));
+            rows = bookingApiService.adminList(session);
         } catch (Exception e) {
-            model.addAttribute("loadError", true);
-            model.addAttribute("rows", List.of());
+            loadError = true;
+            rows = List.of();
         }
-        return "dashboard/bookings";
+        model.addAttribute("loadError", loadError);
+        model.addAttribute("rows", rows);
+        return "index-dashboard";
     }
 
     @GetMapping("/{section}/content")
     public String content(@PathVariable String section, Model model, HttpSession session) {
         switch (section) {
             case "bookings" -> {
-                model.addAttribute("loadError", false);
+                boolean loadError = false;
+                Object rows;
                 try {
-                    model.addAttribute("rows", bookingApiService.adminList(session));
+                    rows = bookingApiService.adminList(session);
                 } catch (Exception e) {
-                    model.addAttribute("loadError", true);
-                    model.addAttribute("rows", List.of());
+                    loadError = true;
+                    rows = List.of();
                 }
+                model.addAttribute("loadError", loadError);
+                model.addAttribute("rows", rows);
             }
             case "movies" -> model.addAttribute("rows", moviesApiService.findAll());
             case "showtimes" -> model.addAttribute("rows", showtimesApiService.adminListAllFlat());
