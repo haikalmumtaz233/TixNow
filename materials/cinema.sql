@@ -1,80 +1,122 @@
--- Charset & engine
-SET NAMES utf8mb4;
+-- --------------------------------------------------------
+-- Membuat dan Menggunakan Database
+-- --------------------------------------------------------
 
-SET FOREIGN_KEY_CHECKS = 0;
+DROP DATABASE IF EXISTS `cinema`;
+CREATE DATABASE `cinema` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE `cinema`;
 
-DROP TABLE IF EXISTS payments;
+-- --------------------------------------------------------
+-- Struktur Tabel: `user`
+-- (Tabel induk, tidak memiliki foreign key)
+-- --------------------------------------------------------
 
-DROP TABLE IF EXISTS booking;
+CREATE TABLE `user` (
+  `user_id` bigint NOT NULL AUTO_INCREMENT,
+  `user_name` varchar(100) COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `user_password` varchar(200) COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `user_email` varchar(150) COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `user_role` varchar(50) COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `user_email` (`user_email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-DROP TABLE IF EXISTS studio;
+-- --------------------------------------------------------
+-- Struktur Tabel: `studio`
+-- (Tabel induk, tidak memiliki foreign key)
+-- --------------------------------------------------------
 
-DROP TABLE IF EXISTS seats;
+CREATE TABLE `studio` (
+  `studio_id` bigint NOT NULL AUTO_INCREMENT,
+  `studio_name` varchar(100) COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  PRIMARY KEY (`studio_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-DROP TABLE IF EXISTS movie;
+-- --------------------------------------------------------
+-- Struktur Tabel: `movie`
+-- (Tabel induk, tidak memiliki foreign key)
+-- --------------------------------------------------------
 
-DROP TABLE IF EXISTS showtimes;
+CREATE TABLE `movie` (
+  `movie_id` bigint NOT NULL AUTO_INCREMENT,
+  `movie_genre` varchar(100) COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `movie_duration` int DEFAULT NULL,
+  `movie_name` varchar(200) COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `movie_description` text COLLATE utf8mb4_0900_ai_ci,
+  `movie_poster` varchar(255) COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `movie_age_rating` varchar(12) COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'PG-13',
+  `movie_director` varchar(128) COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'Unknown',
+  PRIMARY KEY (`movie_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-DROP TABLE IF EXISTS user;
+-- --------------------------------------------------------
+-- Struktur Tabel: `seats`
+-- (Tergantung pada `studio`)
+-- --------------------------------------------------------
 
-CREATE TABLE user (
-    user_id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    user_name VARCHAR(100) NOT NULL,
-    user_password VARCHAR(200) NOT NULL,
-    user_email VARCHAR(150) NOT NULL UNIQUE,
-    user_role VARCHAR(50) NOT NULL
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+CREATE TABLE `seats` (
+  `seat_id` bigint NOT NULL AUTO_INCREMENT,
+  `studio_id` bigint NOT NULL,
+  `col_number` int NOT NULL,
+  `seat_label` varchar(20) COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `is_disabled` tinyint(1) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`seat_id`),
+  UNIQUE KEY `ux_seat_unique` (`studio_id`, `seat_label`, `col_number`),
+  CONSTRAINT `fk_seats_studio` FOREIGN KEY (`studio_id`) REFERENCES `studio` (`studio_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE showtimes (
-    schedule_id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    schedule_date DATE NOT NULL,
-    schedule_time TIME NOT NULL,
-    price DECIMAL(12, 2) NOT NULL
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+-- --------------------------------------------------------
+-- Struktur Tabel: `showtimes`
+-- (Tergantung pada `movie` dan `studio`)
+-- (Catatan: Sesuai ERD, nama tabelnya `showtimes`, tapi PK-nya `schedule_id`)
+-- --------------------------------------------------------
 
-CREATE TABLE movie (
-    movie_id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    schedule_id BIGINT NOT NULL,
-    movie_genre VARCHAR(100),
-    movie_duration INT,
-    movie_name VARCHAR(200) NOT NULL,
-    movie_description TEXT,
-    movie_poster VARCHAR(255),
-    CONSTRAINT fk_movie_schedule FOREIGN KEY (schedule_id) REFERENCES showtimes (schedule_id)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+CREATE TABLE `showtimes` (
+  `schedule_id` bigint NOT NULL AUTO_INCREMENT,
+  `movie_id` bigint NOT NULL,
+  `studio_id` bigint NOT NULL,
+  `schedule_date` date NOT NULL,
+  `schedule_time` time NOT NULL,
+  `price` decimal(12,2) NOT NULL,
+  PRIMARY KEY (`schedule_id`),
+  UNIQUE KEY `ux_showtime_unique` (`studio_id`, `schedule_date`, `schedule_time`),
+  KEY `ix_showtime_movie_date` (`movie_id`, `schedule_date`),
+  CONSTRAINT `fk_showtimes_movie` FOREIGN KEY (`movie_id`) REFERENCES `movie` (`movie_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_showtimes_studio` FOREIGN KEY (`studio_id`) REFERENCES `studio` (`studio_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE seats (
-    seat_id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    col_number INT NOT NULL,
-    seat_label VARCHAR(20) NOT NULL,
-    seat_status VARCHAR(30) NOT NULL
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+-- --------------------------------------------------------
+-- Struktur Tabel: `booking`
+-- (Tergantung pada `user` dan `showtimes`)
+-- --------------------------------------------------------
 
-CREATE TABLE studio (
-    studio_id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    seat_id BIGINT NOT NULL,
-    studio_name VARCHAR(100) NOT NULL,
-    CONSTRAINT fk_studio_seat FOREIGN KEY (seat_id) REFERENCES seats (seat_id)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+CREATE TABLE `booking` (
+  `booking_id` bigint NOT NULL AUTO_INCREMENT,
+  `id_user` bigint NOT NULL,
+  `schedule_id` bigint NOT NULL,
+  `code` varchar(16) COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `total_amount` decimal(12,2) NOT NULL DEFAULT '0.00',
+  PRIMARY KEY (`booking_id`),
+  UNIQUE KEY `ticket_code` (`code`),
+  KEY `ix_booking_user` (`id_user`),
+  KEY `fk_booking_showtime` (`schedule_id`),
+  CONSTRAINT `fk_booking_user` FOREIGN KEY (`id_user`) REFERENCES `user` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_booking_showtime` FOREIGN KEY (`schedule_id`) REFERENCES `showtimes` (`schedule_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE booking (
-    booking_id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    id_user BIGINT NOT NULL,
-    id_movie BIGINT NOT NULL,
-    studio_id BIGINT NOT NULL,
-    ticket_code VARCHAR(120) NOT NULL UNIQUE,
-    book_count INT NOT NULL,
-    CONSTRAINT fk_booking_user FOREIGN KEY (id_user) REFERENCES user (user_id),
-    CONSTRAINT fk_booking_movie FOREIGN KEY (id_movie) REFERENCES movie (movie_id),
-    CONSTRAINT fk_booking_studio FOREIGN KEY (studio_id) REFERENCES studio (studio_id)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+-- --------------------------------------------------------
+-- Struktur Tabel: `booking_seats`
+-- (Tergantung pada `booking` dan `seats`)
+-- --------------------------------------------------------
 
-CREATE TABLE payments (
-    payment_id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    booking_id BIGINT NOT NULL,
-    payment_method VARCHAR(50) NOT NULL,
-    payment_amount DECIMAL(12, 2) NOT NULL,
-    payment_status VARCHAR(30) NOT NULL,
-    paid_at TIMESTAMP NULL,
-    CONSTRAINT fk_payment_booking FOREIGN KEY (booking_id) REFERENCES booking (booking_id)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+CREATE TABLE `booking_seats` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `booking_id` bigint NOT NULL,
+  `seat_id` bigint NOT NULL,
+  `price_paid` decimal(12,2) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ux_bs_unique` (`booking_id`, `seat_id`),
+  KEY `fk_bs_seat` (`seat_id`),
+  CONSTRAINT `fk_bs_booking` FOREIGN KEY (`booking_id`) REFERENCES `booking` (`booking_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_bs_seat` FOREIGN KEY (`seat_id`) REFERENCES `seats` (`seat_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
