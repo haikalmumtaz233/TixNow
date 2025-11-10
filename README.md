@@ -135,7 +135,8 @@ http://localhost:8080
 _(silahkan edit sesuai kebutuhan, ex:)_
 
 - [Slide of Presentation](https://www.canva.com/design/DAG3u-aDqFI/I4EXx6YDBsUtojB6AFdEEQ/edit?utm_content=DAG3u-aDqFI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
-- [Data Dummy - Google Sheet](#)
+- [ERD](<img width="645" height="535" alt="image" src="https://github.com/user-attachments/assets/54c3dc7b-3a7a-4bea-83ff-f99706622d88" />
+)
 
 ---
 
