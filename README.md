@@ -135,14 +135,12 @@ http://localhost:8080
 _(silahkan edit sesuai kebutuhan, ex:)_
 
 - [Slide of Presentation](https://www.canva.com/design/DAG3u-aDqFI/I4EXx6YDBsUtojB6AFdEEQ/edit?utm_content=DAG3u-aDqFI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+- [BPMN - Draw IO](#)
+- [Entity Relational Diagram - Draw IO](#)
+- [Data Dummy - Google Sheet](#)
+- [Progress of Project - Google Sheet](#)
 - [Figma](https://www.figma.com/proto/ZXAeYeKcu4mk2qwAEoA8Ml/TixNow?node-id=6-12&t=XKdU27nikR473Fbu-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=6%3A12)
-- [BPMN]
-  
-  <img width="795" height="510" alt="image" src="https://github.com/user-attachments/assets/aeae6552-743d-45ea-a6b2-7f3be2011ba1" />
 
-- [ERD]
-
-  <img width="645" height="535" alt="image" src="https://github.com/user-attachments/assets/54c3dc7b-3a7a-4bea-83ff-f99706622d88" />
 
 ---
 
