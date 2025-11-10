@@ -1,9 +1,10 @@
-<div th:fragment="navbar" class="navbar navbar-expand-lg px-4 bg-white shadow-sm">
+<div th:fragment="navbar" class="navbar navbar-expand-lg px-4 bg-white border-bottom shadow-xs">
     <div class="container-fluid">
         <span class="navbar-brand fw-semibold text-dark">TixNow Admin Dashboard</span>
-        <div class="ms-auto d-flex align-items-center">
-            <span class="me-3 fw-semibold text-dark">Admin</span>
-            <img th:src="@{/img/profile.svg}" alt="profile" width="35" class="rounded-circle border">
+        <div class="ms-auto d-flex align-items-center gap-2">
+            <span class="me-2 fw-semibold text-dark">Admin</span>
+            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                style="width:36px;height:36px;">A</div>
         </div>
     </div>
 </div>

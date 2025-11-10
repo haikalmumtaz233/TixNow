@@ -17,12 +17,16 @@ public class MoviesApiService {
         this.client = client;
     }
 
-    public List<MovieDto> findAll() {
+    public List<MovieDto> list() {
         MovieDto[] body = client.get()
                 .uri("/api/movies")
                 .retrieve()
                 .body(MovieDto[].class);
         return body == null ? Collections.emptyList() : Arrays.asList(body);
+    }
+
+    public List<MovieDto> findAll() {
+        return list();
     }
 
     public MovieDto detail(Long id) {
