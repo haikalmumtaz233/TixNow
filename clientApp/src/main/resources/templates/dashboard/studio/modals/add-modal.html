@@ -1,0 +1,30 @@
+<div th:fragment="addModal">
+  <div class="modal fade" id="addModalStudio" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form th:action="@{/dashboard/studios/save}" th:object="${studio}" method="post">
+          <div class="modal-header">
+            <h5 class="modal-title">Add Studio</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Studio Name</label>
+              <input type="text" class="form-control" th:field="*{studioName}" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Seat ID</label>
+              <input type="number" class="form-control" th:field="*{seatId}" required>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Save</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

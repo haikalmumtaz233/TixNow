@@ -1,31 +1,17 @@
 package com.example.serverapp.payload;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+// ===== DTO
+
+import lombok.*;
 
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class AuthResult {
-    private boolean success;
-    private String message;
-    private String email;
-    private String role;
-
-    public static AuthResult ok(String email, String role) {
-        AuthResult r = new AuthResult();
-        r.success = true;
-        r.message = "OK";
-        r.email = email;
-        r.role = role;
-        return r;
-    }
-
-    public static AuthResult fail(String message) {
-        AuthResult r = new AuthResult();
-        r.success = false;
-        r.message = message;
-        return r;
-    }
+    private Long userId;
+    private String userName;
+    private String userEmail;
+    private String userRole;
 }

@@ -1,16 +1,13 @@
 package com.example.serverapp.service;
 
 import com.example.serverapp.models.User;
-
-import java.util.List;
+import com.example.serverapp.service.dto.RegisterRequest;
+import com.example.serverapp.service.dto.RegisterResponse;
 
 public interface UserService {
-
-    List<User> getAll();
-
-    User register(String name, String email, String rawPassword); // always ROLE_USER
-
-    boolean verifyLogin(String email, String rawPassword);
-
     User findByEmail(String email);
+
+    User create(User user, String rawPassword);
+
+    RegisterResponse register(RegisterRequest req);
 }

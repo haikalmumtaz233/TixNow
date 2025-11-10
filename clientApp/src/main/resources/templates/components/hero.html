@@ -1,11 +1,12 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
 <th:block th:fragment="hero(items)">
-    <!-- hero -->
-    <div id="hero" class="carousel slide hero-card mb-4 mb-lg-5" data-bs-ride="carousel">
+    <div id="hero" class="carousel slide hero-card mb-4 mb-lg-5" data-bs-ride="carousel"
+        th:with="seq=${items} != null ? ${items} : ${#numbers.sequence(1,8)}">
+
         <div class="carousel-indicators bottom-bars">
-            <button th:each="it, i : ${items}" type="button" data-bs-target="#hero"
-                th:attr="data-bs-slide-to=${i.index}" th:classappend="${i.index == 0} ? 'active' : null"></button>
+            <button th:each="it, i : ${seq}" type="button" data-bs-target="#hero" th:attr="data-bs-slide-to=${i.index}"
+                th:classappend="${i.index == 0} ? 'active' : null"></button>
         </div>
 
         <div class="carousel-inner rounded-4 overflow-hidden">
@@ -22,8 +23,9 @@
                 <span class="visually-hidden">Next</span>
             </button>
 
-            <div class="carousel-item" th:each="it, i : ${items}" th:classappend="${i.index == 0} ? 'active' : null">
-                <img class="hero-img w-100" th:src="@{${it.imageUrl}}" alt="Banner">
+            <div class="carousel-item" th:each="it, i : ${seq}" th:classappend="${i.index == 0} ? 'active' : null">
+                <img class="hero-img w-100"
+                    th:src="${items} != null ? @{${it.imageUrl}} : @{/img/banner-{n}.png(n=${it})}" alt="Banner">
                 <div class="hero-fade"></div>
             </div>
         </div>

@@ -1,0 +1,35 @@
+<div th:fragment="addModal">
+  <div class="modal fade" id="addModalSeat" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form th:action="@{/dashboard/seats/save}" th:object="${seat}" method="post">
+          <div class="modal-header">
+            <h5 class="modal-title">Add Seat</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Seat Label</label>
+              <input type="text" class="form-control" th:field="*{seatLabel}" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Column Number</label>
+              <input type="number" class="form-control" th:field="*{colNumber}" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Status</label>
+              <select class="form-select" th:field="*{seatStatus}">
+                <option value="AVAILABLE">AVAILABLE</option>
+                <option value="BOOKED">BOOKED</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Save</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div th:fragment="content" class="container-fluid px-4">
+  <h1 class="mt-4">Bookings</h1>
+  <ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+    <li class="breadcrumb-item active">Bookings</li>
+  </ol>
+
+  <div class="card mb-4 shadow">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span><i class="bi bi-ticket-detailed me-2"></i> Booking List</span>
+    </div>
+
+    <div class="card-body">
+      <div th:if="${#lists.isEmpty(bookings)}">
+        <p class="text-muted">No bookings available.</p>
+      </div>
+
+      <table th:if="${!#lists.isEmpty(bookings)}" class="table table-striped align-middle text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>User ID</th>
+            <th>Movie ID</th>
+            <th>Studio ID</th>
+            <th>Ticket Code</th>
+            <th>Count</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="b, stat : ${bookings}">
+            <td th:text="${stat.index + 1}"></td>
+            <td th:text="${b.userId}"></td>
+            <td th:text="${b.movieId}"></td>
+            <td th:text="${b.studioId}"></td>
+            <td th:text="${b.ticketCode}"></td>
+            <td th:text="${b.bookCount}"></td>
+            <td>
+              <button class="btn btn-warning btn-sm"
+                      data-bs-toggle="modal"
+                      data-bs-target="#editModalBooking"
+                      th:attr="data-id=${b.bookingId},data-user=${b.userId},data-movie=${b.movieId},data-studio=${b.studioId},data-ticket=${b.ticketCode},data-count=${b.bookCount}">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+              <a th:href="@{'/dashboard/bookings/delete/' + ${b.bookingId}}"
+                 class="btn btn-danger btn-sm"
+                 onclick="return confirm('Delete this booking?');">
+                <i class="bi bi-trash"></i>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div th:replace="~{dashboard/booking/modals/edit-modal :: editModal}"></div>
+</div>

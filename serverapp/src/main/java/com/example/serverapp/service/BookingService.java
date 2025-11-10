@@ -1,20 +1,17 @@
 package com.example.serverapp.service;
 
-// import com.example.serverapp.models.Booking;
-import com.example.serverapp.service.dto.BookingCreateRequest;
-import com.example.serverapp.service.dto.BookingDto;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import com.example.serverapp.models.Booking;
+import com.example.serverapp.service.dto.BookingPendingDto;
+import com.example.serverapp.service.dto.CreateBookingRequest;
 
 import java.util.List;
 
 public interface BookingService {
+    BookingPendingDto createPending(CreateBookingRequest req, String username);
 
-    List<BookingDto> getAll();
+    Booking findById(Long bookingId);
 
-    BookingDto create(BookingCreateRequest req);
+    List<Booking> listMine(Long userId);
 
-    BookingDto get(Long id);
-
-    Page<BookingDto> list(Pageable pageable);
+    List<Booking> listAll();
 }

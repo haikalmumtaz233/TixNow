@@ -2,12 +2,11 @@ package com.example.serverapp.service.impl;
 
 import com.example.serverapp.common.exception.NotFoundException;
 import com.example.serverapp.models.Seats;
+import com.example.serverapp.models.Studio;
 import com.example.serverapp.repository.SeatsRepository;
+import com.example.serverapp.repository.StudioRepository;
 import com.example.serverapp.service.SeatsService;
-import com.example.serverapp.service.dto.*;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,64 +14,57 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional
 public class SeatsServiceImpl implements SeatsService {
 
-    private final SeatsRepository repo;
-
-    private SeatDto toDto(Seats s) {
-        SeatDto d = new SeatDto();
-        d.setSeatId(s.getSeat_id());
-        d.setColNumber(s.getCol_number());
-        d.setSeatLabel(s.getSeat_label());
-        d.setSeatStatus(s.getSeat_status());
-        return d;
-    }
+    private final SeatsRepository seatsRepository;
+    private final StudioRepository studioRepository;
 
     @Override
-    public List<SeatDto> getAll() {
-        return repo.findAll().stream().map(this::toDto).toList();
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public Page<SeatDto> list(Pageable pageable) {
-        return repo.findAll(pageable).map(this::toDto);
+    @Transactional
+    public Seats create(Long studioId, String seatLabel, Integer colNumber) {
+        Studio studio = studioRepository.findById(studioId)
+                .orElseThrow(() -> new NotFoundException("Studio not found"));
+        Seats s = new Seats();
+        s.setStudio(studio);
+        s.setSeat_label(seatLabel);
+        s.setCol_number(colNumber);
+        s.setIs_disabled(false);
+        return seatsRepository.save(s);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public SeatDto get(Long id) {
-        Seats s = repo.findById(id).orElseThrow(() -> new NotFoundException("Seat not found"));
-        return toDto(s);
+    public Seats findById(Long seatId) {
+        return seatsRepository.findById(seatId).orElseThrow(() -> new NotFoundException("Seat not found"));
     }
 
     @Override
-    public SeatDto create(SeatCreateRequest req) {
-        Seats s = Seats.builder()
-                .col_number(req.getColNumber())
-                .seat_label(req.getSeatLabel())
-                .seat_status(req.getSeatStatus())
-                .build();
-        return toDto(repo.save(s));
+    @Transactional(readOnly = true)
+    public List<Seats> findByStudio(Long studioId) {
+        return seatsRepository.findByStudioSorted(studioId);
     }
 
     @Override
-    public SeatDto update(Long id, SeatUpdateRequest req) {
-        Seats s = repo.findById(id).orElseThrow(() -> new NotFoundException("Seat not found"));
-        if (req.getColNumber() != null)
-            s.setCol_number(req.getColNumber());
-        if (req.getSeatLabel() != null)
-            s.setSeat_label(req.getSeatLabel());
-        if (req.getSeatStatus() != null)
-            s.setSeat_status(req.getSeatStatus());
-        return toDto(s);
+    @Transactional
+    public Seats toggleDisabled(Long seatId, boolean disabled) {
+        Seats s = findById(seatId);
+        s.setIs_disabled(disabled);
+        return seatsRepository.save(s);
     }
 
     @Override
-    public void delete(Long id) {
-        if (!repo.existsById(id))
-            throw new NotFoundException("Seat not found");
-        repo.deleteById(id);
+    @Transactional
+    public Seats updatePosition(Long seatId, String seatLabel, Integer colNumber) {
+        Seats s = findById(seatId);
+        s.setSeat_label(seatLabel);
+        s.setCol_number(colNumber);
+        return seatsRepository.save(s);
+    }
+
+    @Override
+    @Transactional
+    public void delete(Long seatId) {
+        Seats s = findById(seatId);
+        seatsRepository.delete(s);
     }
 }

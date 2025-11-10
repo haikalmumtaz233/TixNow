@@ -1,0 +1,84 @@
+<div th:fragment="editModal">
+  <div class="modal fade" id="editModalBooking" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <!-- ❌ th:action dihapus → akan diisi via JS -->
+        <form method="post">
+          <div class="modal-header bg-warning text-dark">
+            <h5 class="modal-title fw-semibold">
+              <i class="bi bi-pencil-square me-1"></i> Edit Booking
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <input type="hidden" id="editId" name="bookingId">
+
+            <div class="mb-3">
+              <label class="form-label">User ID</label>
+              <input type="number" class="form-control" id="editUser" name="userId" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Movie ID</label>
+              <input type="number" class="form-control" id="editMovie" name="movieId" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Studio ID</label>
+              <input type="number" class="form-control" id="editStudio" name="studioId" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Ticket Code</label>
+              <input type="text" class="form-control" id="editCode" name="ticketCode" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Book Count</label>
+              <input type="number" class="form-control" id="editCount" name="bookCount" required>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-warning fw-semibold px-3">
+              <i class="bi bi-save me-1"></i> Update
+            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🧠 JS: set form.action secara dinamis -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const editModal = document.getElementById('editModalBooking');
+  if (!editModal) return;
+
+  editModal.addEventListener('show.bs.modal', e => {
+    const button = e.relatedTarget;
+
+    // Ambil data dari tombol edit
+    const id = button.getAttribute('data-id');
+    const userId = button.getAttribute('data-user');
+    const movieId = button.getAttribute('data-movie');
+    const studioId = button.getAttribute('data-studio');
+    const code = button.getAttribute('data-code');
+    const count = button.getAttribute('data-count');
+
+    // Isi field modal
+    editModal.querySelector('#editUser').value = userId;
+    editModal.querySelector('#editMovie').value = movieId;
+    editModal.querySelector('#editStudio').value = studioId;
+    editModal.querySelector('#editCode').value = code;
+    editModal.querySelector('#editCount').value = count;
+
+    // ✅ Set action form berdasarkan id booking
+    const form = editModal.querySelector('form');
+    form.action = `/dashboard/bookings/update/${id}`;
+  });
+});
+</script>

@@ -2,43 +2,31 @@ package com.example.serverapp.models;
 
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.io.Serializable;
+import java.math.BigDecimal;
 
 @Entity
-@Table(name = "booking", indexes = {
-        @Index(name = "idx_booking_user", columnList = "id_user"),
-        @Index(name = "idx_booking_movie", columnList = "id_movie"),
-        @Index(name = "uq_ticket_code", columnList = "ticket_code", unique = true)
-})
+@Table(name = "booking")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class Booking implements Serializable {
-
+public class Booking {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @EqualsAndHashCode.Include
-    private Long booking_id;
+    @Column(name = "booking_id")
+    private Long bookingId;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_user", nullable = false)
-    private User user;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "schedule_id")
+    private Showtimes schedule;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_movie", nullable = false)
-    private Movie movie;
+    @Column(name = "id_user", nullable = false)
+    private Long idUser;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "studio_id", nullable = false)
-    private Studio studio;
+    @Column(name = "code", length = 16, nullable = false)
+    private String code;
 
-    @Column(nullable = false, length = 120, unique = true)
-    private String ticket_code;
-
-    @Column(nullable = false)
-    private Integer book_count;
+    @Column(name = "total_amount", precision = 12, scale = 2, nullable = false)
+    private BigDecimal totalAmount;
 }

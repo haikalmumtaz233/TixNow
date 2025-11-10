@@ -1,0 +1,102 @@
+<!-- Sidebar -->
+<div th:fragment="sidebar">
+    <div class="d-flex flex-column flex-shrink-0 p-3 text-white"
+        style="width: 220px; background: linear-gradient(180deg, #0d6efd, #012970); min-height: 100vh;">
+        <a href="/dashboard" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+            <span class="fs-4 fw-bold ms-2">🎬 TixNow</span>
+        </a>
+        <hr />
+
+        <ul class="nav nav-pills flex-column mb-auto" id="sidebarMenu">
+            <li class="nav-item">
+                <a href="/dashboard" class="nav-link text-white active" data-page="">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/dashboard/movies" class="nav-link text-white" data-page="movies">
+                    <i class="bi bi-film me-2"></i> Movies
+                </a>
+            </li>
+
+            <li>
+                <a href="/dashboard/bookings" class="nav-link text-white" data-page="bookings">
+                    <i class="bi bi-ticket-detailed me-2"></i> Bookings
+                </a>
+            </li>
+
+            <li>
+                <a href="/dashboard/users" class="nav-link text-white" data-page="users">
+                    <i class="bi bi-people me-2"></i> Users
+                </a>
+            </li>
+
+            <li>
+                <a href="/dashboard/showtimes" class="nav-link text-white" data-page="showtimes">
+                    <i class="bi bi-clock-history me-2"></i> Showtimes
+                </a>
+            </li>
+
+            <li>
+                <a href="/dashboard/studios" class="nav-link text-white" data-page="studios">
+                    <i class="bi bi-building me-2"></i> Studios
+                </a>
+            </li>
+
+            <li>
+                <a href="/dashboard/seats" class="nav-link text-white" data-page="seats">
+                    <i class="bi bi-grid-3x3-gap me-2"></i> Seats
+                </a>
+            </li>
+
+            <li>
+                <a href="/dashboard/payments" class="nav-link text-white" data-page="payments">
+                    <i class="bi bi-credit-card me-2"></i> Payments
+                </a>
+            </li>
+        </ul>
+
+        <hr />
+        <div>
+            <a href="/logout" class="text-white text-decoration-none">
+                <i class="bi bi-box-arrow-right me-2"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const links = document.querySelectorAll("#sidebarMenu .nav-link");
+        const contentArea = document.getElementById("contentArea");
+
+        links.forEach((link) => {
+            link.addEventListener("click", async (e) => {
+                e.preventDefault();
+                const page = link.dataset.page || "content";
+                const url =
+                    page === "" || page === "content"
+                        ? "/dashboard"                       // default dashboard
+                        : `/dashboard/${page}/content`;       // ✅ arahkan ke endpoint fragment
+
+
+                // aktifkan state link aktif
+                links.forEach((a) => a.classList.remove("active"));
+                link.classList.add("active");
+
+                try {
+                    const res = await fetch(url);
+                    if (!res.ok) throw new Error(`Gagal memuat ${url}`);
+                    const html = await res.text();
+                    contentArea.innerHTML = html;
+                } catch (err) {
+                    contentArea.innerHTML = `
+            <div class="alert alert-danger mt-3">
+              ⚠️ Gagal memuat konten: ${page}
+            </div>`;
+                    console.error("Fetch error:", err);
+                }
+            });
+        });
+
+    </script>
+</div>

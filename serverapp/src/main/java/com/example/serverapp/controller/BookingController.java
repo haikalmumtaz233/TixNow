@@ -1,42 +1,48 @@
 package com.example.serverapp.controller;
 
-// import com.example.serverapp.models.Booking;
+import com.example.serverapp.models.Booking;
 import com.example.serverapp.service.BookingService;
-import com.example.serverapp.service.dto.*;
-import jakarta.validation.Valid;
+import com.example.serverapp.service.dto.BookingPendingDto;
+import com.example.serverapp.service.dto.CreateBookingRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.*;
-import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.servlet.http.HttpSession;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/bookings")
+@RequestMapping
 @RequiredArgsConstructor
 public class BookingController {
 
-    private final BookingService service;
+    private final BookingService bookingService;
 
-    @GetMapping("/")
-    public List<BookingDto> getAllBookings() {
-        return service.getAll();
+    @PostMapping("/api/bookings")
+    public BookingPendingDto create(@RequestBody CreateBookingRequest req, HttpSession session) {
+        String username = (String) session.getAttribute("USER_EMAIL");
+        if (username == null)
+            username = "guest";
+        return bookingService.createPending(req, username);
     }
 
-    @GetMapping
-    public Page<BookingDto> list(@RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("booking_id").descending());
-        return service.list(pageable);
+    @GetMapping("/api/bookings/{id}")
+    public Booking detail(@PathVariable Long id) {
+        return bookingService.findById(id);
     }
 
-    @GetMapping("/{id}")
-    public BookingDto get(@PathVariable Long id) {
-        return service.get(id);
+    @GetMapping("/api/bookings")
+    public List<Booking> myBookings(HttpSession session) {
+        Long userId = (Long) session.getAttribute("USER_ID");
+        return bookingService.listMine(userId);
     }
 
-    @PostMapping
-    public ResponseEntity<BookingDto> create(@Valid @RequestBody BookingCreateRequest req) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(req));
+    @GetMapping("/admin/bookings")
+    public List<Booking> allBookings() {
+        return bookingService.listAll();
+    }
+
+    @GetMapping("/admin/bookings/{id}")
+    public Booking adminDetail(@PathVariable Long id) {
+        return bookingService.findById(id);
     }
 }

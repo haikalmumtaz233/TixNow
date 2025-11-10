@@ -1,17 +1,33 @@
 package com.example.serverapp.service.dto;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import lombok.Getter;
-import lombok.Setter;
+// ===== DTO
 
-@Getter
-@Setter
 public class SeatCreateRequest {
-    @NotNull
-    private Integer colNumber;
-    @NotBlank
+    private Long studioId;
     private String seatLabel;
-    @NotBlank
-    private String seatStatus;
+    private Integer colNumber;
+
+    public Long getStudioId() {
+        return studioId;
+    }
+
+    public void setStudioId(Long studioId) {
+        this.studioId = studioId;
+    }
+
+    public String getSeatLabel() {
+        return seatLabel;
+    }
+
+    public void setSeatLabel(String seatLabel) {
+        this.seatLabel = seatLabel;
+    }
+
+    public Integer getColNumber() {
+        return colNumber;
+    }
+
+    public void setColNumber(Integer colNumber) {
+        this.colNumber = colNumber;
+    }
 }

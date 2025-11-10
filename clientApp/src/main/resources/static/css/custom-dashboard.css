@@ -1,0 +1,69 @@
+:root {
+  --yellow-color: #f3c623;
+  --light-color: #f4f6ff;
+  --dark-color: #212121;
+  --blue-color: #10375c;
+  --orange-color: #eb8317;
+  --blue-light-color: #0c69f5ff;
+}
+
+/* === GLOBAL === */
+body {
+  background-color: var(--light-color);
+  color: var(--dark-color);
+  font-family: "Poppins", sans-serif;
+}
+
+a {
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+a:hover {
+  color: var(--orange-color);
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  background: linear-gradient(180deg, var(--blue-color) 10%, var(--blue-light-color) 100%);
+  color: var(--light-color);
+  width: 220px;
+  min-height: 100vh;
+}
+
+.sidebar a {
+  color: var(--light-color);
+  display: block;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+  background-color: var(--orange-color);
+}
+
+/* === BUTTONS === */
+.btn-primary {
+  background-color: var(--orange-color) !important;
+  border: none;
+}
+.btn-primary:hover {
+  background-color: #c96b12 !important;
+}
+
+/* === NAVBAR === */
+.navbar {
+  background-color: var(--light-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* === FOOTER === */
+.footer {
+  background-color: var(--dark-color);
+  color: var(--light-color);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 10px 0;
+}

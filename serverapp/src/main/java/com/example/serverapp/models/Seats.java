@@ -1,12 +1,15 @@
 package com.example.serverapp.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.io.Serializable;
 
 @Entity
-@Table(name = "seats")
+@Table(name = "seats", uniqueConstraints = @UniqueConstraint(name = "ux_seat_unique", columnNames = { "studio_id",
+                "seat_label", "col_number" }), indexes = { @Index(name = "idx_seat_studio", columnList = "studio_id") })
+@JsonIgnoreProperties({ "studio", "hibernateLazyInitializer", "handler" })
 @Getter
 @Setter
 @NoArgsConstructor
@@ -15,17 +18,25 @@ import java.io.Serializable;
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Seats implements Serializable {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @EqualsAndHashCode.Include
-    private Long seat_id;
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        @EqualsAndHashCode.Include
+        private Long seat_id;
 
-    @Column(nullable = false)
-    private Integer col_number;
+        @ManyToOne(fetch = FetchType.LAZY, optional = false)
+        @JoinColumn(name = "studio_id", nullable = false)
+        @JsonIgnore
+        private Studio studio;
 
-    @Column(nullable = false, length = 20)
-    private String seat_label;
+        @Column(name = "studio_id", insertable = false, updatable = false)
+        private Long studioId;
 
-    @Column(nullable = false, length = 30)
-    private String seat_status;
+        @Column(nullable = false)
+        private Integer col_number;
+
+        @Column(nullable = false, length = 20)
+        private String seat_label;
+
+        @Column(nullable = false)
+        private Boolean is_disabled = false;
 }

@@ -1,53 +1,51 @@
 package com.example.serverapp.controller;
 
-// import com.example.serverapp.models.Studio;
+// ===== Controller
+
+import com.example.serverapp.models.Studio;
 import com.example.serverapp.service.StudioService;
-import com.example.serverapp.service.dto.*;
-import jakarta.validation.Valid;
+import com.example.serverapp.service.dto.StudioCreateRequest;
+
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.*;
-import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/studios")
+@RequestMapping
 @RequiredArgsConstructor
 public class StudioController {
 
-    private final StudioService service;
+    private final StudioService studioService;
 
-    @GetMapping("/")
-    public List<StudioDto> getAllStudios() {
-        return service.getAll();
+    @PostMapping("/admin/studios")
+    public Studio create(@RequestBody StudioCreateRequest req) {
+        return studioService.create(req.getStudio_name());
     }
 
-    @GetMapping
-    public Page<StudioDto> list(@RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("studioId").ascending());
-        return service.list(pageable);
+    @GetMapping("/admin/studios")
+    public List<Studio> list() {
+        return studioService.findAll();
     }
 
-    @GetMapping("/{id}")
-    public StudioDto get(@PathVariable Long id) {
-        return service.get(id);
+    @GetMapping("/admin/studios/{studioId}")
+    public Studio detail(@PathVariable Long studioId) {
+        return studioService.findById(studioId);
     }
 
-    @PostMapping
-    public ResponseEntity<StudioDto> create(@Valid @RequestBody StudioCreateRequest req) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(req));
+    @PutMapping("/admin/studios/{studioId}")
+    public Studio update(@PathVariable Long studioId, @RequestParam String name) {
+        return studioService.update(studioId, name);
     }
 
-    @PutMapping("/{id}")
-    public StudioDto update(@PathVariable Long id, @Valid @RequestBody StudioUpdateRequest req) {
-        return service.update(id, req);
+    @DeleteMapping("/admin/studios/{studioId}")
+    public void delete(@PathVariable Long studioId) {
+        studioService.delete(studioId);
     }
 
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
-        service.delete(id);
+    @PostMapping("/admin/studios/{studioId}/seats/seed")
+    public void seed(@PathVariable Long studioId, @RequestParam int rows, @RequestParam int cols,
+            @RequestParam(defaultValue = "A") String startRow) {
+        studioService.seedSeats(studioId, rows, cols, startRow.charAt(0));
     }
 }
