@@ -60,13 +60,49 @@
 
                 <div class="pay-head">Metode Pembayaran</div>
 
+                <!-- STATIC MOCK PAYMENT OPTIONS -->
                 <div class="pay-list">
-                    <div class="form-check" th:each="p, idx : ${payments}">
-                        <input class="form-check-input" type="radio" name="pay" th:id="|pay-${idx.index}|"
-                            th:checked="${idx.index==0}">
-                        <label class="form-check-label pay-option w-100" th:for="|pay-${idx.index}|">
-                            <img class="pay-logo" th:src="@{|/img/${#strings.toLowerCase(p)}.png|}" th:alt="${p}">
-                            <span class="pay-text" th:text="${p}">Gopay</span>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pay" id="pay-0" checked>
+                        <label class="form-check-label pay-option w-100" for="pay-0">
+                            <img class="pay-logo" th:src="@{/img/gopay.png}" alt="Gopay">
+                            <span class="pay-text">Gopay</span>
+                            <span class="pay-radio"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pay" id="pay-1">
+                        <label class="form-check-label pay-option w-100" for="pay-1">
+                            <img class="pay-logo" th:src="@{/img/ovo.png}" alt="OVO">
+                            <span class="pay-text">OVO</span>
+                            <span class="pay-radio"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pay" id="pay-2">
+                        <label class="form-check-label pay-option w-100" for="pay-2">
+                            <img class="pay-logo" th:src="@{/img/dana.png}" alt="DANA">
+                            <span class="pay-text">DANA</span>
+                            <span class="pay-radio"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pay" id="pay-3">
+                        <label class="form-check-label pay-option w-100" for="pay-3">
+                            <img class="pay-logo" th:src="@{/img/shopeepay.png}" alt="ShopeePay">
+                            <span class="pay-text">ShopeePay</span>
+                            <span class="pay-radio"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pay" id="pay-4">
+                        <label class="form-check-label pay-option w-100" for="pay-4">
+                            <img class="pay-logo" th:src="@{/img/qris.png}" alt="QRIS">
+                            <span class="pay-text">QRIS</span>
                             <span class="pay-radio"></span>
                         </label>
                     </div>
