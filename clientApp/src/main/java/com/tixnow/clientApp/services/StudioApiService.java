@@ -11,54 +11,31 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class StudioApiService {
-
     private final RestClient restClient;
 
-    // ===== list
     public List<StudioDto> list() {
-        return restClient.get()
-                .uri("/admin/studios")
-                .retrieve()
+        return restClient.get().uri("/admin/studios").retrieve()
                 .body(new org.springframework.core.ParameterizedTypeReference<List<StudioDto>>() {
                 });
     }
 
-    // ===== create
     public StudioDto create(StudioDto req) {
-        return restClient.post()
-                .uri("/admin/studios")
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(req)
-                .retrieve()
-                .body(StudioDto.class);
+        return restClient.post().uri("/admin/studios").contentType(MediaType.APPLICATION_JSON).body(req)
+                .retrieve().body(StudioDto.class);
     }
 
-    // ===== bulk
     public List<StudioDto> createBulk(List<StudioDto> reqs) {
-        return restClient.post()
-                .uri("/admin/studios/bulk")
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(reqs)
-                .retrieve()
-                .body(new org.springframework.core.ParameterizedTypeReference<List<StudioDto>>() {
+        return restClient.post().uri("/admin/studios/bulk").contentType(MediaType.APPLICATION_JSON).body(reqs)
+                .retrieve().body(new org.springframework.core.ParameterizedTypeReference<List<StudioDto>>() {
                 });
     }
 
-    // ===== update
     public StudioDto update(Long id, StudioDto req) {
-        return restClient.put()
-                .uri("/admin/studios/{id}", id)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(req)
-                .retrieve()
-                .body(StudioDto.class);
+        return restClient.put().uri("/admin/studios/{id}", id).contentType(MediaType.APPLICATION_JSON).body(req)
+                .retrieve().body(StudioDto.class);
     }
 
-    // ===== delete
     public void delete(Long id) {
-        restClient.delete()
-                .uri("/admin/studios/{id}", id)
-                .retrieve()
-                .toBodilessEntity();
+        restClient.delete().uri("/admin/studios/{id}", id).retrieve().toBodilessEntity();
     }
 }

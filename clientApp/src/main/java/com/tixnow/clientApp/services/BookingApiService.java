@@ -62,4 +62,20 @@ public class BookingApiService {
         }
         return Collections.emptyMap();
     }
+
+    public List<Map<String, Object>> adminListAll() {
+        return restClient.get()
+                .uri(baseUrl + "/admin/bookings")
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
+                });
+    }
+
+    public List<Map<String, Object>> adminListUsers() {
+        return restClient.get()
+                .uri(baseUrl + "/admin/users")
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
+                });
+    }
 }

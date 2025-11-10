@@ -9,7 +9,6 @@ import java.util.*;
 
 @Service
 public class ShowtimesApiService {
-
     private final RestClient client;
 
     public ShowtimesApiService(RestClient builder) {
@@ -18,21 +17,14 @@ public class ShowtimesApiService {
 
     public List<ShowtimesByDateDto> byMovieAndDate(Long movieId, LocalDate date) {
         ShowtimesByDateDto[] body = client.get()
-                .uri(uriBuilder -> uriBuilder
-                        .path("/api/movies/{id}/showtimes")
-                        .queryParam("date", date.toString())
+                .uri(uriBuilder -> uriBuilder.path("/api/movies/{id}/showtimes").queryParam("date", date.toString())
                         .build(movieId))
-                .retrieve()
-                .body(ShowtimesByDateDto[].class);
+                .retrieve().body(ShowtimesByDateDto[].class);
         return body == null ? List.of() : Arrays.asList(body);
     }
 
-    @SuppressWarnings("unchecked")
     public List<Map<String, Object>> listAllFlat() {
-        Map<String, Object>[] body = client.get()
-                .uri("/admin/showtimes")
-                .retrieve()
-                .body(Map[].class);
+        Map<String, Object>[] body = client.get().uri("/admin/showtimes").retrieve().body(Map[].class);
         return body == null ? List.of() : Arrays.asList(body);
     }
 }

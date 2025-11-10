@@ -1,0 +1,15 @@
+<div class="toolbar">
+    <h2 class="h5 m-0">[[${title}]]</h2>
+    <button th:if="${showCreate}" class="btn btn-primary" data-role="btn-create"><i class="bi bi-plus"></i>
+        Tambah</button>
+</div>
+<div class="table-wrap">
+    <div class="table-responsive">
+        <table class="table align-middle" data-endpoint="[[${endpoint}]]" data-entity="[[${entity}]]">
+            <thead class="table-light">
+                <tr id="thead"></tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+        </table>
+    </div>
+</div>
