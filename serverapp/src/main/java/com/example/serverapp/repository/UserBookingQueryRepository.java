@@ -15,11 +15,11 @@ public interface UserBookingQueryRepository extends Repository<Booking, Long> {
         b.booking_id AS bookingId,
         b.code AS code,
         s.movie_id AS movieId,
-        COALESCE(m.movie_name, m.title) AS title,
-        COALESCE(m.poster_url, m.poster) AS poster,
+        ANY_VALUE(m.movie_name) AS title,
+        ANY_VALUE(m.movie_poster) AS poster,
         DATE_FORMAT(s.schedule_date, '%Y-%m-%d') AS scheduleDate,
         DATE_FORMAT(s.schedule_time, '%H:%i:%s') AS scheduleTime,
-        st.studio_name AS studioName,
+        ANY_VALUE(st.studio_name) AS studioName,
         b.total_amount AS total,
         GROUP_CONCAT(CONCAT(seat.seat_label, seat.col_number)
           ORDER BY seat.seat_label, seat.col_number SEPARATOR ', ') AS seatCodes
@@ -27,11 +27,11 @@ public interface UserBookingQueryRepository extends Repository<Booking, Long> {
       JOIN showtimes s ON s.schedule_id = b.schedule_id
       JOIN movie m ON m.movie_id = s.movie_id
       JOIN studio st ON st.studio_id = s.studio_id
-      JOIN `user` u ON u.id_user = b.id_user
+      JOIN `user` u ON u.user_id = b.id_user
       LEFT JOIN booking_seats bs ON bs.booking_id = b.booking_id
       LEFT JOIN seats seat ON seat.seat_id = bs.seat_id
-      WHERE u.email = :email
-      GROUP BY b.booking_id
+      WHERE u.user_email = :email
+      GROUP BY b.booking_id, b.code, s.movie_id, s.schedule_date, s.schedule_time, b.total_amount
       ORDER BY b.booking_id DESC
       """, nativeQuery = true)
   List<TicketProjection> findAllForEmail(@Param("email") String email);

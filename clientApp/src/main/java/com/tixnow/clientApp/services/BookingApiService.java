@@ -45,12 +45,9 @@ public class BookingApiService {
     }
 
     public List<Map<String, Object>> listMine(HttpSession session) {
-        String jsid = (String) session.getAttribute("BE_JSESSIONID");
-        return restClient.get()
-                .uri("/api/bookings/me")
-                .header(HttpHeaders.COOKIE, jsid != null ? "JSESSIONID=" + jsid : "")
-                .retrieve()
-                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
+        return withCookie(
+                restClient.get().uri("/api/bookings/me"),
+                session).retrieve().body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
                 });
     }
 }
