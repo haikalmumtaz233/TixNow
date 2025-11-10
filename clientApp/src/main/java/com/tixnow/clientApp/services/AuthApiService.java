@@ -5,97 +5,99 @@ import com.tixnow.clientApp.dto.auth.LoginRequest;
 import com.tixnow.clientApp.dto.auth.RegisterRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
-import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class AuthApiService {
 
-    private final RestClient backend;
+    private final RestClient restClient;
 
-    private void storeBackendSessionCookie(ResponseEntity<?> resp, HttpSession session) {
-        String setCookie = resp.getHeaders().getFirst(HttpHeaders.SET_COOKIE);
-        if (setCookie != null && setCookie.contains("JSESSIONID")) {
-            String jsid = null;
-            for (String part : setCookie.split(";")) {
-                String p = part.trim();
-                if (p.startsWith("JSESSIONID=")) {
-                    jsid = p.substring("JSESSIONID=".length());
-                    break;
-                }
-            }
-            if (jsid != null) {
-                session.setAttribute("BE_JSESSIONID", jsid);
-                session.setAttribute("JSESSIONID", jsid);
+    private String getBeCookie(HttpSession session) {
+        Object v = session.getAttribute("BE_JSESSIONID");
+        if (v == null)
+            return null;
+        String c = v.toString();
+        if (!c.contains("JSESSIONID"))
+            c = "JSESSIONID=" + c;
+        return c;
+    }
+
+    private void saveBeCookie(HttpSession session, HttpHeaders headers) {
+        List<String> cookies = headers.get(HttpHeaders.SET_COOKIE);
+        if (cookies == null)
+            return;
+        for (String c : cookies) {
+            if (c != null && c.contains("JSESSIONID")) {
+                String value = c.split(";", 2)[0];
+                session.setAttribute("BE_JSESSIONID", value);
+                return;
             }
         }
     }
 
-    private RestClient.RequestHeadersSpec<?> withSessionCookie(RestClient.RequestHeadersSpec<?> spec,
-            HttpSession session) {
-        Object jsid = session.getAttribute("BE_JSESSIONID");
-        if (jsid == null)
-            jsid = session.getAttribute("JSESSIONID");
-        if (jsid != null)
-            return spec.header(HttpHeaders.COOKIE, "JSESSIONID=" + jsid);
-        return spec;
-    }
-
     public AuthResult login(LoginRequest req, HttpSession session) {
-        String email = req.getUserEmail();
-        if (email == null || email.isBlank())
-            email = req.getEmail();
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("userEmail", email);
-        payload.put("password", req.getPassword());
-        var spec = backend.post().uri("/auth/login").contentType(MediaType.APPLICATION_JSON).body(payload);
-        var resp = withSessionCookie(spec, session).retrieve().toEntity(AuthResult.class);
-        storeBackendSessionCookie(resp, session);
-        return resp.getBody();
-    }
-
-    public AuthResult adminLoginRaw(String email, String password, HttpSession session) {
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("userEmail", email);
-        payload.put("password", password);
-        var spec = backend.post().uri("/auth/login").contentType(MediaType.APPLICATION_JSON).body(payload);
-        var resp = withSessionCookie(spec, session).retrieve().toEntity(AuthResult.class);
-        storeBackendSessionCookie(resp, session);
-        return resp.getBody();
-    }
-
-    public AuthResult me(HttpSession session) {
-        var spec = backend.get().uri("/auth/me");
-        var resp = withSessionCookie(spec, session).retrieve().toEntity(AuthResult.class);
-        return resp.getBody();
-    }
-
-    public Map<String, Object> meRaw(HttpSession session) {
-        var spec = backend.get().uri("/auth/me");
-        return withSessionCookie(spec, session).retrieve().body(new ParameterizedTypeReference<Map<String, Object>>() {
-        });
+        ResponseEntity<AuthResult> res = restClient.post()
+                .uri("/auth/login")
+                .body(req)
+                .retrieve()
+                .toEntity(AuthResult.class);
+        saveBeCookie(session, res.getHeaders());
+        AuthResult body = res.getBody();
+        if (body != null) {
+            session.setAttribute("FE_USER", body);
+        }
+        return body;
     }
 
     public AuthResult register(RegisterRequest req, HttpSession session) {
-        var spec = backend.post().uri("/auth/register").contentType(MediaType.APPLICATION_JSON).body(req);
-        var resp = withSessionCookie(spec, session).retrieve().toEntity(AuthResult.class);
-        storeBackendSessionCookie(resp, session);
-        return resp.getBody();
+        ResponseEntity<AuthResult> res = restClient.post()
+                .uri("/auth/register")
+                .body(req)
+                .retrieve()
+                .toEntity(AuthResult.class);
+        saveBeCookie(session, res.getHeaders());
+        AuthResult body = res.getBody();
+        if (body != null) {
+            session.setAttribute("FE_USER", body);
+        }
+        return body;
+    }
+
+    public AuthResult me(HttpSession session) {
+        String cookie = getBeCookie(session);
+        try {
+            ResponseEntity<AuthResult> res = restClient.get()
+                    .uri("/auth/me")
+                    .header(HttpHeaders.COOKIE, cookie == null ? "" : cookie)
+                    .retrieve()
+                    .toEntity(AuthResult.class);
+            return res.getBody();
+        } catch (HttpClientErrorException e) {
+            if (e.getStatusCode().is4xxClientError()) {
+                return null;
+            }
+            throw e;
+        }
     }
 
     public void logout(HttpSession session) {
-        var spec = backend.post().uri("/auth/logout");
-        withSessionCookie(spec, session).retrieve().toBodilessEntity();
-        session.removeAttribute("BE_JSESSIONID");
-        session.removeAttribute("JSESSIONID");
+        String cookie = getBeCookie(session);
+        try {
+            restClient.post()
+                    .uri("/auth/logout")
+                    .header(HttpHeaders.COOKIE, cookie == null ? "" : cookie)
+                    .retrieve()
+                    .toBodilessEntity();
+        } catch (Exception ignored) {
+        }
         session.removeAttribute("FE_USER");
+        session.removeAttribute("BE_JSESSIONID");
     }
 }

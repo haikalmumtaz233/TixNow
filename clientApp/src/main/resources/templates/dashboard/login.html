@@ -36,7 +36,7 @@
     <script>
         const form = document.getElementById('loginForm');
         const alertBox = document.getElementById('alertBox');
-        function showError(msg) { alertBox.textContent = msg; alertBox.classList.remove('d-none'); }
+        function showError(msg) { alertBox.textContent = msg; alertBox.classList.remove('d-none') }
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             alertBox.classList.add('d-none');
@@ -44,21 +44,12 @@
             const password = document.getElementById('password').value;
             const next = document.getElementById('next').value || '';
             try {
-                const res = await fetch('/admin/auth/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ userEmail: email, password })
-                });
-                if (!res.ok) { showError('Login gagal'); return; }
-                const data = await res.json();
-                const role = (data && data.role) ? String(data.role) : '';
-                if (role.toUpperCase() !== 'ADMIN') { showError('Akun ini bukan admin'); return; }
+                const res = await fetch('/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+                if (!res.ok) { showError(res.status === 403 ? 'Akun ini bukan admin' : 'Login gagal'); return }
                 const dest = next && next.startsWith('/') ? next : '/dashboard';
                 window.location.href = dest;
-            } catch {
-                showError('Terjadi kesalahan jaringan');
-            }
-        });
+            } catch (err) { showError('Terjadi kesalahan jaringan') }
+        })
     </script>
 </body>
 
