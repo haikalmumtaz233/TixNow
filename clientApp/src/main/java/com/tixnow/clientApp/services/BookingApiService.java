@@ -45,12 +45,21 @@ public class BookingApiService {
     }
 
     public List<Map<String, Object>> listMine(HttpSession session) {
-        String jsid = (String) session.getAttribute("BE_JSESSIONID");
-        return restClient.get()
-                .uri("/api/bookings/me")
-                .header(HttpHeaders.COOKIE, jsid != null ? "JSESSIONID=" + jsid : "")
-                .retrieve()
-                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
+        return withCookie(
+                restClient.get().uri("/api/bookings/me"),
+                session).retrieve().body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
                 });
+    }
+
+    public Map<String, Object> findMineById(Long bookingId, HttpSession session) {
+        List<Map<String, Object>> rows = listMine(session);
+        if (rows == null)
+            return Collections.emptyMap();
+        for (Map<String, Object> r : rows) {
+            if (String.valueOf(r.get("bookingId")).equals(String.valueOf(bookingId))) {
+                return r;
+            }
+        }
+        return Collections.emptyMap();
     }
 }

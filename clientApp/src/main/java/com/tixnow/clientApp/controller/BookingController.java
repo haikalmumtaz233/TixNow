@@ -98,7 +98,7 @@ public class BookingController {
                         LocalTime t = LocalTime.parse(timeStr);
                         String dText = d.format(DateTimeFormatter.ofPattern("dd MMM yyyy", new Locale("id", "ID")));
                         String tText = t.format(DateTimeFormatter.ofPattern("HH.mm"));
-                        return dText + ", " + tText;
+                        return dText + ", " + tText + " WIB";
                 } catch (Exception e) {
                         return "-";
                 }
@@ -165,6 +165,56 @@ public class BookingController {
 
         @GetMapping("/receipt/{bookingId}")
         public String receipt(@PathVariable Long bookingId, HttpSession session, Model model) {
+
+                // 1) Coba ambil langsung dari /api/bookings/me (skenario dibuka dari halaman
+                // Tickets)
+                try {
+                        List<Map<String, Object>> rows = bookingApiService.listMine(session);
+                        if (rows != null) {
+                                for (Map<String, Object> r : rows) {
+                                        if (String.valueOf(r.get("bookingId")).equals(String.valueOf(bookingId))) {
+                                                String code = String.valueOf(r.getOrDefault("code", "-"));
+                                                String title = String.valueOf(r.getOrDefault("title", "-"));
+                                                String dateIso = String.valueOf(r.getOrDefault("scheduleDate", ""));
+                                                String timeStr = String.valueOf(r.getOrDefault("scheduleTime", ""));
+                                                String studio = String.valueOf(r.getOrDefault("studioName", "-"));
+
+                                                String rawSeats = r.get("seatCodes") == null ? ""
+                                                                : String.valueOf(r.get("seatCodes"));
+                                                List<String> seatList = new ArrayList<>();
+                                                if (!rawSeats.isBlank()) {
+                                                        for (String s : rawSeats.split(",")) {
+                                                                String t = s.trim();
+                                                                if (!t.isEmpty())
+                                                                        seatList.add(t);
+                                                        }
+                                                }
+                                                String seats = joinSeats(seatList);
+
+                                                BigDecimal total = BigDecimal.ZERO;
+                                                try {
+                                                        total = new BigDecimal(String.valueOf(r.get("total")));
+                                                } catch (Exception ignored) {
+                                                }
+
+                                                model.addAttribute("bookingId", bookingId);
+                                                model.addAttribute("ticketCode", code);
+                                                model.addAttribute("code", code);
+                                                model.addAttribute("title", title);
+                                                model.addAttribute("datetime", fmtDateTime(dateIso, timeStr));
+                                                model.addAttribute("studio", studio);
+                                                model.addAttribute("seats", seats);
+                                                model.addAttribute("total", fmtMoney(total));
+
+                                                return "views/receipt";
+                                        }
+                                }
+                        }
+                } catch (Exception ignored) {
+                        // fallback ke alur lama
+                }
+
+                // 2) Fallback: alur selesai checkout (pakai LAST_BOOKING + SELECTED_*)
                 BookingPendingDto last = (BookingPendingDto) session.getAttribute("LAST_BOOKING");
 
                 Long movieId = null;
@@ -230,6 +280,7 @@ public class BookingController {
                 String totalText = fmtMoney(total);
 
                 model.addAttribute("bookingId", bookingId);
+                model.addAttribute("ticketCode", code);
                 model.addAttribute("code", code);
                 model.addAttribute("title", title);
                 model.addAttribute("datetime", datetime);

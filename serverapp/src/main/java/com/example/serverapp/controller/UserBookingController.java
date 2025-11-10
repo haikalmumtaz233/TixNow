@@ -22,10 +22,12 @@ public class UserBookingController {
 
     @GetMapping("/api/bookings/me")
     public List<Map<String, Object>> myBookings(HttpSession session) {
-        String email = (String) session.getAttribute("username");
+        String email = (String) session.getAttribute("USER_EMAIL");
         if (email == null)
             email = (String) session.getAttribute("email");
         if (email == null)
+            email = (String) session.getAttribute("username");
+        if (email == null || email.isBlank())
             return List.of();
 
         List<TicketProjection> rows = queryRepository.findAllForEmail(email);
