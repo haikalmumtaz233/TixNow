@@ -1,4 +1,3 @@
-// ===== src/main/java/com/tixnow/clientApp/dto/CreateBookingRequest.java
 package com.tixnow.clientApp.dto;
 
 import lombok.Getter;

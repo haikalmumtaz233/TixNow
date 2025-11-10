@@ -1,4 +1,3 @@
-// ===== src/main/java/com/tixnow/clientApp/controller/BookingController.java
 package com.tixnow.clientApp.controller;
 
 import com.tixnow.clientApp.dto.BookingPendingDto;

@@ -28,12 +28,11 @@ public class ShowtimesController {
         return showtimesService.listByMovieAndDate(movieId, date != null ? date : LocalDate.now());
     }
 
-    @GetMapping("/api/showtimes/{scheduleId}/seats")
+    @GetMapping("/api/showtimes/{scheduleId:\\d+}/seats")
     public SeatMapDto seatMap(@PathVariable Long scheduleId) {
         return showtimesService.seatMap(scheduleId);
     }
 
-    // ===== NEW: list all showtimes (admin)
     @GetMapping("/admin/showtimes")
     public List<Map<String, Object>> adminListAll() {
         return showtimesService.listAllFlat();
@@ -61,19 +60,19 @@ public class ShowtimesController {
                 .toList();
     }
 
-    @PutMapping("/admin/showtimes/{scheduleId}")
+    @PutMapping("/admin/showtimes/{scheduleId:\\d+}")
     public Showtimes adminUpdate(@PathVariable Long scheduleId, @RequestBody ShowtimesCreateRequest req) {
         LocalDate date = req.getDate() == null ? null : LocalDate.parse(req.getDate());
         LocalTime time = req.getTime() == null ? null : LocalTime.parse(req.getTime());
         return showtimesService.update(scheduleId, req.getMovieId(), req.getStudioId(), date, time, req.getPrice());
     }
 
-    @DeleteMapping("/admin/showtimes/{scheduleId}")
+    @DeleteMapping("/admin/showtimes/{scheduleId:\\d+}")
     public void adminDelete(@PathVariable Long scheduleId) {
         showtimesService.delete(scheduleId);
     }
 
-    @GetMapping("/admin/showtimes/{scheduleId}")
+    @GetMapping("/admin/showtimes/{scheduleId:\\d+}")
     public Showtimes adminDetail(@PathVariable Long scheduleId) {
         return showtimesService.findById(scheduleId);
     }

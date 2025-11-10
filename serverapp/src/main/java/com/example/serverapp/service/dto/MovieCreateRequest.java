@@ -2,8 +2,6 @@ package com.example.serverapp.service.dto;
 
 // import java.util.Set;
 
-// ===== DTO
-
 public class MovieCreateRequest {
     private String movie_name;
     private String movie_genre;

@@ -1,4 +1,3 @@
-// ===== DTO: CreateBookingRequest
 package com.example.serverapp.service.dto;
 
 import lombok.Data;

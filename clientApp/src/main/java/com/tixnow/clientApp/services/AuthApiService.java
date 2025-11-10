@@ -72,7 +72,7 @@ public class AuthApiService {
         return resp.getBody();
     }
 
-    // ===== Logout (invalidate di BE, bersihkan penanda di FE) =====
+    // ===== Logout =====
     public void logout(HttpSession session) {
         var spec = backend.post().uri("/auth/logout");
         withSessionCookie(spec, session).retrieve().toBodilessEntity();

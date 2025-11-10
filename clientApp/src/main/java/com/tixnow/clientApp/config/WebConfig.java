@@ -1,4 +1,3 @@
-// ===== src/main/java/com/tixnow/clientApp/config/WebConfig.java
 package com.tixnow.clientApp.config;
 
 import lombok.RequiredArgsConstructor;

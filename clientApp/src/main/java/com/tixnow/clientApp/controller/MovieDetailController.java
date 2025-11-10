@@ -62,7 +62,7 @@ public class MovieDetailController {
                         imgUrl = "/img/" + movie.getPosterUrl();
                 }
 
-                // Date chips: SELALU mulai dari hari ini (7 hari)
+                // Date chips
                 DateTimeFormatter dateFmt = DateTimeFormatter.ofPattern("dd MMM", new Locale("id", "ID"));
                 List<Map<String, Object>> dateChips = IntStream.range(0, 7)
                                 .mapToObj(i -> {

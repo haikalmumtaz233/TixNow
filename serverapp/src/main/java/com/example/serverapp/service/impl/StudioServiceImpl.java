@@ -1,7 +1,5 @@
 package com.example.serverapp.service.impl;
 
-// ===== Implementation
-
 import com.example.serverapp.common.exception.NotFoundException;
 import com.example.serverapp.models.Seats;
 import com.example.serverapp.models.Studio;

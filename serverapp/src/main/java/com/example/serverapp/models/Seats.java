@@ -1,4 +1,3 @@
-// ===== Entity
 package com.example.serverapp.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;

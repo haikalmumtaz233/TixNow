@@ -1,4 +1,3 @@
-// ===== Service
 package com.tixnow.clientApp.services;
 
 import com.tixnow.clientApp.dto.MovieDto;

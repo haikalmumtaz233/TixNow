@@ -32,7 +32,7 @@ public class AuthController {
         return ResponseEntity.ok(ar);
     }
 
-    // ===== Me (cek login state untuk navbar) =====
+    // ===== Me =====
     @GetMapping("/me")
     public ResponseEntity<AuthResult> me(HttpSession session) {
         AuthResult ar = (AuthResult) session.getAttribute("FE_USER");

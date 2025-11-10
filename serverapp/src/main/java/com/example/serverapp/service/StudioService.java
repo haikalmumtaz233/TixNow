@@ -1,7 +1,5 @@
 package com.example.serverapp.service;
 
-// ===== Interface
-
 import com.example.serverapp.models.Studio;
 
 import java.util.List;

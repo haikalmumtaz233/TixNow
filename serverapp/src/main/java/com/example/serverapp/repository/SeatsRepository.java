@@ -1,4 +1,3 @@
-// ===== Repository
 package com.example.serverapp.repository;
 
 import com.example.serverapp.models.Seats;

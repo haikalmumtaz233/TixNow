@@ -13,7 +13,6 @@ import java.util.Map;
 public interface ShowtimesService {
     List<ShowtimesByDateDto> listByMovieAndDate(Long movieId, LocalDate date);
 
-    // NEW: list all as flat maps (hindari lazy proxy JSON)
     List<Map<String, Object>> listAllFlat();
 
     SeatMapDto seatMap(Long scheduleId);

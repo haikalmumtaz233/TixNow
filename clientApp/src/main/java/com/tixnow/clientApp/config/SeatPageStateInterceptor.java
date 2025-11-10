@@ -1,4 +1,3 @@
-// ===== src/main/java/com/tixnow/clientApp/config/SeatPageStateInterceptor.java
 package com.tixnow.clientApp.config;
 
 import jakarta.servlet.http.HttpServletRequest;

@@ -1,7 +1,5 @@
 package com.example.serverapp.service;
 
-// ===== Interface
-
 import com.example.serverapp.models.User;
 import com.example.serverapp.service.dto.RegisterRequest;
 import com.example.serverapp.service.dto.RegisterResponse;

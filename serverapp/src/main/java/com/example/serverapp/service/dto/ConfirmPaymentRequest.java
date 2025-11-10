@@ -1,7 +1,5 @@
 package com.example.serverapp.service.dto;
 
-// ===== DTO
-
 public class ConfirmPaymentRequest {
     private String paymentMethod;
 

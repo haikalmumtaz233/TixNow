@@ -1,4 +1,3 @@
-// ===== DTO: BookingPendingDto
 package com.example.serverapp.service.dto;
 
 import lombok.AllArgsConstructor;

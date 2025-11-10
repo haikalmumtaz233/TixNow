@@ -1,4 +1,3 @@
-// ===== src/main/java/com/tixnow/clientApp/config/LoginRequiredInterceptor.java
 package com.tixnow.clientApp.config;
 
 import jakarta.servlet.http.HttpServletRequest;
