@@ -16,7 +16,6 @@ public class ShowtimesApiService {
         this.client = builder;
     }
 
-    // ===== existing: byMovie & date
     public List<ShowtimesByDateDto> byMovieAndDate(Long movieId, LocalDate date) {
         ShowtimesByDateDto[] body = client.get()
                 .uri(uriBuilder -> uriBuilder
@@ -28,7 +27,6 @@ public class ShowtimesApiService {
         return body == null ? List.of() : Arrays.asList(body);
     }
 
-    // ===== NEW: admin flat list for metadata lookup (hindari lazy-entity JSON)
     @SuppressWarnings("unchecked")
     public List<Map<String, Object>> listAllFlat() {
         Map<String, Object>[] body = client.get()
