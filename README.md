@@ -135,10 +135,7 @@ http://localhost:8080
 _(silahkan edit sesuai kebutuhan, ex:)_
 
 - [Slide of Presentation](https://www.canva.com/design/DAG3u-aDqFI/I4EXx6YDBsUtojB6AFdEEQ/edit?utm_content=DAG3u-aDqFI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
-- [BPMN - Draw IO](#)
-- [Entity Relational Diagram - Draw IO](#)
 - [Data Dummy - Google Sheet](#)
-- [Progress of Project - Google Sheet](#)
 
 ---
 
