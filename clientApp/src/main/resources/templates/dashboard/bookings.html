@@ -6,8 +6,8 @@
             <h5 class="mb-0">Bookings</h5>
         </div>
         <div class="card-body">
-            <div th:if="${loadError}" class="alert alert-danger">Gagal memuat konten.</div>
-            <div th:if="${!loadError}">
+            <div th:if="${#bools.isTrue(loadError)}" class="alert alert-danger">Gagal memuat konten.</div>
+            <div th:unless="${#bools.isTrue(loadError)}">
                 <div th:if="${#lists.isEmpty(rows)}" class="text-muted">Tidak ada data.</div>
                 <div th:if="${!#lists.isEmpty(rows)}" class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
@@ -25,14 +25,37 @@
                         </thead>
                         <tbody>
                             <tr th:each="r : ${rows}">
-                                <td th:text="${r.bookingId}">-</td>
-                                <td th:text="${r.code}">-</td>
-                                <td th:text="${r.title}">-</td>
-                                <td th:text="${r.studioName}">-</td>
-                                <td th:text="${r.scheduleDate}">-</td>
-                                <td th:text="${r.scheduleTime}">-</td>
-                                <td th:text="${r.seatCodes}">-</td>
-                                <td th:text="${r.total}">-</td>
+                                <td th:text="${r['bookingId'] != null ? r['bookingId'] : r['booking_id']}">-</td>
+                                <td th:text="${r['code']}">-</td>
+                                <td th:text="${
+                                    r['title'] != null ? r['title']
+                                    : (r['showtime'] != null
+                                        ? (r['showtime']['movie'] != null
+                                            ? (r['showtime']['movie']['movieName'] != null ? r['showtime']['movie']['movieName'] : r['showtime']['movie']['movie_name'])
+                                            : '-')
+                                        : '-')
+                                }">-</td>
+                                <td th:text="${
+                                    r['studioName'] != null ? r['studioName']
+                                    : (r['showtime'] != null
+                                        ? (r['showtime']['studio'] != null
+                                            ? (r['showtime']['studio']['studioName'] != null ? r['showtime']['studio']['studioName'] : r['showtime']['studio']['studio_name'])
+                                            : '-')
+                                        : '-')
+                                }">-</td>
+                                <td th:text="${
+                                    r['scheduleDate'] != null ? r['scheduleDate']
+                                    : (r['showtime'] != null ? r['showtime']['scheduleDate'] : '-')
+                                }">-</td>
+                                <td th:text="${
+                                    r['scheduleTime'] != null ? r['scheduleTime']
+                                    : (r['showtime'] != null ? r['showtime']['scheduleTime'] : '-')
+                                }">-</td>
+                                <td th:text="${
+                                    r['seatCodes'] != null ? r['seatCodes']
+                                    : (r['seats'] != null ? r['seats'] : '-')
+                                }">-</td>
+                                <td th:text="${r['total'] != null ? r['total'] : r['totalAmount']}">-</td>
                             </tr>
                         </tbody>
                     </table>

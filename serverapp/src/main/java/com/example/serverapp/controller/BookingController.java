@@ -6,6 +6,7 @@ import com.example.serverapp.service.dto.BookingPendingDto;
 import com.example.serverapp.service.dto.CreateBookingRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import com.example.serverapp.repository.projection.AdminBookingRow;
 
 import jakarta.servlet.http.HttpSession;
 import java.util.List;
@@ -37,8 +38,8 @@ public class BookingController {
     }
 
     @GetMapping("/admin/bookings")
-    public List<Booking> allBookings() {
-        return bookingService.listAll();
+    public List<AdminBookingRow> allBookings() {
+        return bookingService.listAllAdminFlat();
     }
 
     @GetMapping("/admin/bookings/{id}")

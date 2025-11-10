@@ -1,6 +1,7 @@
 package com.example.serverapp.service;
 
 import com.example.serverapp.models.Booking;
+import com.example.serverapp.repository.projection.AdminBookingRow;
 import com.example.serverapp.service.dto.BookingPendingDto;
 import com.example.serverapp.service.dto.CreateBookingRequest;
 
@@ -14,4 +15,6 @@ public interface BookingService {
     List<Booking> listMine(Long userId);
 
     List<Booking> listAll();
+
+    List<AdminBookingRow> listAllAdminFlat();
 }

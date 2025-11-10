@@ -4,7 +4,6 @@ import com.tixnow.clientApp.services.BookingApiService;
 import com.tixnow.clientApp.services.MoviesApiService;
 import com.tixnow.clientApp.services.ShowtimesApiService;
 import com.tixnow.clientApp.services.StudioApiService;
-
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -25,14 +24,28 @@ public class DashboardPageController {
 
     @GetMapping
     public String index(Model model, HttpSession session) {
-        model.addAttribute("rows", bookingApiService.adminList(session));
+        model.addAttribute("loadError", false);
+        try {
+            model.addAttribute("rows", bookingApiService.adminList(session));
+        } catch (Exception e) {
+            model.addAttribute("loadError", true);
+            model.addAttribute("rows", List.of());
+        }
         return "dashboard/bookings";
     }
 
     @GetMapping("/{section}/content")
     public String content(@PathVariable String section, Model model, HttpSession session) {
         switch (section) {
-            case "bookings" -> model.addAttribute("rows", bookingApiService.adminList(session));
+            case "bookings" -> {
+                model.addAttribute("loadError", false);
+                try {
+                    model.addAttribute("rows", bookingApiService.adminList(session));
+                } catch (Exception e) {
+                    model.addAttribute("loadError", true);
+                    model.addAttribute("rows", List.of());
+                }
+            }
             case "movies" -> model.addAttribute("rows", moviesApiService.findAll());
             case "showtimes" -> model.addAttribute("rows", showtimesApiService.adminListAllFlat());
             case "studios" -> model.addAttribute("rows", studioApiService.list());

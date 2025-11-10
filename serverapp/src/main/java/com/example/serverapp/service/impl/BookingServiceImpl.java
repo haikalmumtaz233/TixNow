@@ -11,6 +11,7 @@ import com.example.serverapp.repository.BookingSeatRepository;
 import com.example.serverapp.repository.SeatsRepository;
 import com.example.serverapp.repository.ShowtimesRepository;
 import com.example.serverapp.repository.UserRepository;
+import com.example.serverapp.repository.projection.AdminBookingRow;
 import com.example.serverapp.service.BookingService;
 import com.example.serverapp.service.dto.BookingPendingDto;
 import com.example.serverapp.service.dto.CreateBookingRequest;
@@ -111,6 +112,12 @@ public class BookingServiceImpl implements BookingService {
     @Override
     public List<Booking> listAll() {
         return bookingRepository.findAll();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AdminBookingRow> listAllAdminFlat() {
+        return bookingRepository.findAllAdminFlat();
     }
 
     private String makeCode() {
