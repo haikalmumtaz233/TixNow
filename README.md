@@ -154,14 +154,13 @@ src/main/resources/
 
 ## 📷 Screenshot
 
-- Dashboard (Example)
+- [Slide of Presentation](https://www.canva.com/design/DAG3u-aDqFI/I4EXx6YDBsUtojB6AFdEEQ/edit?utm_content=DAG3u-aDqFI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+- [BPMN - Draw IO](https://drive.google.com/drive/folders/1Am_voXcXuYSaSZugbofI166zIcKEGB19?usp=sharing)
+- [Entity Relational Diagram - Draw IO](https://drive.google.com/drive/folders/1Am_voXcXuYSaSZugbofI166zIcKEGB19?usp=sharing)
+- [Data Dummy - Google Sheet](#)
+- [Progress of Project - Google Sheet](https://docs.google.com/spreadsheets/d/1D1iJxd9eUz-Rxc-xeHk6zV8JVaBlLiQ4F5NBKOkv2FU/edit?usp=sharing)
+- [Figma](https://www.figma.com/proto/ZXAeYeKcu4mk2qwAEoA8Ml/TixNow?node-id=6-12&t=XKdU27nikR473Fbu-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=6%3A12)
 
----
-
-# `🗄️ TixNow — Serverapp (Backend)`
-
-> **Base URL (default):** `http://localhost:8080`  
-> **Database**: `/materials/cinema.sql`  
 
 ---
 
