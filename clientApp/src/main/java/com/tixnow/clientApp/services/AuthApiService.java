@@ -1,3 +1,4 @@
+// ============================== AuthApiService.java ==============================
 package com.tixnow.clientApp.services;
 
 import com.tixnow.clientApp.dto.auth.AuthResult;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -18,10 +20,8 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AuthApiService {
 
-    // ===== Dependencies
     private final RestClient restClient;
 
-    // ===== Cookie Helpers
     private String getBeCookie(HttpSession session) {
         Object v = session.getAttribute("BE_JSESSIONID");
         if (v == null)
@@ -45,12 +45,18 @@ public class AuthApiService {
         }
     }
 
-    // ===== Auth: Login
     public AuthResult login(LoginRequest req, HttpSession session) {
+        String email = req == null ? null : req.getEmail();
+        String password = req == null ? null : req.getPassword();
+        if (email == null || email.isBlank() || password == null || password.isBlank())
+            return null;
         try {
+            Map<String, Object> payload = new HashMap<>();
+            payload.put("userEmail", email);
+            payload.put("password", password);
             ResponseEntity<AuthResult> res = restClient.post()
                     .uri("/auth/login")
-                    .body(Map.of("userEmail", req.getEmail(), "password", req.getPassword()))
+                    .body(payload)
                     .retrieve()
                     .toEntity(AuthResult.class);
             saveBeCookie(session, res.getHeaders());
@@ -65,7 +71,6 @@ public class AuthApiService {
         }
     }
 
-    // ===== Auth: Register
     public AuthResult register(RegisterRequest req, HttpSession session) {
         ResponseEntity<AuthResult> res = restClient.post()
                 .uri("/auth/register")
@@ -79,13 +84,14 @@ public class AuthApiService {
         return body;
     }
 
-    // ===== Auth: Me
     public AuthResult me(HttpSession session) {
         String cookie = getBeCookie(session);
+        if (cookie == null || cookie.isBlank())
+            return null;
         try {
             ResponseEntity<AuthResult> res = restClient.get()
                     .uri("/auth/me")
-                    .header(HttpHeaders.COOKIE, cookie == null ? "" : cookie)
+                    .header(HttpHeaders.COOKIE, cookie)
                     .retrieve()
                     .toEntity(AuthResult.class);
             return res.getBody();
@@ -96,7 +102,6 @@ public class AuthApiService {
         }
     }
 
-    // ===== Auth: Logout
     public void logout(HttpSession session) {
         String cookie = getBeCookie(session);
         try {
