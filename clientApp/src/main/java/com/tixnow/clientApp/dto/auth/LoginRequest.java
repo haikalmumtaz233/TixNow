@@ -8,14 +8,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class LoginRequest {
-    private String userEmail;
+    private String email;
     private String password;
-
-    public String getEmail() {
-        return userEmail;
-    }
-
-    public void setEmail(String email) {
-        this.userEmail = email;
-    }
 }

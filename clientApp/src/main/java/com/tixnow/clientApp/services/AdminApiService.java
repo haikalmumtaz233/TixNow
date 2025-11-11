@@ -1,9 +1,9 @@
 package com.tixnow.clientApp.services;
 
 import com.tixnow.clientApp.dto.MovieCreateRequest;
-import com.tixnow.clientApp.dto.StudioCreateRequest;
 import com.tixnow.clientApp.dto.SeatCreateRequest;
 import com.tixnow.clientApp.dto.ShowtimesCreateRequest;
+import com.tixnow.clientApp.dto.StudioCreateRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.ParameterizedTypeReference;
@@ -20,16 +20,22 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AdminApiService {
 
-    private final RestClient backend; // baseUrl sudah di-set di RestClientConfig
+    // ===== Dependencies
+    private final RestClient backend;
 
+    // ===== Cookie Helper
     private RestClient.RequestHeadersSpec<?> withCookie(RestClient.RequestHeadersSpec<?> spec, HttpSession s) {
         Object jsid = s.getAttribute("BE_JSESSIONID");
         if (jsid == null)
             jsid = s.getAttribute("JSESSIONID");
-        return jsid == null ? spec : spec.header(HttpHeaders.COOKIE, "JSESSIONID=" + jsid);
+        if (jsid == null)
+            return spec;
+        String v = String.valueOf(jsid);
+        String cookie = v.contains("JSESSIONID") ? v : "JSESSIONID=" + v;
+        return spec.header(HttpHeaders.COOKIE, cookie);
     }
 
-    // ------- Booking -------
+    // ===== Bookings
     public List<Map<String, Object>> listBookings(HttpSession s) {
         try {
             return withCookie(backend.get().uri("/admin/bookings"), s)
@@ -40,7 +46,7 @@ public class AdminApiService {
         }
     }
 
-    // ------- Users (expecting BE endpoint /admin/users) -------
+    // ===== Users
     public List<Map<String, Object>> listUsers(HttpSession s) {
         try {
             return withCookie(backend.get().uri("/admin/users"), s)
@@ -51,7 +57,7 @@ public class AdminApiService {
         }
     }
 
-    // ------- Movies -------
+    // ===== Movies
     public List<Map<String, Object>> listMovies(HttpSession s) {
         try {
             return withCookie(backend.get().uri("/admin/movies"), s)
@@ -79,7 +85,7 @@ public class AdminApiService {
         withCookie(backend.delete().uri("/admin/movies/{id}", id), s).retrieve().toBodilessEntity();
     }
 
-    // ------- Studios -------
+    // ===== Studios
     public List<Map<String, Object>> listStudios(HttpSession s) {
         try {
             return withCookie(backend.get().uri("/admin/studios"), s)
@@ -107,7 +113,7 @@ public class AdminApiService {
         withCookie(backend.delete().uri("/admin/studios/{id}", id), s).retrieve().toBodilessEntity();
     }
 
-    // ------- Seats -------
+    // ===== Seats
     public List<Map<String, Object>> listSeats(HttpSession s) {
         try {
             return withCookie(backend.get().uri("/admin/seats"), s)
@@ -135,7 +141,7 @@ public class AdminApiService {
         withCookie(backend.delete().uri("/admin/seats/{id}", id), s).retrieve().toBodilessEntity();
     }
 
-    // ------- Showtimes -------
+    // ===== Showtimes
     public List<Map<String, Object>> listShowtimes(HttpSession s) {
         try {
             return withCookie(backend.get().uri("/admin/showtimes"), s)

@@ -12,13 +12,16 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
 public class AuthApiService {
 
+    // ===== Dependencies
     private final RestClient restClient;
 
+    // ===== Cookie Helpers
     private String getBeCookie(HttpSession session) {
         Object v = session.getAttribute("BE_JSESSIONID");
         if (v == null)
@@ -42,20 +45,27 @@ public class AuthApiService {
         }
     }
 
+    // ===== Auth: Login
     public AuthResult login(LoginRequest req, HttpSession session) {
-        ResponseEntity<AuthResult> res = restClient.post()
-                .uri("/auth/login")
-                .body(req)
-                .retrieve()
-                .toEntity(AuthResult.class);
-        saveBeCookie(session, res.getHeaders());
-        AuthResult body = res.getBody();
-        if (body != null) {
-            session.setAttribute("FE_USER", body);
+        try {
+            ResponseEntity<AuthResult> res = restClient.post()
+                    .uri("/auth/login")
+                    .body(Map.of("userEmail", req.getEmail(), "password", req.getPassword()))
+                    .retrieve()
+                    .toEntity(AuthResult.class);
+            saveBeCookie(session, res.getHeaders());
+            AuthResult body = res.getBody();
+            if (body != null)
+                session.setAttribute("FE_USER", body);
+            return body;
+        } catch (HttpClientErrorException e) {
+            if (e.getStatusCode().is4xxClientError())
+                return null;
+            throw e;
         }
-        return body;
     }
 
+    // ===== Auth: Register
     public AuthResult register(RegisterRequest req, HttpSession session) {
         ResponseEntity<AuthResult> res = restClient.post()
                 .uri("/auth/register")
@@ -64,12 +74,12 @@ public class AuthApiService {
                 .toEntity(AuthResult.class);
         saveBeCookie(session, res.getHeaders());
         AuthResult body = res.getBody();
-        if (body != null) {
+        if (body != null)
             session.setAttribute("FE_USER", body);
-        }
         return body;
     }
 
+    // ===== Auth: Me
     public AuthResult me(HttpSession session) {
         String cookie = getBeCookie(session);
         try {
@@ -80,13 +90,13 @@ public class AuthApiService {
                     .toEntity(AuthResult.class);
             return res.getBody();
         } catch (HttpClientErrorException e) {
-            if (e.getStatusCode().is4xxClientError()) {
+            if (e.getStatusCode().is4xxClientError())
                 return null;
-            }
             throw e;
         }
     }
 
+    // ===== Auth: Logout
     public void logout(HttpSession session) {
         String cookie = getBeCookie(session);
         try {
