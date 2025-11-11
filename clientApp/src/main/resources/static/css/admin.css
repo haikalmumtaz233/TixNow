@@ -283,3 +283,13 @@ body {
     font-weight: 800;
     color: var(--text)
 }
+
+/* admin.css */
+#sidebar .sidebar {
+    background: var(--navy, #0b2237);
+    min-height: 100vh;
+}
+
+#sidebarMenu .nav-link.active {
+    background: var(--bs-primary);
+}

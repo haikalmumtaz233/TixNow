@@ -18,15 +18,17 @@
                                 <th>Genre</th>
                                 <th>Durasi</th>
                                 <th>Rating Umur</th>
+                                <th>Direktur</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr th:each="m : ${rows}">
-                                <td th:text="${m.movieId} ?: ${m.id}">-</td>
-                                <td th:text="${m.movieName} ?: ${m.title}">-</td>
-                                <td th:text="${m.movieGenre} ?: ${m.genre}">-</td>
-                                <td th:text="${m.movieDuration} ?: ${m.duration}">-</td>
-                                <td th:text="${m.movieAgeRating} ?: ${m.age}">-</td>
+                                <td th:text="${m.id}">-</td>
+                                <td th:text="${m.title}">-</td>
+                                <td th:text="${m.genre}">-</td>
+                                <td th:text="${m.duration}">-</td>
+                                <td th:text="${m.ageRating}">-</td>
+                                <td th:text="${m.director}">-</td>
                             </tr>
                         </tbody>
                     </table>
