@@ -75,10 +75,10 @@ public class MovieDto {
             p = p.substring(1);
         if (p.startsWith("img/"))
             p = p.substring(4);
-        if (p.startsWith("posters/"))
-            p = "poster/" + p.substring("posters/".length());
-        if (!p.contains("/"))
-            p = "poster/" + p;
+
+        // Hapus prefix "poster"
+        if (!p.startsWith("posters/"))
+            p = "posters/" + p;
 
         return p;
     }

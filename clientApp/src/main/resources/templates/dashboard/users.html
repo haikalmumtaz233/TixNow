@@ -1,30 +1,58 @@
-<!doctype html>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<th:block th:fragment="content">
-    <div class="card shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Users</h5>
+<div th:fragment="content" class="p-5">
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-2 mt-4">👤 Users</h5>
+            <button class="btn btn-primary btn-sm mt-3 me-2" data-bs-toggle="modal" data-bs-target="#userModal"
+                id="btnAddUser">
+                <i class="bi bi-plus-lg me-1"></i> Add User
+            </button>
         </div>
-        <div class="card-body">
-            <div th:if="${loadError}" class="alert alert-danger">Gagal memuat konten.</div>
+
+        <div class="card-body px-4 pb-4">
+            <div th:if="${loadError}" class="alert alert-danger">⚠️ Gagal memuat konten.</div>
+
             <div th:if="${!loadError}">
-                <div th:if="${#lists.isEmpty(rows)}" class="text-muted">Tidak ada data.</div>
+                <div th:if="${#lists.isEmpty(rows)}" class="text-muted text-center py-3">
+                    Tidak ada data pengguna.
+                </div>
+
                 <div th:if="${!#lists.isEmpty(rows)}" class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
+                    <table class="table align-middle table-borderless mb-0">
+                        <thead class="bg-light">
+                            <tr class="text-secondary small text-uppercase">
+                                <th>#</th>
                                 <th>Nama</th>
                                 <th>Email</th>
                                 <th>Role</th>
+                                <th class="text-end pe-3">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr th:each="r : ${rows}">
-                                <td th:text="${r.userId} ?: ${r.id}">-</td>
-                                <td th:text="${r.userName} ?: ${r.name}">-</td>
-                                <td th:text="${r.userEmail} ?: ${r.email}">-</td>
-                                <td th:text="${r.userRole} ?: ${r.role}">-</td>
+                            <tr th:each="r, iter : ${rows}" class="border-top">
+                                <td th:text="${iter.count}">1</td>
+                                <td th:text="${r.userName ?: r.name}">-</td>
+                                <td th:text="${r.userEmail ?: r.email}">-</td>
+                                <td>
+                                    <span class="badge bg-primary" th:text="${r.userRole ?: r.role}">-</span>
+                                </td>
+                                <td class="text-end pe-3">
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-warning" data-bs-toggle="modal"
+                                            data-bs-target="#userModal" data-action="edit" data-id="${r.userId ?: r.id}"
+                                            title="Edit" style="width: 80px; height: 30px;">
+                                            <i class="bi bi-pencil"></i>
+                                            Edit
+                                        </button>
+                                        <button class="btn btn-outline-danger" data-action="delete"
+                                            data-id="${r.userId ?: r.id}" title="Delete"
+                                            style="width: 80px; height: 30px;">
+                                            <i class="bi bi-trash"></i>
+                                            Delete
+                                        </button>
+                                    </div>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -32,6 +60,110 @@
             </div>
         </div>
     </div>
-</th:block>
+
+    <!-- 🔹 Modal CRUD User -->
+    <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="userModalTitle">Tambah User</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="userForm" class="row g-3">
+                        <input type="hidden" name="user_id" />
+                        <div class="col-md-12">
+                            <label class="form-label">Nama</label>
+                            <input type="text" name="user_name" class="form-control" required />
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="user_email" class="form-control" required />
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="user_password" class="form-control"
+                                placeholder="Isi hanya saat tambah user" />
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Role</label>
+                            <select name="user_role" class="form-select">
+                                <option value="ADMIN">Admin</option>
+                                <option value="USER">User</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button class="btn btn-primary" id="saveUser">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("userForm");
+            const modal = new bootstrap.Modal(document.getElementById("userModal"));
+            const saveBtn = document.getElementById("saveUser");
+            const modalTitle = document.getElementById("userModalTitle");
+
+            // ➕ Add User
+            document.getElementById("btnAddUser").addEventListener("click", () => {
+                form.reset();
+                modalTitle.textContent = "Tambah User";
+                saveBtn.onclick = () => saveData("POST");
+            });
+
+            // ✏️ Edit User
+            document.addEventListener("click", async (e) => {
+                const btn = e.target.closest("[data-action='edit']");
+                if (!btn) return;
+                const id = btn.dataset.id;
+                modalTitle.textContent = "Edit User";
+
+                const res = await fetch(`/admin/users/${id}`);
+                const data = await res.json();
+
+                form.user_name.value = data.user_name || data.userName || "";
+                form.user_email.value = data.user_email || data.email || "";
+                form.user_role.value = data.user_role || data.role || "USER";
+                form.user_password.value = ""; // kosongkan saat edit
+
+                saveBtn.onclick = () => saveData("PUT", id);
+            });
+
+            // ❌ Delete User
+            document.addEventListener("click", async (e) => {
+                const btn = e.target.closest("[data-action='delete']");
+                if (!btn) return;
+                const id = btn.dataset.id;
+                if (!confirm("Yakin ingin menghapus user ini?")) return;
+                await fetch(`/admin/users/${id}`, { method: "DELETE" });
+                location.reload();
+            });
+
+            // 💾 Simpan data
+            async function saveData(method, id) {
+                const data = Object.fromEntries(new FormData(form));
+                const url = method === "POST" ? "/admin/users" : `/admin/users/${id}`;
+                try {
+                    const res = await fetch(url, {
+                        method,
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(data),
+                    });
+                    if (!res.ok) throw new Error("Gagal menyimpan data");
+                    modal.hide();
+                    location.reload();
+                } catch (err) {
+                    alert("❌ Gagal menyimpan data. Cek console.");
+                    console.error(err);
+                }
+            }
+        });
+    </script>
+</div>
 
 </html>
