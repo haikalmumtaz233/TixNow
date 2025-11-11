@@ -23,8 +23,13 @@ public class BookingApiService {
         Object jsid = session.getAttribute("BE_JSESSIONID");
         if (jsid == null)
             jsid = session.getAttribute("JSESSIONID");
-        if (jsid != null)
-            return spec.header(HttpHeaders.COOKIE, "JSESSIONID=" + jsid);
+        if (jsid != null) {
+            String cookie = String.valueOf(jsid);
+            String upper = cookie.toUpperCase();
+            if (!upper.contains("JSESSIONID="))
+                cookie = "JSESSIONID=" + cookie;
+            return spec.header(HttpHeaders.COOKIE, cookie);
+        }
         return spec;
     }
 

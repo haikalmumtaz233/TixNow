@@ -32,10 +32,10 @@ public class AuthController {
 
     @GetMapping("/me")
     public ResponseEntity<AuthResult> me(HttpSession session) {
-        AuthResult res = authApiService.me(session);
-        if (res == null)
-            return ResponseEntity.noContent().build();
-        return ResponseEntity.ok(res);
+        Object cached = session.getAttribute("FE_USER");
+        if (cached instanceof AuthResult ar)
+            return ResponseEntity.ok(ar);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/logout")

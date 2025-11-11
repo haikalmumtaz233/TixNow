@@ -49,7 +49,7 @@
         if (!authLink) return;
         try {
             const res = await fetch('/auth/me', { credentials: 'same-origin' });
-            if (res.ok) {
+            if (res.ok && res.status === 200) {
                 authLink.textContent = 'Log out';
                 authLink.classList.remove('btn-primary');
                 authLink.classList.add('btn-danger');
@@ -81,7 +81,7 @@
             const password = form.querySelector('input[type="password"]')?.value || '';
             if (!email || !password) { toast('Email & password wajib diisi'); return; }
             try {
-                await postJson('/auth/login', { userEmail: email, password });
+                await postJson('/auth/login', { email, password });
                 window.location.href = '/';
             } catch (e) {
                 toast('Login gagal: ' + e.message);
