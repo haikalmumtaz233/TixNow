@@ -154,7 +154,16 @@ src/main/resources/
 
 ## 📷 Screenshot
 
-- Dashboard (Example)
+### User
+- [Login User](/materials/img/login_user.png)
+- [Homepage User](/materials/img/homepage_user.png)
+- [Movie Detail User](/materials/img/movie-detail_user.png)
+- [Receipt User](/materials/img/receipt_user.png)
+- [Tickets User](/materials/img/tickets_user.png)
+
+### Admin
+- [Admin Dashboard](/materials/img/admin-dashboard.png)
+- [Admin Movies](/materials/img/admin-movies.png)
 
 ---
 
