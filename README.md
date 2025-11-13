@@ -169,9 +169,6 @@ src/main/resources/
 
 # `🗄️ TixNow — Serverapp (Backend)`
 
-> **Base URL (default):** `http://localhost:8080`  
-> **Database**: `/materials/cinema.sql`  
-
 ---
 
 ## 🚀 Quick Start
